@@ -445,3 +445,22 @@ html.vx:root[data-theme="light"] .vx-head{background:linear-gradient(to bottom,r
   .vx-tag.vx-sm{font-size:.58rem;padding:2px 5px}
   .vx-ico{width:15px;height:15px}.vx-ico img{width:15px;height:15px}
 }
+
+/* Open source: CASSOULET repository and terminal */
+.vx-os .vx-list{margin:18px 0}
+.vx-os-cta{margin-top:22px}
+.vx-os-btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--pill-on-line);background:var(--pill-on);color:var(--text);font-weight:600;text-decoration:none}
+.vx-os-btn:hover{background:var(--glass-hover)}
+.vx-os-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vx-term{border-radius:14px;overflow:hidden;border:1px solid var(--glass-line);background:#070d18;box-shadow:0 24px 60px rgba(0,0,0,.28);min-width:0}
+.vx-term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0e1828;border-bottom:1px solid rgba(232,238,246,.08)}
+.vx-term-bar>i{width:10px;height:10px;border-radius:50%;background:#2a3546}
+.vx-term-tabs{display:flex;gap:4px;margin-left:12px;flex-wrap:wrap}
+.vx-term-tabs button{font:inherit;font-size:.8rem;padding:5px 12px;border-radius:7px;border:1px solid transparent;background:transparent;color:#8ea0b8;cursor:pointer}
+.vx-term-tabs button[aria-selected="true"]{background:rgba(47,211,192,.12);border-color:rgba(47,211,192,.4);color:#e8eef6}
+.vx-term-tabs button:focus-visible{outline:2px solid #2fd3c0;outline-offset:2px}
+.vx-term-body{margin:0;padding:20px 22px;min-height:230px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d7e0ec;white-space:pre-wrap;word-break:break-word}
+.vx-term-p{color:#2fd3c0;user-select:none}
+.vx-term-c{color:#e8eef6}
+.vx-term-o{color:#7f8da3}
+@media (max-width:820px){.vx-term-body{font-size:12px;padding:16px;min-height:0}}

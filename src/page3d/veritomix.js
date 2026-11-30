@@ -33,6 +33,7 @@ const zoom = (f, group, cls = '') => `<figure class="vx-f ${cls}"><button type="
     <img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" decoding="async"><span class="vx-zoom-i" aria-hidden="true"></span></button><figcaption>${esc(f.caption)}</figcaption></figure>`;
 const C5 = vtx.cassoulet, SC = vtx.scanners, PHS = vtx.phantoms, TL = vtx.timeline;
 const WN = C5.whatsNew;
+const OS = vtx.openSource;
 const feat = (f) => `<article class="vx-feat${f.fig ? ' vx-feat-im' : ''}">${f.fig ? zoom(f.fig, 'new') : ''}<div class="vx-feat-b"><span>${esc(f.kicker)}</span><b>${esc(f.name)}</b><p>${esc(f.text)}</p></div></article>`;
 const logo = (cls) => `<span class="${cls}" role="img" aria-label="VeriTomiX">
     <img class="vx-logo-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="" width="960" height="326">
@@ -151,6 +152,23 @@ document.getElementById('main').innerHTML = `
           <a class="vx-more" href="/sections/publications.html">MuPET preprint on the Publications page →</a></details>
         <details class="vx-d"><summary>Name and method<span>why "cassoulet"</span></summary><p>${esc(C5.name)}</p><p>${esc(C5.ai)}</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="vx-sec vx-split vx-os" id="opensource" data-nav="opensource">
+    <div class="vx-split-t vx-rv">
+      <p class="vx-k">${esc(OS.kicker)}</p>
+      <h2>${esc(OS.title)}</h2>
+      <p class="vx-lede">${esc(OS.lede)}</p>
+      ${list(OS.points)}
+      ${chips(OS.tags)}
+      <p class="vx-os-cta"><a class="vx-os-btn" href="${OS.repo}" target="_blank" rel="noopener">View on GitHub</a></p>
+    </div>
+    <div class="vx-term vx-rv" role="region" aria-label="CASSOULET terminal examples">
+      <div class="vx-term-bar"><i></i><i></i><i></i>
+        <div class="vx-term-tabs" role="tablist">${OS.terminal.map((t, i) => `<button type="button" role="tab" data-term="${i}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join('')}</div>
+      </div>
+      ${OS.terminal.map((t, i) => `<pre class="vx-term-body"${i ? ' hidden' : ''} data-term-body="${i}">${t.lines.map(([p, l]) => (p ? `<span class="vx-term-p">${esc(p)}</span> ` : '') + `<span class="${p ? 'vx-term-c' : 'vx-term-o'}">${esc(l)}</span>`).join('\n')}</pre>`).join('')}
     </div>
   </section>
 
@@ -956,4 +974,13 @@ runPage({
       },
     };
   },
+});
+
+// Open-source terminal tabs
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.vx-term-tabs [data-term]');
+  if (!b) return;
+  const k = b.dataset.term;
+  document.querySelectorAll('.vx-term-tabs [data-term]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  document.querySelectorAll('[data-term-body]').forEach((p) => { p.hidden = p.dataset.termBody !== k; });
 });

@@ -662,6 +662,10 @@
       "CASSOULET"
     ],
     [
+      "opensource",
+      "Open source"
+    ],
+    [
       "scanners",
       "Scanners"
     ],
@@ -682,5 +686,104 @@
       "Team"
     ]
   ],
-  "footer": "VeriTomiX — independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles"
+  "footer": "VeriTomiX — independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
+  "openSource": {
+    "kicker": "Open source",
+    "title": "CASSOULET is open source",
+    "lede": "The PET simulation core of CASSOULET is released as a Python package, designed during the PhD at IUCT Oncopole / Université de Toulouse. It is free to use, change and cite under Apache 2.0.",
+    "repo": "https://github.com/SaiKiranKumarNalla/cassoulet-sim",
+    "points": [
+      "3D PET physics: depth of interaction, positron range, non-collinearity, TOF, TOF single scatter, randoms and Poisson noise",
+      "2D, 2.5D and 3D acquisitions; OSEM and BSREM reconstruction on any grid (for example 256 or 384)",
+      "Lesion preparation and insertion: analytic, cold-core, crescent and mask-based textured lesions, into phantoms or your own NIfTI data",
+      "Runs on NumPy, CuPy or PyTorch; a GPU is recommended",
+      "Optional CT simulator; the legacy MATLAB version will be published in the same repository",
+      "Reproduces an archived phantom validation scan bit for bit on GPU"
+    ],
+    "tags": [
+      "Python",
+      "GPU",
+      "PyTorch",
+      "CuPy",
+      "Apache 2.0",
+      "NIfTI"
+    ],
+    "terminal": [
+      {
+        "name": "Install",
+        "lines": [
+          [
+            "$",
+            "git clone https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+          ],
+          [
+            "$",
+            "cd cassoulet-sim && conda env create -f environment-torch.yml"
+          ],
+          [
+            "$",
+            "cassoulet-pet info"
+          ],
+          [
+            "",
+            "dmi_5r           45 rows x 544 crystals, AFOV 250 mm, TOF yes"
+          ],
+          [
+            "",
+            "omni_legend_32   72 rows x 528 crystals, AFOV 320 mm, TOF no"
+          ]
+        ]
+      },
+      {
+        "name": "Simulate",
+        "lines": [
+          [
+            "$",
+            "cassoulet-pet simulate --phantom iec --scanner omni_legend_32 \\"
+          ],
+          [
+            "",
+            "    --mode 3d --recon bsrem --beta 0.5 --duration 120 --device torch"
+          ],
+          [
+            "",
+            "omni_legend_32, 3d, 1,000,000 LORs, grid (128, 128, 60), torch-cuda"
+          ],
+          [
+            "",
+            "simulated trues + scatter + randoms, Poisson noise"
+          ],
+          [
+            "",
+            "saved run1/truth.nii.gz  run1/bsrem.nii.gz  run1/report.json"
+          ]
+        ]
+      },
+      {
+        "name": "Python",
+        "lines": [
+          [
+            ">>>",
+            "import cassoulet_pet as cp3"
+          ],
+          [
+            ">>>",
+            "act, mu, origin, spheres = cp3.iec_like()"
+          ],
+          [
+            ">>>",
+            "setup = cp3.build_system(\"dmi_5r\", act.shape, (4, 4, 4), origin, device=\"torch\")"
+          ],
+          [
+            ">>>",
+            "img, scan = cp3.simulate_and_reconstruct(setup, act, mu, cp3.CountBudget(1e8, 2e7, 0.3))"
+          ],
+          [
+            ">>>",
+            "cp3.save_nifti(\"bsrem.nii.gz\", img, origin, (4, 4, 4))"
+          ]
+        ]
+      }
+    ]
+  }
 }

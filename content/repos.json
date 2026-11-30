@@ -33,12 +33,17 @@
         "href": "/sections/veritomix.html"
       },
       {
+        "label": "Open-source Python package on GitHub",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+      },
+      {
         "label": "CASSOULET website",
         "status": "soon"
       },
       {
         "label": "Legacy MATLAB version on GitHub",
-        "status": "soon"
+        "status": "soon",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim/tree/main/legacy/matlab"
       }
     ],
     "figures": [

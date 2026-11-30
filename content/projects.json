@@ -47,7 +47,8 @@
     "facts": [
       "3 scanner digital twins",
       "Over 150 dated studies in Oct 2026",
-      "Colab A100/T4 orchestration"
+      "Colab A100/T4 orchestration",
+      "Open source (Apache 2.0)"
     ],
     "stack": [
       "Python",
@@ -56,7 +57,7 @@
       "parallelproj",
       "CUDA/Metal"
     ],
-    "public": false,
+    "public": true,
     "more": {
       "problem": "Commercial PET simulators are closed, slow to adapt, and can't insert heterogeneous or patient-shaped lesions on modern scanners.",
       "approach": [
@@ -69,7 +70,17 @@
         "More than 150 dated studies in October 2026",
         "Multicentre virtual testbench manuscripts in preparation"
       ]
-    }
+    },
+    "links": [
+      {
+        "label": "GitHub: open-source PET simulator (Python)",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+      },
+      {
+        "label": "VeriTomiX page",
+        "href": "/sections/veritomix.html#opensource"
+      }
+    ]
   },
   {
     "id": "veritomix",
