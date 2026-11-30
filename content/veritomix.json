@@ -743,7 +743,7 @@
           ],
           [
             "",
-            "    --mode 3d --recon bsrem --beta 0.5 --duration 120 --device torch"
+            "    --mode 3d --recon bsrem --beta 20 --duration 120 --device torch"
           ],
           [
             "",
