@@ -81,7 +81,7 @@ const html = [
     cls: 'lk-over-r',
     stage: stage('final', { focus: '0.04 0.1 0.6 0.92', focusM: '0.04 0.12 0.96 0.94' }),
     over: intro(fin),
-    below: `${stats([{ value: '60 × 47 × 37.5', unit: 'cm', label: 'Size' }, { value: '20.6', unit: 'kg', label: 'Mass in air' }, { value: '2.91', unit: '%', label: 'Positive buoyancy' }, { value: '3–6', unit: '°', label: 'Pitch' }, { value: '5', unit: 'DOF', label: 'Active degrees of freedom' }])}
+    below: `${stats([{ value: '60 × 47 × 37.5', unit: 'cm', label: 'Size' }, { value: '20.6', unit: 'kg', label: 'Mass in air' }, { value: '2.91', unit: '%', label: 'Positive buoyancy' }, { value: '3-6', unit: '°', label: 'Pitch' }, { value: '5', unit: 'DOF', label: 'Active degrees of freedom' }])}
       <div class="au-final">${fig(brief.figures[0], 'auv')}<div class="lk-rv">${list(fin.more)}</div></div>`,
   }),
 

@@ -14,7 +14,7 @@ const SLIDES = `/docs/${thesis.slides}`;
 const problem = ch(0);
 const studies = [1, 2, 3, 4, 5].map(ch);
 
-const heroHtml = `<p class="lk-k">PhD · ${esc(thesis.university)} · 2023–2026</p>
+const heroHtml = `<p class="lk-k">PhD · ${esc(thesis.university)} · 2023-2026</p>
   <h1>${esc(thesis.nutshell)}</h1>
   <p class="lk-lede">${esc(thesis.eli5)}</p>
   ${callout(`<p><b>PhD Defense Presentation Slides</b></p><p class="lk-meta">Soutenance de Thèse · IUCT Oncopole / Université de Toulouse (18 MB PDF)</p>`, 'rs-slides')}
@@ -28,7 +28,7 @@ const overview = split({
   media: `${stats([
     { value: '5', label: 'studies' },
     { value: String(thesis.labs.length), label: thesis.labs.join(' · ') },
-    { value: '2023–2026', label: thesis.university },
+    { value: '2023-2026', label: thesis.university },
   ])}
     <div class="rs-meta lk-rv">
       <p class="lk-k">Thesis</p><p class="rs-title">${esc(thesis.title)}</p>

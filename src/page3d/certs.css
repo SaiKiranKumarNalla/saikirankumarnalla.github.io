@@ -1,4 +1,4 @@
-/* Certification cards shared by Skills, Agentic AI and Recruiter. Uses each page's own colour tokens. */
+/* Certification cards shared by Skills, AI Builds and Recruiter. Uses each page's own colour tokens. */
 .ct-group{margin-top:1rem}
 .ct-ghead{margin:0 0 .5rem;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .ct-grid{display:grid;grid-template-columns:1fr;gap:10px}

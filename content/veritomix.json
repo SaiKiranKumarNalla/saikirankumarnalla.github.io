@@ -261,7 +261,7 @@
           "chips": [
             "2 centres × 2 scanners",
             "720 / 864 within ±10 %",
-            "recovery error 4–5 %"
+            "recovery error 4-5 %"
           ],
           "lede": "The same 36-insert gyroid phantom was 3D-printed and scanned at two facilities, and simulated on both scanner models. Overall recovery agreed within the ±10 % equivalence margin (TOST, α = 0.05) for both scanners.",
           "fig": {
@@ -277,7 +277,7 @@
           "figs": [
             {
               "src": "/media/fig-27config-tost.webp",
-              "caption": "Earlier pooled 27-configuration analysis: recovery, Bland–Altman agreement and TOST equivalence."
+              "caption": "Earlier pooled 27-configuration analysis: recovery, Bland-Altman agreement and TOST equivalence."
             },
             {
               "src": "/media/fig-multicentre-validation.webp",
@@ -286,8 +286,8 @@
           ],
           "gsr": {
             "goal": "Check whether one simulation per scanner reproduces a 3D-printed porous phantom scanned at two hospitals.",
-            "simulated": "36 gyroid insert designs (27 with 10–20 mm targets) on 25 cm TOF and 32 cm non-TOF models, five frames each, against four measured sessions per scanner.",
-            "results": "720 of 864 endpoint comparisons within ±10 %. Mean recovery error 4.4–5.0 %, local-contrast error 6.2–7.9 %. Background texture and some local contrasts are not yet matched."
+            "simulated": "36 gyroid insert designs (27 with 10-20 mm targets) on 25 cm TOF and 32 cm non-TOF models, five frames each, against four measured sessions per scanner.",
+            "results": "720 of 864 endpoint comparisons within ±10 %. Mean recovery error 4.4-5.0 %, local-contrast error 6.2-7.9 %. Background texture and some local contrasts are not yet matched."
           }
         },
         {
@@ -295,14 +295,14 @@
           "name": "A Siemens patient scanned again on a virtual Discovery MI",
           "chips": [
             "6 bed positions",
-            "organ recovery 0.97–1.04",
+            "organ recovery 0.97-1.04",
             "vs measured Siemens PET"
           ],
           "lede": "",
           "gsr": {
             "goal": "Test whether a real body's anatomy and uptake survive a different, virtual scanner.",
             "simulated": "A healthy volunteer's total-body CT rebuilt as about 150 structures, organ uptake from the measured PET, 11 synthetic lesions, six DMI beds, OSEM and BSREM.",
-            "results": "Organ recovery against the input 0.97–1.04 (bias −2.6 % to +3.9 %). Simulated organ SUVs within about 6 % of the measured Siemens scan; tissue texture is smoother."
+            "results": "Organ recovery against the input 0.97-1.04 (bias −2.6 % to +3.9 %). Simulated organ SUVs within about 6 % of the measured Siemens scan; tissue texture is smoother."
           },
           "fig": {
             "src": "/media/veritomix/case-wholebody-pet.webp",
@@ -325,13 +325,13 @@
           "lede": "Side-by-side images and line profiles of physical and simulated scans, then a direct voxel-level comparison inside matched 3D Slicer volumes of interest.",
           "more": [
             "Mean recovery agrees well; voxel-level agreement is moderate (peak-voxel Lin's ρc 0.523, R² 0.689), as expected from different noise textures.",
-            "Intra-VOI heterogeneity and noise follow the physical trend; Bland–Altman bias on peak voxels is small.",
+            "Intra-VOI heterogeneity and noise follow the physical trend; Bland-Altman bias on peak voxels is small.",
             "Status: research result; part of the multicentre analysis."
           ],
           "figs": [
             {
               "src": "/media/fig-voxel-voi.webp",
-              "caption": "Voxel-level VOI validation: Slicer VOIs, peak-voxel correlation, voxel distributions and Bland–Altman agreement."
+              "caption": "Voxel-level VOI validation: Slicer VOIs, peak-voxel correlation, voxel distributions and Bland-Altman agreement."
             }
           ]
         },
@@ -374,7 +374,7 @@
           "name": "Eleven synthetic lesions, OSEM vs BSREM",
           "chips": [
             "11 lesions",
-            "6–21 mm",
+            "6-21 mm",
             "truth known per voxel"
           ],
           "lede": "Liver, lung and retroperitoneal lesions were inserted into the abdominal phantom: spheres from 6 to 20 mm plus a necrotic ring, a spiculated nodule, matted nodes and a satellite cluster. Each was reconstructed with OSEM and BSREM and scored against its truth.",
@@ -408,13 +408,13 @@
           "chips": [
             "3 frames",
             "26 s to 65 min",
-            "recovery 93–103 %"
+            "recovery 93-103 %"
           ],
           "lede": "",
           "gsr": {
             "goal": "See whether time-varying uptake survives simulation and reconstruction.",
-            "simulated": "Organ uptake matched to a measured dynamic scan at 26–28 s, 5–6 min and 60–65 min, on an extended-length research scanner model.",
-            "results": "Heart and kidney recovery 93–103 % across frames (median 101 %). Research geometry, not a commercial scanner."
+            "simulated": "Organ uptake matched to a measured dynamic scan at 26-28 s, 5-6 min and 60-65 min, on an extended-length research scanner model.",
+            "results": "Heart and kidney recovery 93-103 % across frames (median 101 %). Research geometry, not a commercial scanner."
           },
           "fig": {
             "src": "/media/veritomix/case-dynamic-frames.webp",
@@ -524,11 +524,11 @@
     "lede": "From a MATLAB proof of concept to a 3D, GPU-based Python platform. Dates come from the project files; approximate ones are marked.",
     "items": [
       {
-        "date": "2024–2025",
+        "date": "2024-2025",
         "approx": true,
         "tool": "matlab",
         "name": "2D analytical simulator in MATLAB",
-        "text": "Command-line simulator on a PETSTEP-style architecture: 2D Radon projection, approximate corrections, 2.5D OSEM and a generic scanner, about 2–3 minutes per benchmark. Used for the PhD lesion-insertion and printed-phantom studies.",
+        "text": "Command-line simulator on a PETSTEP-style architecture: 2D Radon projection, approximate corrections, 2.5D OSEM and a generic scanner, about 2-3 minutes per benchmark. Used for the PhD lesion-insertion and printed-phantom studies.",
         "img": {
           "src": "/media/veritomix/matlab-case-study.webp",
           "caption": "MATLAB case study: lesion models to STL and masks, synthetic insertion in sinograms, and matching 3D-printed inserts."
@@ -686,7 +686,7 @@
       "Team"
     ]
   ],
-  "footer": "VeriTomiX — independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
+  "footer": "VeriTomiX, independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
   "openSource": {
     "kicker": "Open source",
     "title": "CASSOULET is open source",

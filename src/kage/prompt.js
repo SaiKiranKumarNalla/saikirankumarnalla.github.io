@@ -11,7 +11,7 @@ export const PAGES = {
   home: ['/', 'the village (home)'], about: ['/sections/about.html', 'About'], phd: ['/sections/research.html', 'PhD thesis'],
   masters: ['/sections/masters.html', "Master's thesis"], bachelors: ['/sections/auv.html', "Bachelor's: Black Pearl AUV"],
   projects: ['/sections/projects.html', 'Projects'], publications: ['/sections/publications.html', 'Publications'],
-  agentic: ['/sections/builder.html', 'Agentic AI'], contact: ['/sections/contact.html', 'Contact'],
+  agentic: ['/sections/builder.html', 'AI Builds'], contact: ['/sections/contact.html', 'Contact'],
   skills: ['/sections/skills.html', 'Skills & Tools'], veritomix: ['/sections/veritomix.html', 'VeriTomiX'],
   game: ['/sections/game.html', 'Kage: the game'], life: ['/sections/life.html', 'Off the Clock'], cv: ['/Assets/Sai_Nalla_CV.pdf', 'CV (PDF)'],
 };
@@ -38,7 +38,7 @@ ${repoList}
 
 VERITOMIX: ${vtx.mission} An independent research entity of Sai Kiran Kumar Nalla and Olivier Caselles; CASSOULET is its PET/CT simulation engine.
 
-AGENTIC AI: ${builder.headline} Principles: ${builder.principles.map((p) => p.title).join(', ')}. Tools: ${builder.stack.join(', ')}.
+AI BUILDS: ${builder.headline} Principles: ${builder.principles.map((p) => p.title).join(', ')}. Tools: ${builder.stack.join(', ')}.
 
 PUBLICATIONS
 ${pubList}

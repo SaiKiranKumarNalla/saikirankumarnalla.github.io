@@ -13,6 +13,7 @@ const isNarrow = () => innerWidth <= 860;
 const DOMAINS = {
   imaging: { label: 'Imaging & simulation', icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
   devices: { label: 'Biomedical devices', icon: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h2l1.5-3 2 6 1.5-3H17"/>' },
+  ai: { label: 'AI & agents', icon: '<rect x="5" y="7" width="14" height="11" rx="2"/><path d="M12 7V4M9 12h.01M15 12h.01M9 15h6"/>' },
   fluids: { label: 'Fluids & biomechanics', icon: '<path d="M12 3C8 8 6 11 6 14a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>' },
 };
 const icon = (k) => `<svg class="pj-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DOMAINS[k].icon}</svg>`;
@@ -42,7 +43,7 @@ const card = (r) => `<a class="pj-card" href="#${esc(r.id)}" data-id="${esc(r.id
     ${r.cardStat ? `<span class="pj-key"><b>${esc(r.cardStat.value)}</b><span>${esc(r.cardStat.label)}</span></span>` : ''}
   </span>
   <span class="pj-card-body">
-    <span class="pj-meta">${esc(r.kind)} · ${esc(r.years)}</span>
+    <span class="pj-meta">${esc(r.kind)} · ${esc(r.years)}${r.status ? ` · ${esc(r.status)}` : ''}</span>
     <h3>${esc(r.name)}</h3>
     <p>${esc(r.headline || r.eli5)}</p>
     ${toolIcons(r)}
@@ -52,7 +53,7 @@ const card = (r) => `<a class="pj-card" href="#${esc(r.id)}" data-id="${esc(r.id
 const foot = '<footer class="pj-foot"><span>© 2026 Sai Kiran Kumar Nalla</span><a href="/">Back to the village</a></footer>';
 const gridHTML = () => `<div class="pj-wrap">
   <header class="pj-head"><p class="s-kicker">Projects &amp; repos</p><h1>Things I've built</h1>
-  <p class="pj-lede">PET/CT simulation, cardiovascular CFD, a surgical bench and wearable electrodes. Open one for the problem, what I built and the result.</p></header>
+  <p class="pj-lede">TheraTrace, hemoflow-bench, an AI-agent harness, PET/CT simulation, cardiovascular CFD, a surgical bench and wearable electrodes. Open one for the problem, what I built and the result.</p></header>
   <div class="pj-filters" role="group" aria-label="Filter projects">
     <div class="pj-chiprow" data-group="domain"><span class="pj-flabel">Domain</span>
       <button class="pj-chip on" data-val="">All</button>${Object.entries(DOMAINS).map(([k, d]) => `<button class="pj-chip" data-val="${k}" data-domain="${k}">${icon(k)}${d.label}</button>`).join('')}</div>
@@ -62,7 +63,7 @@ const gridHTML = () => `<div class="pj-wrap">
   </div>
   <div class="pj-grid" id="pjGrid">${repos.map(card).join('')}</div>
   <p class="pj-empty" id="pjEmpty" hidden>No project matches both filters.</p>
-  <p class="pj-note">AI agent systems live on the <a href="/sections/builder.html">Agentic AI</a> page.</p>
+  <p class="pj-note">AI agent systems live on the <a href="/sections/builder.html">AI Builds</a> page.</p>
   ${foot}</div>`;
 
 // ── Detail view
@@ -89,7 +90,7 @@ function detailHTML(r, mode) {
     <section class="pj-hero" data-domain="${r.domain}">
       <div class="pj-hero-text">
         <span class="pj-badge flat">${icon(r.domain)}${DOMAINS[r.domain].label}</span>
-        <p class="pj-meta">${esc(r.kind)} · ${esc(r.years)} · ${esc(r.context)}</p>
+        <p class="pj-meta">${esc(r.kind)} · ${esc(r.years)}${r.status ? ` · ${esc(r.status)}` : ''} · ${esc(r.context)}</p>
         <h2 id="pjTitle" tabindex="-1">${esc(r.name)}</h2>
         <p class="pj-hl">${esc(r.headline || r.eli5)}</p>
         ${r.team ? `<p class="pj-team"><b>Team</b> ${esc(r.team)}</p>` : ''}

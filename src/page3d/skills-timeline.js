@@ -22,8 +22,8 @@ export const periodText = (s, now) => {
   const ps = periodsOf(s, now);
   return ps.map(([a, b], i) => {
     const last = i === ps.length - 1;
-    if (last && isOngoing(s)) return `${a}–`;
-    return a === b ? `${a}` : `${a}–${i === 0 && ps.length > 1 ? yy(b) : b}`;
+    if (last && isOngoing(s)) return `${a}-`;
+    return a === b ? `${a}` : `${a}-${i === 0 && ps.length > 1 ? yy(b) : b}`;
   }).join(' · ');
 };
 

@@ -28,7 +28,7 @@ const html = [
   sec(stats([
     { value: '2.45', unit: 'GHz', label: 'Antenna frequency' },
     { value: '>90', unit: '%', label: 'Size prediction ex vivo' },
-    { value: '50–70', unit: '%', label: 'Size prediction in vivo' },
+    { value: '50-70', unit: '%', label: 'Size prediction in vivo' },
     { value: '30', label: 'Fixture simulations: 21 liver, 9 lung' },
   ])),
 

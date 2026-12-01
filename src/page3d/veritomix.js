@@ -254,7 +254,7 @@ document.getElementById('main').innerHTML = `
       <div class="vx-links">
         <a href="/sections/projects.html#cassoulet">CASSOULET on Projects</a>
         <a href="/sections/research.html">PhD thesis</a>
-        <a href="/sections/builder.html">VeriTomiX Office (Agentic AI)</a>
+        <a href="/sections/builder.html">VeriTomiX Office (AI Builds)</a>
         <a href="/sections/contact.html">Contact</a>
       </div>
     </div>

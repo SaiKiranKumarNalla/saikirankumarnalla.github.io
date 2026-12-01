@@ -28,7 +28,7 @@
       "n": 1,
       "title": "Sponges that set the brightness",
       "eli5": "Holes in a printed cube decide how bright it glows.",
-      "detail": "Porosity encodes contrast (solidity 50–75 % → TBR 2.0–4.0). 36-cube phantom on GE DMI: designed contrast held; preparation drove day-to-day change.",
+      "detail": "Porosity encodes contrast (solidity 50-75 % → TBR 2.0-4.0). 36-cube phantom on GE DMI: designed contrast held; preparation drove day-to-day change.",
       "pubs": [
         "pesm2025",
         "sfpm2024"
@@ -46,18 +46,18 @@
           }
         ],
         "methods": [
-          "36-insert phantom (40 mm cubes in an S–Dp–T grid: solidity 50/60/70 %, pore distance 5/7/10 mm, targets 10/15/20 mm)",
+          "36-insert phantom (40 mm cubes in an S-Dp-T grid: solidity 50/60/70 %, pore distance 5/7/10 mm, targets 10/15/20 mm)",
           "Repeated [18F]FDG acquisitions on a TOF 5-ring GE Discovery MI, Q.Clear (BSREM) with IUCT clinical settings",
-          "Metrics: SUV, target representation index (RC), dilution coefficient, HU; Friedman + Kendall W, Wilcoxon–Holm, MAPE, TOST ±10/15 %"
+          "Metrics: SUV, target representation index (RC), dilution coefficient, HU; Friedman + Kendall W, Wilcoxon-Holm, MAPE, TOST ±10/15 %"
         ],
         "results": [
           "Designed contrast stayed visible on every day",
-          "Dilution coefficients clustered around theory (e.g. 70 % solidity: 0.32–0.40 vs 0.30), mostly inside the 10 % margin",
+          "Dilution coefficients clustered around theory (e.g. 70 % solidity: 0.32-0.40 vs 0.30), mostly inside the 10 % margin",
           "Only DCmax differed significantly across days (p = 0.03): preparation, not design, drove day-to-day change",
-          "CT attenuation drifted +1.5–2.7 HU/day as the print saturated with water"
+          "CT attenuation drifted +1.5-2.7 HU/day as the print saturated with water"
         ],
         "limitations": [
-          "Manual VOIs; SUV used total rather than fillable phantom weight (fixed in later studies: 4.5–4.6 L)",
+          "Manual VOIs; SUV used total rather than fillable phantom weight (fixed in later studies: 4.5-4.6 L)",
           "Material and preparation protocol need standardising"
         ]
       }
@@ -66,7 +66,7 @@
       "n": 2,
       "title": "The computer copies the cube",
       "eli5": "A computer-drawn cube looks just like the printed one.",
-      "detail": "Synthetic insertion (DUETTO) reproduced mean contrast within about 0–6 %; peak values stayed biased.",
+      "detail": "Synthetic insertion (DUETTO) reproduced mean contrast within about 0-6 %; peak values stayed biased.",
       "pubs": [
         "ecr2025"
       ],
@@ -85,8 +85,8 @@
         ],
         "results": [
           "No major visual difference between synthetic and acquired targets",
-          "Mean contrast matched within 0–6 % for 15 and 20 mm targets",
-          "Peak values stayed systematically higher in simulation (≈ 7–15 %)"
+          "Mean contrast matched within 0-6 % for 15 and 20 mm targets",
+          "Peak values stayed systematically higher in simulation (≈ 7-15 %)"
         ],
         "limitations": [
           "Only two target diameters",
@@ -122,7 +122,7 @@
         "results": [
           "Homogeneous mixing confirmed: every layer comparison inside 10 % bounds",
           "15 and 20 mm targets within 10 % of the designed TBR at both sites",
-          "Only 2–3 of 54 RC/TBR values exceeded 10 % MAPE",
+          "Only 2-3 of 54 RC/TBR values exceeded 10 % MAPE",
           "CT-based attenuation maps contributed equally at both sites"
         ],
         "limitations": [
@@ -135,7 +135,7 @@
       "n": 4,
       "title": "Tumours with patterns inside",
       "eli5": "Real tumours are patchy, so the printed ones are patchy too.",
-      "detail": "Nested necrosis-like inserts, [18F]FDG and [68Ga]PSMA. Gini index as physical heterogeneity truth; radiomic rank agreement ρ 0.76–0.92. CASSOULET reproduced the trends.",
+      "detail": "Nested necrosis-like inserts, [18F]FDG and [68Ga]PSMA. Gini index as physical heterogeneity truth; radiomic rank agreement ρ 0.76-0.92. CASSOULET reproduced the trends.",
       "pubs": [
         "quantreality",
         "eanm2025"
@@ -164,9 +164,9 @@
         ],
         "results": [
           "Designed patterns separable by first- and second-order metrics",
-          "Cross-tracer rank agreement: median ρ 0.76–0.92 (GLRLM strongest)",
+          "Cross-tracer rank agreement: median ρ 0.76-0.92 (GLRLM strongest)",
           "Gini trends matched between tracers and between experiment and simulation",
-          "Simulation reproduced trends more reliably than absolute texture values (median feature error 18–31 %)"
+          "Simulation reproduced trends more reliably than absolute texture values (median feature error 18-31 %)"
         ],
         "limitations": [
           "No full IBSI benchmark verification",
@@ -178,7 +178,7 @@
       "n": 5,
       "title": "Real tumour shapes, twice",
       "eli5": "Copy real tumour shapes, print them, and also hide them in a healthy scan.",
-      "detail": "8 TCIA lesion geometries, printed and inserted into healthy-volunteer total-body PET. Dice 0.67–0.92, cross-domain difference 0.04 ± 0.03.",
+      "detail": "8 TCIA lesion geometries, printed and inserted into healthy-volunteer total-body PET. Dice 0.67-0.92, cross-domain difference 0.04 ± 0.03.",
       "pubs": [
         "geoanchored"
       ],
@@ -195,15 +195,15 @@
           }
         ],
         "methods": [
-          "Eight TCIA-derived lesion geometries (5.9–23.6 mL, 40–66 mm), TBR 3:1–5:1",
+          "Eight TCIA-derived lesion geometries (5.9-23.6 mL, 40-66 mm), TBR 3:1-5:1",
           "Physical: porous PLA inserts in a Jaszczak phantom, 100 MBq [18F]FDG, OMNI Legend, BSREM",
           "Synthetic: inserted into healthy-volunteer total-body [18F]FDG PET via an OMNI-like forward projection and OSEM",
           "MTV (42 % max and peak), Dice, Jaccard, TBR, CRC, CoV, TLG"
         ],
         "results": [
           "Both pathways preserved lesion morphology",
-          "Dice 0.67–0.92 (physical) and 0.77–0.92 (synthetic); mean between-pathway difference 0.04 ± 0.03",
-          "Threshold MTVs exceeded source volumes in both domains (×1.3–2.3)",
+          "Dice 0.67-0.92 (physical) and 0.77-0.92 (synthetic); mean between-pathway difference 0.04 ± 0.03",
+          "Threshold MTVs exceeded source volumes in both domains (×1.3-2.3)",
           "Lesion-specific trends in TBR, contrast recovery and CoV preserved across domains"
         ],
         "limitations": [

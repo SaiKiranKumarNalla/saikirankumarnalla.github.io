@@ -3,7 +3,7 @@
   "title": "Lesion morphology prediction during microwave ablation for cancer",
   "degree": "MSc Biomechanical & Biomedical Engineering (M2), École Polytechnique · IP Paris",
   "host": "Hepta Medical, Paris (medtech startup)",
-  "dates": "March–August 2023",
+  "dates": "March-August 2023",
   "advisor": "Thomas Bancel, CEO",
   "confidential": "Industrial internship: this page shows the ideas and methods; clinical images and simulation outputs stay with Hepta Medical.",
   "eli5": "Doctors can cook a tumour from the inside with a tiny microwave needle. The hard part is knowing exactly how big the cooked zone gets. I measured it in experiments and rebuilt it in simulations so the device can predict it.",
@@ -11,7 +11,7 @@
    {
     "title": "The problem",
     "eli5": "Heat doesn't spread the same way in a living body.",
-    "text": "Microwave ablation destroys tumours with heat from a 2.45 GHz antenna. Ablation size follows the delivered energy closely ex vivo (>90 % prediction accuracy) but drops to 50–70 % in vivo.",
+    "text": "Microwave ablation destroys tumours with heat from a 2.45 GHz antenna. Ablation size follows the delivered energy closely ex vivo (>90 % prediction accuracy) but drops to 50-70 % in vivo.",
     "more": [
      "Blood vessels carry heat away (the heat-sink effect)",
      "Tissue contracts and changes its properties as it heats",
@@ -53,7 +53,7 @@
    {
     "title": "Outcome",
     "eli5": "The computer and the real burns agree on the trend.",
-    "text": "A benchmarked simulation framework supporting Hepta's radiometry-based prediction, with experiment–simulation correlation of maximum tissue temperature and ablation volume.",
+    "text": "A benchmarked simulation framework supporting Hepta's radiometry-based prediction, with experiment-simulation correlation of maximum tissue temperature and ablation volume.",
     "more": [
      "Foundation for preclinical analysis and early patient-specific simulations",
      "Tools: COMSOL Multiphysics, MATLAB, ex vivo experimentation, CT image analysis"
@@ -65,7 +65,7 @@
   "title": "Black Pearl: an autonomous underwater vehicle",
   "degree": "BTech Mechanical Engineering, Mahindra École Centrale (Mahindra University)",
   "team": "AUV MEC",
-  "dates": "2019–2020",
+  "dates": "2019-2020",
   "competition": "Singapore AUV Challenge (SAUVC)",
   "role": "Deputy team lead & mechanical subdivision lead",
   "eli5": "A small robot submarine that swims and makes decisions on its own. We designed it, built it, and took it to an international competition.",
@@ -76,8 +76,8 @@
     "text": "Design a vehicle within the SAUVC rule book and the team's own targets.",
     "more": [
      "Rule book: under 70 × 50 × 50 cm and 40 kg in air",
-     "Targets: 65 × 47.5 × 47.5 cm, 20–22 kg, 5 active degrees of freedom (surge, sway, heave, roll, yaw)",
-     "Slight positive buoyancy (4 %) and pitch within 0–10°",
+     "Targets: 65 × 47.5 × 47.5 cm, 20-22 kg, 5 active degrees of freedom (surge, sway, heave, roll, yaw)",
+     "Slight positive buoyancy (4 %) and pitch within 0-10°",
      "The report sets the design to favour stability over speed",
      "A complete AUV has three subsystems (mechanical, electrical, intelligence and vision); the project report documents the mechanical one"
     ],
@@ -93,7 +93,7 @@
     "eli5": "Test on the computer first, then build.",
     "text": "A systems-engineering V-cycle adapted for a student team: virtual prototyping, then a decision matrix, then physical prototyping.",
     "more": [
-     "Every component and the assembly rated 1–5 on stability & speed, modularity & structural integrity, ease of in-house fabrication, and aesthetics",
+     "Every component and the assembly rated 1-5 on stability & speed, modularity & structural integrity, ease of in-house fabrication, and aesthetics",
      "Threshold of 2.5/5 to move to a physical prototype",
      "5 design iterations and 2 loops back to verification; most changes caught virtually, before pre-qualification"
     ]
@@ -365,9 +365,9 @@
    {
     "title": "The final vehicle",
     "eli5": "It came out right on target.",
-    "text": "60 × 47 × 37.5 cm, 20.6 kg in air, positive buoyancy of 2.91 %, pitch 3–6°, with all 5 active degrees of freedom.",
+    "text": "60 × 47 × 37.5 cm, 20.6 kg in air, positive buoyancy of 2.91 %, pitch 3-6°, with all 5 active degrees of freedom.",
     "more": [
-     "Published at MTS/IEEE OCEANS 2021 (San Diego – Porto)",
+     "Published at MTS/IEEE OCEANS 2021 (San Diego, Porto)",
      "Project funded by École Centrale School of Engineering, Mahindra University"
     ],
     "figures": []

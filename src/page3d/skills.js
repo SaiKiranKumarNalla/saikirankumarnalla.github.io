@@ -21,7 +21,7 @@ const yrs = (s) => {
   if (s.state === 'next') return 'Planned';
   if (s.state === 'learning') return `Started ${s.since}`;
   if (s.periods && s.periods.length > 1) return periodText(s, NOW);
-  if (s.until) return s.until === s.since ? `${s.since}` : `${s.since}–${s.until}`;
+  if (s.until) return s.until === s.since ? `${s.since}` : `${s.since}-${s.until}`;
   const n = NOW - s.since;
   return n <= 0 ? 'Under 1 yr' : `${n} yr${n === 1 ? '' : 's'}`;
 };
@@ -144,7 +144,7 @@ function showTip(s, x, y) {
   if (!s) { tip.hidden = true; return; }
   const names = s.uses.map((u) => workById[u].name);
   tip.innerHTML = `<div class="sk-tip-head">${ico(s)}<div><b>${esc(s.name)}</b>
-    <span>${esc(data.kinds[s.kind].one)} · ${s.periods?.length > 1 ? `${periodText(s, NOW)} · ` : s.until ? `${s.since}–${s.until} · ` : s.since ? `since ${s.since} · ` : ''}${esc(data.states[s.state].name)}</span></div></div>
+    <span>${esc(data.kinds[s.kind].one)} · ${s.periods?.length > 1 ? `${periodText(s, NOW)} · ` : s.until ? `${s.since}-${s.until} · ` : s.since ? `since ${s.since} · ` : ''}${esc(data.states[s.state].name)}</span></div></div>
     <p>${esc(s.evidence)}</p><span class="sk-tip-uses">${usesTxt(s)}: ${esc(names.slice(0, 5).join(', '))}${names.length > 5 ? ` and ${names.length - 5} more` : ''}</span>`;
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight;

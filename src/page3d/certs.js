@@ -1,4 +1,4 @@
-// Certifications and training: shared renderer for the Skills, Agentic AI and Recruiter pages.
+// Certifications and training: shared renderer for the Skills, AI Builds and Recruiter pages.
 // Data lives in content/certifications.json. Logos are in public/media/logos/certs/.
 import data from '../../content/certifications.json';
 import './certs.css';

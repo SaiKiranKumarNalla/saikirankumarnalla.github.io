@@ -1,4 +1,4 @@
-// Agentic AI, on the layout kit: a hero with the shared agent loop, the four principles, each agent system as
+// AI Builds, on the layout kit: a hero with the shared agent loop, the four principles, each agent system as
 // its own stage (wide bands and splits that alternate) with a step band that lights in sync, then the app
 // screenshots, hierarchy and details beside it; toolbelt and roadmap; the AI certifications; a closing band.
 import builder from '../../content/ai-builder.json';
@@ -80,7 +80,7 @@ if (P['tenglish-lm']) {
   );
 }
 
-const heroHtml = `<p class="lk-k">Agentic AI</p>
+const heroHtml = `<p class="lk-k">AI Builds</p>
   <h1>${esc(builder.headline)}</h1>
   <p class="lk-lede">Agents do the work; I hold the gates. Every system here runs the same loop: written rules, agents that propose, evidence that is logged, and a person who accepts or sends the work back.</p>
   <div class="lk-btns">${btn({ href: '#kage', label: `See ${N} systems at work` })}${btn({ href: '#certs', label: 'AI certifications', ghost: true })}</div>`;

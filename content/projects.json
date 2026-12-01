@@ -323,7 +323,7 @@
     "id": "mupet",
     "name": "MuPET",
     "kind": "research",
-    "status": "published-preprint",
+    "status": "done",
     "year": 2025,
     "eli5": "Use the physics of how stuff spreads to make realistic fake scans.",
     "summary": "Mass-transport physics for synthetic PET data generation.",
@@ -366,7 +366,7 @@
   {
     "id": "kage-game",
     "name": "Kage Game Dev Pipeline",
-    "kind": "game dev · agentic AI",
+    "kind": "game dev · AI builds",
     "status": "active",
     "year": 2026,
     "eli5": "Three AI coding agents build my game in parallel, check each other's work, and I approve every merge.",
@@ -497,7 +497,7 @@
       "status": [
         "Continued-BPE extension cuts Mistral tekken human-typing fertility from 3.35 to 2.51 tok/word (+16k tokens) and GPT-4o o200k from 3.05 to 2.41 tok/word with 100% exact round-trip",
         "phonokey v2 reaches 2.82 tok/word and 0.53 spelling consistency with 100% exact recovery, outperforming base tekken (0.30) and sarvam-1 (0.38)",
-        "Downstream 25M-GPT test shows standard subword tokenizers converge near 3.17–3.39 human-typing BPC (spm_bpe-16k 3.17 vs tekken 3.36), while phonokey-v2 trades extra side-channel tokens for consistency (4.04 BPC)",
+        "Downstream 25M-GPT test shows standard subword tokenizers converge near 3.17-3.39 human-typing BPC (spm_bpe-16k 3.17 vs tekken 3.36), while phonokey-v2 trades extra side-channel tokens for consistency (4.04 BPC)",
         "Earlier 3-step prototype (7.6M seq2seq spelling normalizer achieving 6.5/10 exact words on 300 Dakshina sentences + QLoRA sarvam-1 reply model) is documented alongside the tokenizer suite",
         "Builds on the Google DeepMind Small Language Models learning path, completed in November 2026"
       ]

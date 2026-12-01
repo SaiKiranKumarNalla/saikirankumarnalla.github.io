@@ -75,7 +75,7 @@ const crew = sec(`${head({ kicker: 'How it is built', title: 'A multi-agent crew
 
 const closing = cta({
   kicker: 'More games', title: 'Back to the work', text: 'Kage is one of the projects built alongside the research.',
-  links: [{ href: '/sections/projects.html', label: 'Projects wall →' }, { href: '/sections/builder.html', label: 'Agentic AI →', ghost: true }],
+  links: [{ href: '/sections/projects.html', label: 'Projects wall →' }, { href: '/sections/builder.html', label: 'AI Builds →', ghost: true }],
 });
 
 mountPage({

@@ -58,7 +58,7 @@ export const PANELS = {
   },
   research: {
     title: 'PhD Thesis',
-    kicker: 'PhD · Université de Toulouse · 2023–2026',
+    kicker: 'PhD · Université de Toulouse · 2023-2026',
     html: () => `
       <h3 class="p-first">${esc(thesis.title)}</h3>
       <p class="p-meta">${thesis.labs.map(esc).join(' · ')} · Supervised by ${thesis.supervisors.map(esc).join(' & ')}</p>
@@ -82,7 +82,7 @@ export const PANELS = {
         <div class="p-card-top"><span class="p-kind">${esc(p.kind)}</span><span class="p-meta">${esc(p.years)}</span></div>
         <h4>${esc(p.name)}</h4>
         <p>${esc(p.eli5)}</p>
-      </a>`).join('') + `<div class="p-actions">${more('/sections/projects.html', 'Explore all projects in 3D')}${more('/sections/builder.html', 'AI agent systems: Agentic AI')}</div>`,
+      </a>`).join('') + `<div class="p-actions">${more('/sections/projects.html', 'Explore all projects in 3D')}${more('/sections/builder.html', 'AI agent systems: AI Builds')}</div>`,
   },
   publications: {
     title: 'Publications',
@@ -93,7 +93,7 @@ export const PANELS = {
     }).join('') + `<div class="p-actions">${more('/sections/publications.html', 'All publications')}</div>`,
   },
   builder: {
-    title: 'Agentic AI',
+    title: 'AI Builds',
     kicker: builder.headline,
     html: () => `
       <p class="p-lede">AI agent systems I designed and run: Kage's multi-agent development crew, VeriTomiX Office, and ANIMUS Jobs.</p>

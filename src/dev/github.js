@@ -8,13 +8,14 @@ const API = `https://api.github.com/users/${USER}`;
 const CACHE_KEY = 'dev-gh-cache-v2';
 const TTL = 60 * 60 * 1000;
 const NS = 'http://www.w3.org/2000/svg';
-// Featured projects that live in projects.json (Agentic AI page) are added to the terminal's project list
+// Featured projects that live in projects.json (AI Builds page) are added to the terminal's project list
 // and to the offline fallback below, so they appear even when GitHub is unreachable.
 const FROM_PROJECTS = ['tenglish-lm'];
 const asRepo = (p) => ({
   id: p.id, name: p.name, kind: p.kind, years: String(p.year), context: 'Personal research project',
   eli5: p.eli5, summary: p.summary, stack: p.stack, note: p.note,
-  url: ((p.links || []).find((l) => l.label === 'GitHub') || {}).href || '',
+  url: ((p.links || []).find((l) => /^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(l.href || '')) || {}).href || '',
+  status: p.status === 'done' ? 'Finished' : 'Active',
   links: p.links,
   more: p.more ? { problem: p.more.problem, approach: p.more.approach, status: p.more.status } : undefined,
 });
@@ -78,9 +79,11 @@ async function load() {
   return { ...out, live: true, cached: false };
 }
 
+// Only repositories that are public on GitHub appear in the offline list (TheraTrace is private and seg2d-lab has no remote).
+const publicUrl = (r) => r.url || ((r.links || []).find((l) => /^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(l.href || '')) || {}).href || '';
 function fallback() {
-  const slim = repos.map((r) => ({
-    name: r.name, url: r.url || '', desc: r.summary, lang: '', stars: 0, forks: 0, fork: false, pushed: '',
+  const slim = repos.filter((r) => publicUrl(r)).map((r) => ({
+    name: r.name, url: publicUrl(r), desc: r.summary, lang: '', stars: 0, forks: 0, fork: false, pushed: '',
     kind: r.kind, years: r.years, stack: r.stack,
   }));
   return { repos: slim, user: null, live: false };

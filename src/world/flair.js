@@ -146,7 +146,7 @@ export function makeKites({ count = 2 } = {}) {
         const R = b.R + Math.sin(t * 0.07 + b.drift) * 4;
         b.th += b.w * dt;
         const x = b.cx + Math.cos(b.th) * R, z = b.cz + Math.sin(b.th) * R;
-        // Wing beats: a short burst every 8–15 s; climbs a little while beating, sinks gently while soaring.
+        // Wing beats: a short burst every 8-15 s; climbs a little while beating, sinks gently while soaring.
         if (t > b.nextFlap) { b.flapStart = t; b.nextFlap = t + 8 + Math.random() * 7; }
         const ft = t - b.flapStart;
         const env = ft < 0 || ft > 1.8 ? 0 : Math.sin((ft / 1.8) * Math.PI) ** 0.6;

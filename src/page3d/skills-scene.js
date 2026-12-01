@@ -13,7 +13,7 @@ import { onTab } from './layout.js';
 const ORDER = { learnt: 0, learning: 1, next: 2 };
 export const sortSk = (a, b) => ORDER[a.state] - ORDER[b.state] || b.uses.length - a.uses.length;
 export const skillsOf = (d) => data.skills.filter((s) => s.domain === d).sort(sortSk);
-const SHORT = { imaging: 'Imaging', sim: 'Simulation', code: 'Code & ML', agents: 'Agentic AI', creative: '3D & creative', lab: 'Lab' };
+const SHORT = { imaging: 'Imaging', sim: 'Simulation', code: 'Code & ML', agents: 'AI Builds', creative: '3D & creative', lab: 'Lab' };
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => x * x * (3 - 2 * x);
 const tiny = (v) => Math.max(0.0001, v);

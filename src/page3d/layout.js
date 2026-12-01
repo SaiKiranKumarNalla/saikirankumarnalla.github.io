@@ -33,7 +33,7 @@
 //   list(items), chips(items), btn(link), esc(s)
 // Reveal on scroll: add class lk-rv (one element) or lk-rv-g (its children, staggered). Helpers already do.
 //
-// Stage builders: stages[id] = (ctx) => ({ update(t, dt, s), theme(pal) }) — called lazily when the stage
+// Stage builders: stages[id] = (ctx) => ({ update(t, dt, s), theme(pal) }), called lazily when the stage
 //   first comes near the viewport. ctx = { THREE, scene, camera, el, lowPower, reduceMotion, pal,
 //   view, tag(html, getPos, cls), invalidate() }.
 //   - Build objects into ctx.scene (lights are provided and follow the theme).

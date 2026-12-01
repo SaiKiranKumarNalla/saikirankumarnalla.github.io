@@ -1,4 +1,4 @@
-// 3D parts of the Agentic AI page, one builder per stage (layout.js stage builders):
+// 3D parts of the AI Builds page, one builder per stage (layout.js stage builders):
 //   heroStage      the loop every system shares: rules, agents propose, evidence, a person accepts or sends back.
 //   kageStage      Kage game crew: a task is queued, built in a git worktree, peer-reviewed, merged by a human.
 //   officeStage    VeriTomiX Office: founder -> Atlas -> 7 department heads (+ local specialists) -> approval gate.

@@ -35,14 +35,14 @@ const toolPill = (name) => {
 };
 
 const byStartDesc = (a, b) => b.start.localeCompare(a.start);
-const orgLogo = (e) => `<span class="r-org"><img src="${esc(e.logo)}" alt="${esc(e.logoAlt || e.org || e.school)}" width="40" height="40" loading="lazy" decoding="async"></span>`;
-const place = (e) => (e.city ? ` · ${esc(cap(e.city))}` : '');
+const orgLogo = (e) => (!e.logo ? '' : `<span class="r-org"><img src="${esc(e.logo)}" alt="${esc(e.logoAlt || e.org || e.school)}" width="40" height="40" loading="lazy" decoding="async"></span>`);
+const place = (e) => (e.city && e.city !== 'now' ? ` · ${esc(cap(e.city))}` : '');
 
 const experience = [...profile.experience].sort(byStartDesc).map((e) => `
-  <li class="r-entry">${orgLogo(e)}<div>
+  <li class="r-entry${e.logo ? '' : ' r-nologo'}">${orgLogo(e)}<div>
     <h3>${esc(e.role)}<span class="r-when">${esc(e.years)}</span></h3>
     <p class="r-org-name">${esc(e.org)}${place(e)}${e.group ? `<small>${esc(e.group)}</small>` : ''}</p>
-    <ul class="r-points">${e.points.slice(0, 2).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${e.points.length ? `<ul class="r-points">${e.points.slice(0, 2).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     ${e.partners ? `<ul class="r-partners" aria-label="Partners">${e.partners.map((p) => `<li title="${esc(p.note)}"><img src="${esc(p.logo)}" alt="" width="18" height="18" loading="lazy" decoding="async">${esc(p.name)}</li>`).join('')}</ul>` : ''}
   </div></li>`).join('');
 
@@ -68,7 +68,7 @@ const NOW = skills.now;
 const years = (s) => {
   if (s.state === 'next') return 'Planned';
   if (s.state === 'learning') return `Learning, ${s.since}`;
-  if (s.until) return s.until === s.since ? `${s.since}` : `${s.since}–${s.until}`;
+  if (s.until) return s.until === s.since ? `${s.since}` : `${s.since}-${s.until}`;
   const n = NOW - s.since;
   return n <= 0 ? 'Under 1 yr' : `${n} yr${n === 1 ? '' : 's'}`;
 };
@@ -196,7 +196,7 @@ document.getElementById('main').innerHTML = `
 </section>
 
 <section class="r-sec" id="ai" aria-labelledby="h-ai">
-  ${head('Agentic AI', '<span id="h-ai">Agent systems</span>', esc(builder.headline))}
+  ${head('AI Builds', '<span id="h-ai">Agent systems</span>', esc(builder.headline))}
   <ul class="r-grid r-grid3">${builds.map((p) => `<li class="r-card r-glass r-static"><span class="r-tag">${esc(p.kind)} · ${p.year}</span><b>${esc(p.name)}</b><p>${esc(p.eli5)}</p></li>`).join('')}</ul>
   <ul class="r-principles">${builder.principles.map((p) => `<li><b>${esc(p.title)}.</b> ${esc(p.text)}</li>`).join('')}</ul>
   <a class="r-more" href="/sections/builder.html">How the agent systems are built</a>

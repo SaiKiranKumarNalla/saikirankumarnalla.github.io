@@ -12,7 +12,7 @@
       "PET/CT",
       "phantoms"
     ],
-    "summary": "Porous 3D-printed cubes encode PET contrast through their solidity (50–75 % → target-to-background 2.0–4.0). A 36-insert phantom scanned repeatedly on a GE Discovery MI kept its designed contrast across preparations; day-to-day differences came from preparation, not design."
+    "summary": "Porous 3D-printed cubes encode PET contrast through their solidity (50-75 % → target-to-background 2.0-4.0). A 36-insert phantom scanned repeatedly on a GE Discovery MI kept its designed contrast across preparations; day-to-day differences came from preparation, not design."
   },
   {
     "id": "dualcentre",
@@ -72,7 +72,7 @@
       "anthropomorphic lesions",
       "lesion insertion"
     ],
-    "abstract": "Background: Physical PET phantoms provide measurable ground truth but lack realistic anatomical backgrounds, whereas synthetic lesion insertion enables controlled lesions in clinical images but depends on a computational model. Direct numerical equivalence between these domains is therefore neither expected nor required. This study evaluated a geometry-anchored dual-domain framework in which the same clinically derived lesion geometries were realised as physical 3D-printed inserts and as synthetic lesions embedded in healthy-volunteer PET backgrounds.\n\nMethods: Eight anthropomorphic lesion geometries derived from open clinical imaging data were selected to span volumes of 5.9–23.6 mL, varied axis dimensions, and prescribed target-to-background ratios of 3:1–5:1. Each geometry was fabricated as a porous 3D-printed insert and scanned in an [18F]FDG-filled Jaszczak phantom on a GE OMNI Legend using block-sequential regularised expectation maximisation. The same geometries were converted to digital masks and inserted into healthy-volunteer total-body [18F]FDG PET backgrounds using an analytical OMNI-like forward-projection and ordered-subset expectation maximisation reconstruction pipeline. The study did not test absolute interchangeability. It assessed geometric fidelity within each domain and the preservation of lesion-specific quantitative behaviour across domains. Metabolic tumour volume, Dice similarity coefficient, Jaccard index, target-to-background ratio, contrast recovery coefficient, coefficient of variation, and total lesion glycolysis were evaluated.\n\nResults: Both realisation pathways preserved the overall morphology of the source lesions. Threshold-based metabolic tumour volumes exceeded source geometry volumes in both domains, with ratios of 1.3–2.1 using 42% of maximum uptake and 1.4–2.3 using 42% of peak uptake. Dice similarity coefficients ranged from 0.67 to 0.92 for the physical pathway and from 0.77 to 0.92 for the synthetic pathway; the mean absolute difference between pathways was 0.04 ± 0.03. Jaccard indices ranged from 0.50 to 0.85 and 0.62 to 0.85, respectively. Lesion-specific trends in target-to-background ratio, contrast recovery, and coefficient of variation were broadly preserved. Seven of eight lesions showed contrast recovery differences below 10%, while the highest-contrast compact lesion was a consistent stress case. The synthetic reconstruction produced a different background noise texture, confirming that voxel-level equivalence should not be inferred.\n\nConclusion: A shared lesion geometry can connect a physically measurable phantom experiment with an anatomically realistic synthetic experiment without treating the two datasets as interchangeable. The proposed dual-domain architecture is best interpreted as a complementary ground-truth framework: the physical branch provides experimental anchoring, while the synthetic branch provides clinical context and scalability. Larger matched studies are required before scanner-specific quantitative prediction or radiomic equivalence can be claimed."
+    "abstract": "Background: Physical PET phantoms provide measurable ground truth but lack realistic anatomical backgrounds, whereas synthetic lesion insertion enables controlled lesions in clinical images but depends on a computational model. Direct numerical equivalence between these domains is therefore neither expected nor required. This study evaluated a geometry-anchored dual-domain framework in which the same clinically derived lesion geometries were realised as physical 3D-printed inserts and as synthetic lesions embedded in healthy-volunteer PET backgrounds.\n\nMethods: Eight anthropomorphic lesion geometries derived from open clinical imaging data were selected to span volumes of 5.9-23.6 mL, varied axis dimensions, and prescribed target-to-background ratios of 3:1-5:1. Each geometry was fabricated as a porous 3D-printed insert and scanned in an [18F]FDG-filled Jaszczak phantom on a GE OMNI Legend using block-sequential regularised expectation maximisation. The same geometries were converted to digital masks and inserted into healthy-volunteer total-body [18F]FDG PET backgrounds using an analytical OMNI-like forward-projection and ordered-subset expectation maximisation reconstruction pipeline. The study did not test absolute interchangeability. It assessed geometric fidelity within each domain and the preservation of lesion-specific quantitative behaviour across domains. Metabolic tumour volume, Dice similarity coefficient, Jaccard index, target-to-background ratio, contrast recovery coefficient, coefficient of variation, and total lesion glycolysis were evaluated.\n\nResults: Both realisation pathways preserved the overall morphology of the source lesions. Threshold-based metabolic tumour volumes exceeded source geometry volumes in both domains, with ratios of 1.3-2.1 using 42% of maximum uptake and 1.4-2.3 using 42% of peak uptake. Dice similarity coefficients ranged from 0.67 to 0.92 for the physical pathway and from 0.77 to 0.92 for the synthetic pathway; the mean absolute difference between pathways was 0.04 ± 0.03. Jaccard indices ranged from 0.50 to 0.85 and 0.62 to 0.85, respectively. Lesion-specific trends in target-to-background ratio, contrast recovery, and coefficient of variation were broadly preserved. Seven of eight lesions showed contrast recovery differences below 10%, while the highest-contrast compact lesion was a consistent stress case. The synthetic reconstruction produced a different background noise texture, confirming that voxel-level equivalence should not be inferred.\n\nConclusion: A shared lesion geometry can connect a physically measurable phantom experiment with an anatomically realistic synthetic experiment without treating the two datasets as interchangeable. The proposed dual-domain architecture is best interpreted as a complementary ground-truth framework: the physical branch provides experimental anchoring, while the synthetic branch provides clinical context and scalability. Larger matched studies are required before scanner-specific quantitative prediction or radiomic equivalence can be claimed."
   },
   {
     "id": "cassoulet-ms",
@@ -92,13 +92,13 @@
     "year": 2026,
     "status": "in-preparation",
     "tags": [
-      "agentic AI",
+      "AI builds",
       "virtual patients"
     ]
   },
   {
     "id": "e4h2024",
-    "title": "3D Printed \"Analog\" Ground Truth & Anthropomorphic Lesion Evaluation – Pilot Study",
+    "title": "3D Printed \"Analog\" Ground Truth & Anthropomorphic Lesion Evaluation, Pilot Study",
     "venue": "Engineering for Health (E4H) · Institut Polytechnique de Paris",
     "year": 2024,
     "status": "conference",
@@ -164,7 +164,7 @@
   {
     "id": "oceans2021",
     "title": "Systems Engineering V-Cycle Approach for Design and Development of Autonomous Underwater Vehicle",
-    "venue": "OCEANS 2021: San Diego – Porto (MTS/IEEE)",
+    "venue": "OCEANS 2021: San Diego, Porto (MTS/IEEE)",
     "year": 2021,
     "status": "published",
     "doi": "10.23919/oceans44145.2021.9705756",

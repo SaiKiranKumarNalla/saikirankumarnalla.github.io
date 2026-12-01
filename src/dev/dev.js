@@ -148,7 +148,8 @@ const commands = {
     if (!id) return print('usage: cat <project-id|paper-id>   (try: ls projects)');
     const r = findRepo(id);
     if (r) {
-      const lines = [H(r.name), M(`${r.kind} · ${r.years} · ${r.context}`), '', r.summary, ''];
+      const lines = [H(r.name), M(`${r.kind} · ${r.years}${r.status ? ` · ${r.status}` : ''} · ${r.context}`), '', r.summary, ''];
+      if (r.brief) lines.push(H('Problem'), r.brief.problem, '', H('What I built'), r.brief.built, '', H('Result'), r.brief.result, '');
       if (r.eli5) lines.push([M('In short: '), r.eli5], '');
       const m = r.more;
       if (m) {
@@ -223,8 +224,8 @@ const commands = {
     const art = ['  ____  _  ', ' / ___|| | ', ' \\___ \\| |/', '  ___) |   <', ' |____/|_|\\_\\'];
     const info = [
       ['sai', `@${'portfolio'}`], ['---', ''], ['Name', profile.displayName], ['Role', profile.headline],
-      ['Location', profile.location], ['PhD', `${ed.degree.replace('PhD, ', '')} (${ed.years})`],
-      ['Languages', 'Python, MATLAB, JavaScript, CUDA'], ['Tools', tools.join(', ')],
+      ['Location', profile.location], ['PhD', `${ed.degree.replace('PhD, ', '')} (${ed.years}, finished)`],
+      ['Languages', 'Python, MATLAB, JavaScript, CUDA, C/C++ (basic)'], ['Tools', tools.join(', ')],
       ['Uptime', `${NOW - first} years since first project (${first})`], ['Spoken', profile.languages.join(', ')],
     ];
     printAll(info.map(([k, v], i) => [{ t: pad(art[i] || '', 14), cls: 'k' }, k === 'sai' ? { t: 'sai', cls: 'ok h' } : { t: pad(k, 10), cls: 'ok' }, k === 'sai' ? { t: v, cls: 'h' } : v]));
@@ -259,7 +260,7 @@ const commands = {
     const hits = [];
     const add = (where, text) => { if (text && String(text).toLowerCase().includes(q)) hits.push([where, String(text)]); };
     repos.forEach((r) => {
-      [r.name, r.kind, r.context, r.summary, r.eli5, ...(r.stack || []), ...((r.more && r.more.approach) || []), ...((r.more && r.more.outcome) || []), ...((r.more && r.more.status) || []), r.more && r.more.problem].forEach((t) => add(`projects/${r.id}`, t));
+      [r.name, r.kind, r.context, r.summary, r.eli5, ...(r.stack || []), ...((r.more && r.more.approach) || []), ...((r.more && r.more.outcome) || []), ...((r.more && r.more.status) || []), r.more && r.more.problem, r.brief && r.brief.problem, r.brief && r.brief.built, r.brief && r.brief.result].forEach((t) => add(`projects/${r.id}`, t));
     });
     skillsData.skills.forEach((x) => { add(`skills/${x.id}`, x.name); add(`skills/${x.id}`, x.evidence); });
     certData.items.forEach((c) => { add(`certs/${c.id}`, c.title); add(`certs/${c.id}`, c.issuer); (c.badges || []).forEach((b) => add(`certs/${c.id}`, b.title)); });

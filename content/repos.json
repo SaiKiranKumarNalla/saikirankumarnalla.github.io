@@ -1,9 +1,244 @@
 [
   {
+    "id": "theratrace",
+    "name": "TheraTrace",
+    "kind": "PET/CT AI evaluation",
+    "years": "2026",
+    "status": "Active, benchmark done, reporting in progress",
+    "context": "VeriTomiX project · private repository",
+    "domain": "imaging",
+    "cover": "/media/projects/cover-theratrace.svg",
+    "eli5": "Does an AI that outlines tumours on PET scans lead to the same treatment decision as a human expert?",
+    "headline": "A zero-shot test of the autoPET III winner on paired PSMA and FDG PET/CT: do segmentation errors change the treatment decision?",
+    "summary": "Tests a public lesion-segmentation model, without retraining, on 100 men with prostate cancer from an external centre, and checks whether published LuPSMA eligibility criteria (TheraP, VISION, FDG screen) give the same answer on the model's outlines as on the expert's. A rule-grounded, fact-checked report layer is in progress.",
+    "brief": {
+      "problem": "Segmentation models are judged by Dice, but clinicians care about the decision a scan supports: whether a man with advanced prostate cancer is eligible for LuPSMA therapy.",
+      "built": "A pipeline that runs LesionTracer, the autoPET III winner, with unchanged weights on 100 DEEP-PSMA patients with one PSMA and one FDG PET/CT each. It harmonises lesion borders with the dataset's own SUV rule, finds FDG-positive, PSMA-negative disease, and applies TheraP, VISION and FDG-screen criteria in code. Execution was delegated to Mistral Vibe and reviewed by Claude.",
+      "result": "After harmonisation, Dice rose from 0.75 to 0.94 on FDG and from 0.61 to 0.96 on PSMA, so most of the gap was border convention. Decision agreement with the expert labels was 85 of 100 for VISION, 82 of 100 for TheraP and 76 of 100 for the FDG screen (kappa 0.69, 0.52 and 0.49). Whether the disagreements are clinically wrong still needs review by nuclear medicine physicians."
+    },
+    "stats": [
+      {
+        "value": "100",
+        "label": "patients, external centre"
+      },
+      {
+        "value": "0.61 to 0.96",
+        "label": "PSMA Dice, before and after harmonisation"
+      },
+      {
+        "value": "85 / 100",
+        "label": "VISION decisions matching the expert"
+      }
+    ],
+    "cardStat": {
+      "value": "100",
+      "label": "patients, external centre"
+    },
+    "tools": [
+      "Python"
+    ],
+    "stack": [
+      "PyTorch",
+      "nnU-Net",
+      "TotalSegmentator",
+      "Mistral Vibe",
+      "MedGemma (in progress)"
+    ],
+    "role": "Designed the study, the harmonisation step and the eligibility rules engine. Data are CC BY-NC; the repository is private and no patient images or masks are shown here.",
+    "team": "Sai Kiran Kumar Nalla"
+  },
+  {
+    "id": "hemoflow-bench",
+    "name": "hemoflow-bench",
+    "kind": "CFD benchmark",
+    "years": "2026",
+    "status": "Active, corpus complete",
+    "context": "VeriTomiX project · open source (MIT)",
+    "domain": "fluids",
+    "cover": "/media/projects/cover-hemoflow-bench.svg",
+    "eli5": "A big library of blood-flow simulations in tiny channels, run on cloud computers.",
+    "headline": "A 1,139-run CFD campaign of red-blood-cell suspensions in 13 microfluidic channel shapes, with OpenFOAM and FEniCSx solvers.",
+    "summary": "hemoflow simulates 2D red-blood-cell suspensions in microfluidic channels with Newtonian, Bird-Carreau and two-phase Euler-Euler models, plug-in geometries, closures and solver backends.",
+    "brief": {
+      "problem": "Blood flow in microfluidic devices depends on channel shape, shear and haematocrit, and a systematic simulation corpus across these shapes was needed.",
+      "built": "The mathematical formulation and nondimensionalisation were designed with a human in the loop. Mistral Large 4, through Mistral Vibe, wrote the solver code and ran the campaign on sandboxed GCP SPOT CPU virtual machines (OpenFOAM v2306 and FEniCSx in Docker). The repository also has plug-in geometries, closures, post-processing, tests and an interactive explorer.",
+      "result": "1,139 converged CFD runs over 13 geometry families, Reynolds number 0.73 to 59, inlet haematocrit 0.01 to 0.60 and nominal wall shear stress 2 to 115 Pa. Physics-informed and neural-operator surrogates are interfaces only; no trained surrogate results are published yet."
+    },
+    "stats": [
+      {
+        "value": "1,139",
+        "label": "CFD runs, all converged"
+      },
+      {
+        "value": "13",
+        "label": "channel geometry families"
+      },
+      {
+        "value": "346",
+        "label": "tests locally"
+      }
+    ],
+    "cardStat": {
+      "value": "1,139",
+      "label": "CFD runs"
+    },
+    "tools": [
+      "Python",
+      "OpenFOAM",
+      "FEniCSx"
+    ],
+    "stack": [
+      "Docker",
+      "GCP virtual machines",
+      "Mistral Vibe",
+      "Euler-Euler two-phase flow"
+    ],
+    "role": "Author of the 2023 COMSOL work and all simulation campaigns. The 2023 COMSOL study is co-authored with Elio Gereige.",
+    "team": "Sai Kiran Kumar Nalla",
+    "links": [
+      {
+        "label": "GitHub: hemoflow-bench",
+        "href": "https://github.com/SaiKiranKumarNalla/hemoflow-bench"
+      },
+      {
+        "label": "Interactive explorer",
+        "href": "https://saikirankumarnalla.github.io/hemoflow-bench/"
+      }
+    ]
+  },
+  {
+    "id": "auv-hull-surrogate",
+    "name": "AUV Hull Surrogate",
+    "kind": "CFD and physics-AI benchmark",
+    "years": "2026",
+    "status": "Active, personal project",
+    "context": "Personal project",
+    "domain": "fluids",
+    "cover": "/media/projects/cover-auv-hull-surrogate.svg",
+    "eli5": "Can an AI model replace slow flow simulations when designing the hull of an underwater robot?",
+    "headline": "An automated OpenFOAM pipeline, 6-DOF vehicle dynamics and a fair benchmark of physics-AI models on the data it produces.",
+    "summary": "An automated OpenFOAM CFD pipeline with gates at every stage, a Fossen 6-DOF simulator validated on REMUS 100, and a benchmark of neural-network surrogates. PINN surrogates: tried, not complete (in progress).",
+    "brief": {
+      "problem": "How well can modern physics-AI models replace CFD for vehicle design, and which architecture wins where?",
+      "built": "A pipeline from design recipe to geometry check, mesh, OpenFOAM and a checked result, where any sample that fails a gate is logged and rejected. A replication of Vardhan et al. (2023) on 3,021 published Myring hulls, and a Fossen 6-DOF simulator validated on REMUS 100. The multi-family CFD corpus is still running.",
+      "result": "The OpenFOAM setup matches the paper's reference drag within 2.8 % on the validation hulls, with a grid-convergence index of 0.86 %. A physics-hybrid 5-member ensemble reaches 1.59 % mean error on drag, against 1.85 % reported in the paper. Fat hulls stay at 11 to 19 % error for every model."
+    },
+    "stats": [
+      {
+        "value": "3,021",
+        "label": "published hulls replicated"
+      },
+      {
+        "value": "1.59 %",
+        "label": "drag error, physics-hybrid ensemble"
+      },
+      {
+        "value": "0.86 %",
+        "label": "grid-convergence index"
+      }
+    ],
+    "cardStat": {
+      "value": "1.59 %",
+      "label": "drag error, ensemble"
+    },
+    "tools": [
+      "Python",
+      "OpenFOAM"
+    ],
+    "stack": [
+      "PINN surrogates (tried, not complete)",
+      "Fossen 6-DOF",
+      "REMUS 100",
+      "Docker",
+      "GCP virtual machines"
+    ],
+    "role": "Personal project, not part of VeriTomiX.",
+    "team": "Sai Kiran Kumar Nalla",
+    "links": [
+      {
+        "label": "GitHub: auv-hull-surrogate",
+        "href": "https://github.com/SaiKiranKumarNalla/auv-hull-surrogate"
+      }
+    ]
+  },
+  {
+    "id": "seg2d-lab",
+    "name": "seg2d-lab",
+    "kind": "Medical image segmentation",
+    "years": "2026",
+    "status": "Active, multi-centre study in progress",
+    "context": "Personal learning project",
+    "domain": "imaging",
+    "cover": "/media/projects/cover-seg2d-lab.svg",
+    "eli5": "A ladder of 23 image-segmentation models, from the simplest to the newest, trained and compared on the same polyp images.",
+    "headline": "2D polyp segmentation on Kvasir-SEG: an architecture ladder with MLOps basics.",
+    "summary": "A small, readable learning repository with 23 segmentation architectures ordered from simple to complex, one training loop with MLflow, configs, early stopping, tests, CI and ONNX export, and Colab notebooks that train and evaluate the whole ladder. Educational, not a medical device.",
+    "brief": {
+      "problem": "How do 2D segmentation architectures, from the classic ladder to recent polyp and foundation models, compare on the same images and on unseen centres?",
+      "built": "23 architectures, from FCN and U-Net to SegFormer, PraNet and DINOv3-based models, on Kvasir-SEG (1000 images with masks), with a single training loop, an MLflow log, and a Gradio demo. A multi-centre study over six Colab notebooks, including an unseen-centre benchmark, is in progress.",
+      "result": "No results are published yet: the results table is generated from the runs and is still empty."
+    },
+    "stats": [
+      {
+        "value": "23",
+        "label": "segmentation architectures"
+      },
+      {
+        "value": "1000",
+        "label": "Kvasir-SEG images"
+      }
+    ],
+    "cardStat": {
+      "value": "23",
+      "label": "architectures"
+    },
+    "tools": [
+      "Python"
+    ],
+    "stack": [
+      "PyTorch",
+      "MLflow",
+      "U-Net",
+      "SegFormer",
+      "SAM2",
+      "DINOv3"
+    ],
+    "role": "Built the ladder, the training loop and the evaluation scripts. Built with Mistral Vibe. No public repository.",
+    "team": "Sai Kiran Kumar Nalla"
+  },
+  {
+    "id": "agent-harness",
+    "name": "Sandboxed AI-agent harness",
+    "kind": "AI evaluation",
+    "years": "2026",
+    "status": "Active",
+    "context": "VeriTomiX project",
+    "domain": "ai",
+    "cover": "/media/projects/cover-agent-harness.svg",
+    "eli5": "A safe testing room where different AI models and coding agents do the same job, and every step is logged.",
+    "headline": "Benchmarks and orchestrates Mistral, DeepSeek, Claude Code and Codex in a sandbox, with review and traceable logs.",
+    "summary": "A harness that runs AI models and coding agents in a sandbox, so their work can be compared and reviewed, with traceable logs of every step.",
+    "brief": {
+      "problem": "AI models and coding agents are hard to compare fairly when each one runs in a different setup and leaves no record.",
+      "built": "A sandboxed harness that benchmarks and orchestrates Mistral, DeepSeek, Claude Code and Codex, with human review and traceable logs. It sits in the VeriTomiX project next to hemoflow-bench and TheraTrace.",
+      "result": "No numbers are published for this harness."
+    },
+    "stack": [
+      "Mistral",
+      "DeepSeek",
+      "Claude Code",
+      "Codex",
+      "Sandbox"
+    ],
+    "role": "Built and runs the harness as part of the VeriTomiX project.",
+    "team": "Sai Kiran Kumar Nalla"
+  },
+  {
     "id": "cassoulet",
     "name": "CASSOULET PET Suite",
     "kind": "PET/CT simulator",
-    "years": "2024–2026",
+    "years": "2024-2026",
+    "status": "Active, open source",
     "context": "PhD · IUCT Oncopole",
     "eli5": "A flight simulator for PET scanners: put in a virtual patient, get the image a real scanner would make.",
     "summary": "Compositional Anthropomorphic Spatial Synthesizer for ground-truth Lesion Export: an analytical PET/CT simulator that inserts uniform, heterogeneous and patient-shaped lesions into phantom or patient data on modern scanners.",
@@ -105,6 +340,7 @@
     "name": "MuPET: Multiphysics PET",
     "kind": "Synthetic data",
     "years": "2025",
+    "status": "Finished, preprint 2025",
     "context": "PhD side project · medRxiv preprint (2025)",
     "eli5": "Use the physics of how things spread through tissue to make realistic, fully known fake PET scans.",
     "summary": "Couples computational mass-transport physics with PET simulation to generate synthetic PET data whose ground-truth activity is known.",
@@ -127,11 +363,11 @@
     "brief": {
       "problem": "PET research needs ground-truth activity distributions that clinical data and physical phantoms cannot fully provide, and 3D-printed phantom designs are only tested after they have been printed and scanned.",
       "built": "A multiphysics framework: tracer transport and radioactive decay (decay diffusion) are simulated inside a custom phantom geometry, the activity is converted to PET-equivalent count maps, and a pseudo-Poisson noise model calibrated to the scanner makes the images realistic. VOI and ROI analysis gives recovery coefficient, target contrast ratio, coefficient of variability and activity profiles.",
-      "result": "Simulated activities matched decay-corrected measurements within 0.4–1.2 %; image noise (COV 3.9–4.0 %) matched the acquisitions (3.8–3.9 %), with mean biases within 10 %."
+      "result": "Simulated activities matched decay-corrected measurements within 0.4-1.2 %; image noise (COV 3.9-4.0 %) matched the acquisitions (3.8-3.9 %), with mean biases within 10 %."
     },
     "stats": [
       {
-        "value": "0.4–1.2 %",
+        "value": "0.4-1.2 %",
         "label": "activity error vs measured"
       },
       {
@@ -171,6 +407,7 @@
     "name": "Bench test for pulmonary valve implantation",
     "kind": "Surgical simulation bench",
     "years": "2022",
+    "status": "Finished",
     "context": "M1 internship · Hôpital Marie Lannelongue (Groupe Hospitalier Paris Saint-Joseph)",
     "eli5": "A 3D-printed heart on a bench, so cardiologists can rehearse fitting a new valve before the real operation.",
     "summary": "Redesign of a surgical simulation bench test for percutaneous pulmonary valve implantation (PPVI) in congenital heart disease, advised by Dr Sébastien Hascoët.",
@@ -179,7 +416,7 @@
       "approach": [
         "Pipeline from patient CT/MR to segmentation and a 3D-printed model of the outflow tract",
         "Bench replicating the cath-lab procedure: flow inlet and outlet, contrast injection and balloon dilation",
-        "Benchmarked against a commercial bench (4–6 min setup, negligible leakage)",
+        "Benchmarked against a commercial bench (4-6 min setup, negligible leakage)",
         "New connector and holder design for faster setup and fewer leaks"
       ],
       "outcome": [
@@ -195,7 +432,7 @@
     "brief": {
       "problem": "In congenital right-ventricular outflow tract dysfunction, a valve is implanted by catheter. Landing-zone diameter, balloon size, feasibility and the absence of coronary compression are hard to judge beforehand. Available simulation benches reproduce the geometry well but the flow poorly.",
       "built": "A review of the image-guided pipeline (CT/MR/angiography, segmentation, 3D model, fusion imaging) and of the current bench: heart and oesophagus holders in a plexiglass tank, ultrasound access, flow inlet and outlet, contrast injection and balloon dilation. Its fixed connectors made set-up slow and leaked. The proposed PPVI bench keeps the materials of the current bench, borrows the compactness of the Biomodex device and improves the connections.",
-      "result": "A compact bench concept with lower setup time, benchmarked against a commercial bench (4–6 min setup, negligible leakage), plus clinical needs gathered by observing live procedures."
+      "result": "A compact bench concept with lower setup time, benchmarked against a commercial bench (4-6 min setup, negligible leakage), plus clinical needs gathered by observing live procedures."
     },
     "tools": [
       "Autodesk Meshmixer"
@@ -221,7 +458,7 @@
     ],
     "stats": [
       {
-        "value": "4–6 min",
+        "value": "4-6 min",
         "label": "set-up of the commercial bench used as benchmark"
       }
     ]
@@ -231,6 +468,7 @@
     "name": "Soft particles for drug delivery",
     "kind": "Microfluidics",
     "years": "2022",
+    "status": "Finished",
     "context": "Research internship · LadHyX, École Polytechnique",
     "eli5": "Watch tiny soft gel beads squeeze through channels to learn how drug carriers might move in blood.",
     "summary": "Experiments on soft gels and particle suspensions as model drug-delivery systems, with Gabriel Amselem and Charles Paul Moore.",
@@ -269,14 +507,15 @@
     "id": "electrodes",
     "name": "Flexible dry electrodes",
     "kind": "Medical device design",
-    "years": "2022–2023",
+    "years": "2022-2023",
+    "status": "Finished",
     "context": "Master's design project (MEC 659) · with Manitty",
     "eli5": "Sticky gel patches are messy; we designed soft, dry electrodes that still read the heart while you move.",
     "summary": "Design, fabrication and characterisation of flexible dry electrodes for physiological measurements on the move, for the sleep-monitoring startup Manitty. Team: Sai Kiran Kumar Nalla, Yuhui Wang, Koohyar Habibi.",
     "more": {
       "problem": "Wet gel electrodes are uncomfortable for long recordings and dry electrodes struggle with skin impedance and motion artefacts.",
       "approach": [
-        "Design constraints from literature: diameter under 10–20 mm, contact area at least 6 cm², contact impedance 20–40 kΩ, 95–98 % correlation with wet electrodes at rest and 85–90 % in motion, €10–30 per electrode",
+        "Design constraints from literature: diameter under 10-20 mm, contact area at least 6 cm², contact impedance 20-40 kΩ, 95-98 % correlation with wet electrodes at rest and 85-90 % in motion, €10-30 per electrode",
         "Fabricated flexible pin electrodes in PDMS with conductive PEDOT:PSS and graphite, plus 3D-printed variants",
         "Mechanical characterisation by atomic force microscopy (surface and Young's modulus), then electrical characterisation in vitro"
       ],
@@ -292,8 +531,8 @@
     ],
     "headline": "Gel-free, flexible pin electrodes in PDMS with PEDOT:PSS and graphite, designed for the sleep-monitoring startup Manitty to record while the wearer moves.",
     "brief": {
-      "problem": "Wet gel electrodes are uncomfortable over long recordings, and dry electrodes struggle with the skin's stratum corneum (10–20 µm), skin impedance and motion artefacts. Hair adds to the pin length needed on animals.",
-      "built": "Targets from the literature: contact diameter under 10–20 mm, at least 6 cm² of skin contact, 20–40 kΩ contact impedance, 4–6 h of fabrication, 1–2 years of use, EUR 10–30 per electrode, and 95–98 % correlation with wet electrodes at rest (85–90 % in motion). Flexible pin electrodes were moulded in PDMS with PEDOT:PSS and graphite, alongside 3D-printed, silver-coated and composite versions.",
+      "problem": "Wet gel electrodes are uncomfortable over long recordings, and dry electrodes struggle with the skin's stratum corneum (10-20 µm), skin impedance and motion artefacts. Hair adds to the pin length needed on animals.",
+      "built": "Targets from the literature: contact diameter under 10-20 mm, at least 6 cm² of skin contact, 20-40 kΩ contact impedance, 4-6 h of fabrication, 1-2 years of use, EUR 10-30 per electrode, and 95-98 % correlation with wet electrodes at rest (85-90 % in motion). Flexible pin electrodes were moulded in PDMS with PEDOT:PSS and graphite, alongside 3D-printed, silver-coated and composite versions.",
       "result": "AFM gave average Young's moduli of 2.3 MPa (PDMS base) to 4.8 MPa (PDMS pins), and 3.9 to 4.5 MPa with graphite. Impedance spectroscopy on the first prototypes pointed to a capacitance problem. The prototypes were then scored against the constraints in a design evaluation."
     },
     "tools": [],
@@ -301,18 +540,18 @@
     "domain": "devices",
     "cover": "/media/projects/electrodes/cover-printed-gold.webp",
     "cardStat": {
-      "value": "20–40 kΩ",
+      "value": "20-40 kΩ",
       "label": "impedance target"
     },
     "role": "Team project: literature review and design constraints, mould trials, PDMS and PEDOT:PSS pin electrodes, 3D-printed and coated variants, mechanical characterisation by atomic force microscopy and electrical impedance spectroscopy, and a final design evaluation.",
     "team": "Sai Kiran Kumar Nalla, Yuhui Wang and Koohyar Habibi (Master BME, École Polytechnique) with Manitty, a start-up building human and veterinary sensors.",
     "stats": [
       {
-        "value": "2.3–4.8 MPa",
+        "value": "2.3-4.8 MPa",
         "label": "AFM Young's modulus, PDMS"
       },
       {
-        "value": "20–40 kΩ",
+        "value": "20-40 kΩ",
         "label": "impedance target"
       }
     ],
@@ -340,6 +579,7 @@
     "name": "Shear encapsulation into red blood cells",
     "kind": "Biofluid simulation",
     "years": "2021",
+    "status": "Finished",
     "context": "Master's · MEC 550 Biofluid Mechanics",
     "eli5": "Squeeze red blood cells just enough that medicine slips inside, but not so much that they break.",
     "summary": "Modelling of shear-induced membrane poration and drug diffusion to load particles into red blood cells in microchannel flow, compared with experiments. With Camille Awade.",
@@ -362,7 +602,7 @@
     "brief": {
       "problem": "Shear can open transient pores in red blood cell membranes so a drug can diffuse in, but too much shear or exposure damages the cell. RBCs last about 120 days in circulation and make up 45 % of blood volume, which makes them attractive carriers.",
       "built": "An analysis of four studies (Piergiovanni 2019 on encapsulation, Rahman 2021 on controlled shear deformation, Wu 2015 and Jung & Hassanein 2008 on blood-flow models). The two-fluid (Euler-Euler) and mixture models, with the drag, lift and viscosity closures, were compared with the experiments through a normalised encapsulation index built from velocity, shear stress and cell volume fraction.",
-      "result": "The model's best encapsulation index is 0.36 (about 36 %), against 22.4 ± 19.0 % (men) and 21.8 ± 13.3 % (women) measured, and 25 ± 5 % of human cells in the second study. Optimal shear was about 80 Pa in the model and 83.44 Pa measured, in the sub-hemolytic zone. About 30 % average encapsulation with around 80 % of cells preserved in the worst cases. Open issues: haematocrit of 1–5 % versus about 40 % in vivo, pulsatile flow, biocompatibility and circulation time."
+      "result": "The model's best encapsulation index is 0.36 (about 36 %), against 22.4 ± 19.0 % (men) and 21.8 ± 13.3 % (women) measured, and 25 ± 5 % of human cells in the second study. Optimal shear was about 80 Pa in the model and 83.44 Pa measured, in the sub-hemolytic zone. About 30 % average encapsulation with around 80 % of cells preserved in the worst cases. Open issues: haematocrit of 1-5 % versus about 40 % in vivo, pulsatile flow, biocompatibility and circulation time."
     },
     "stats": [
       {
@@ -405,7 +645,8 @@
     "id": "carotid",
     "name": "Gas embolism in the carotid artery",
     "kind": "CFD",
-    "years": "2020–2021",
+    "years": "2020-2021",
+    "status": "Finished, published 2022",
     "context": "Research associate · Mahindra University",
     "eli5": "What happens when an air bubble gets into the artery feeding the brain? We simulated it.",
     "summary": "Computational study of how gas emboli change pulsatile blood flow in a human carotid artery, supervised by Sebastian Uppapalli; published in the Journal of Biomechanical Engineering (2022).",
@@ -432,7 +673,7 @@
     "domain": "fluids",
     "cover": "/media/projects/carotid/cover-pressure.webp",
     "role": "First author of the paper (corresponding author: Sebastian Uppapalli), written during the research associate post at Mahindra University.",
-    "team": "Nalla Sai Kiran Kumar and Sebastian Uppapalli, École Centrale School of Engineering, Mahindra University (research associate, 2020–2021).",
+    "team": "Nalla Sai Kiran Kumar and Sebastian Uppapalli, École Centrale School of Engineering, Mahindra University (research associate, 2020-2021).",
     "figures": [
       {
         "src": "/media/projects/carotid/fig-geometry.webp",

@@ -7,7 +7,7 @@ export const BUILDINGS = [
     kage: 'The Forge. The tools and ventures Sai has built.' },
   { id: 'scrolls', panel: 'publications', label: 'Publications', jp: '巻物', en: 'The Scrolls', style: 'library', footprint: 4.2, height: 7.5,
     kage: 'The Scrolls. Every paper, preprint and talk.' },
-  { id: 'builder', panel: 'builder', label: 'Agentic AI', jp: '工房', en: 'The Workshop', style: 'tower', tiers: 3, footprint: 3.8, height: 12.5,
+  { id: 'builder', panel: 'builder', label: 'AI Builds', jp: '工房', en: 'The Workshop', style: 'tower', tiers: 3, footprint: 3.8, height: 12.5,
     kage: 'The Workshop. The lights on the roof are his AI agents.' },
   { id: 'shrine', panel: 'research', label: 'PhD Thesis', jp: '論文', en: 'The Shrine', style: 'shrine', footprint: 3.6, height: 7,
     kage: 'The Shrine. His PhD, and the research that came after it.' },

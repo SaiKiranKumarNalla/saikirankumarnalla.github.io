@@ -379,7 +379,7 @@ const ROLES = [
   'a medical imaging scientist by profession',
   'a novice game developer',
   'a polymorph by nature',
-  'an agentic AI builder',
+  'an AI builder',
   'a researcher & engineer',
   'a writer & world builder'
 ];

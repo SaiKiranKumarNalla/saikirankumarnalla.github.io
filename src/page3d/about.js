@@ -9,7 +9,7 @@ import './about.css';
 // Every degree and role in profile.json, placed in the city it belongs to and sorted oldest first.
 // The AUV club is not a profile entry, so it is added here.
 const EXTRA = [
-  { role: 'Deputy team lead', org: 'Autonomous Underwater Vehicle club, Mahindra École Centrale', years: '2019–2020', start: '2019', city: 'hyderabad', points: ['Built the club from scratch: 25 members, finances, media.'] },
+  { role: 'Deputy team lead', org: 'Autonomous Underwater Vehicle club, Mahindra École Centrale', years: '2019-2020', start: '2019', city: 'hyderabad', points: ['Built the club from scratch: 25 members, finances, media.'] },
 ];
 const ENTRIES = [
   ...profile.education.map((e) => ({ ...e, title: e.degree, org: e.school, line: e.note, edu: true })),
@@ -24,15 +24,18 @@ const role = (e) => `<article class="ab-role${e.edu ? ' ab-edu' : ''}">${logo(e.
 const roles = (city) => `<div class="ab-roles">${ENTRIES.filter((e) => e.city === city).map(role).join('')}</div>`;
 
 const STOPS = [
-  { city: 'hyderabad', when: '2016–2021', place: 'Hyderabad, India', title: 'Engineering roots',
+  { city: 'hyderabad', when: '2016-2021', place: 'Hyderabad, India', title: 'Engineering roots',
     text: 'Mechanical engineering at Mahindra École Centrale, on an excellence scholarship. First research: simulating how gas bubbles disturb blood flow in the carotid artery, which became a journal paper.',
     link: { href: '/sections/auv.html', label: 'Black Pearl, the underwater robot →' } },
-  { city: 'paris', when: '2021–2023', place: 'Paris & Palaiseau, France', title: 'Biomedical engineering, hospitals and a startup',
+  { city: 'paris', when: '2021-2023', place: 'Paris & Palaiseau, France', title: 'Biomedical engineering, hospitals and a startup',
     text: 'A fully funded MSc at École Polytechnique, alongside a deep-tech startup, a fluid-mechanics lab, a hospital and a medtech company.',
     link: { href: '/sections/masters.html', label: "Master's thesis: microwave ablation →" } },
-  { city: 'toulouse', when: '2023–2026', place: 'Toulouse, France', title: 'PhD in medical imaging',
+  { city: 'toulouse', when: '2023-2026', place: 'Toulouse, France', title: 'PhD in medical imaging',
     text: 'At the IUCT Oncopole cancer institute: ground truth for PET/CT from 3D-printed phantoms and synthetic lesions.',
     link: { href: '/sections/research.html', label: 'The research, explained →' } },
+  { city: 'now', when: '2026 to now', place: 'Toulouse, France', title: 'Independent research and AI work',
+    text: 'Founder of the VeriTomiX project, an independent research entity, not a registered company. Alongside it, AI STEM expert work at micro1.',
+    link: { href: '/sections/veritomix.html', label: 'The VeriTomiX project →' } },
 ];
 const path = `<ol class="lk-tl ab-path lk-rv-g">${STOPS.map((s) => `<li class="ab-stop"><span class="lk-tl-dot" aria-hidden="true"></span>
   <time>${esc(s.when)} · ${esc(s.place)}</time><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>

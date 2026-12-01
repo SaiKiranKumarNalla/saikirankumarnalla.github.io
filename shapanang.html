@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shāpanang — Locked Story Preview</title>
+<title>Shāpanang, Locked Story Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Noto+Serif+JP:wght@400;700;900&family=Space+Mono&family=DM+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/src/story/story.css">
@@ -132,7 +132,7 @@
     img.classList.toggle('story-cover-screen',idx===-1);
     if(idx===-1)setImageFast(coverSrc,'Shāpanang cover preview',fallbackCover);
     else if(!isLocked)setImageFast(pages[idx].src,'Shāpanang selected fragment: '+pages[idx].title);
-    count.textContent=isLocked?'Locked Archive':idx===-1?'Cover':'Memory Fragment '+(idx+1)+' / '+pages.length+' — '+pages[idx].title;
+    count.textContent=isLocked?'Locked Archive':idx===-1?'Cover':'Memory Fragment '+(idx+1)+' / '+pages.length+', '+pages[idx].title;
     fill.style.width=(idx<0?0:Math.min(idx+1,pages.length)/pages.length*100)+'%';
     prev.disabled=idx===-1;
     next.textContent=isLocked?'Contact →':'Next →';

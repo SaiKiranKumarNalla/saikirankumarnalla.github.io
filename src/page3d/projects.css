@@ -8,9 +8,11 @@ html.pj-grid-mode #stage{opacity:0}
 [data-domain="imaging"]{--dc:#e0583f;--dc-ink:#ff8a72}
 [data-domain="devices"]{--dc:#2fa39b;--dc-ink:#5fd3c9}
 [data-domain="fluids"]{--dc:#5b93e0;--dc-ink:#8db6f2}
+[data-domain="ai"]{--dc:#9a7be0;--dc-ink:#b9a2f0}
 :root[data-theme="light"] [data-domain="imaging"]{--dc-ink:#b3321c}
 :root[data-theme="light"] [data-domain="devices"]{--dc-ink:#1b7a73}
 :root[data-theme="light"] [data-domain="fluids"]{--dc-ink:#2f62b3}
+:root[data-theme="light"] [data-domain="ai"]{--dc-ink:#5b3fb3}
 
 .pj-app{position:fixed;inset:0;z-index:3}
 .pj-view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
