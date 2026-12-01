@@ -201,8 +201,8 @@
       "Gemini",
       "MCP"
     ],
-    "public": true,
-    "note": "Open source. The web version keeps your data in your browser.",
+    "public": false,
+    "note": "Browser demo hosted on Hugging Face Spaces; keeps your data in your browser.",
     "more": {
       "problem": "Job and fellowship searching is scattered across dozens of sites, full of dead links, and hard to tailor applications for.",
       "approach": [
@@ -212,8 +212,8 @@
         "Runs locally on your own AI subscriptions: no API bills, CV stays on your machine"
       ],
       "status": [
-        "Version 1.0, public on GitHub",
-        "Browser version live on GitHub Pages; local agent for macOS, Linux and Windows"
+        "Browser demo live on Hugging Face Spaces",
+        "Local agent for macOS, Linux and Windows"
       ]
     },
     "architecture": {
@@ -265,20 +265,8 @@
     },
     "links": [
       {
-        "label": "Live web app",
-        "href": "https://saikirankumarnalla.github.io/animus-career/"
-      },
-      {
         "label": "Hugging Face Space",
         "href": "https://huggingface.co/spaces/DroaningGrowler/animus-career"
-      },
-      {
-        "label": "GitHub",
-        "href": "https://github.com/SaiKiranKumarNalla/animus-career"
-      },
-      {
-        "label": "Predecessor: ANIMUS Jobs",
-        "href": "https://github.com/SaiKiranKumarNalla/animus-jobs"
       }
     ]
   },
