@@ -109,7 +109,7 @@
     "status": "active",
     "year": 2026,
     "eli5": "A tiny company where all the coworkers are AI, and I'm the boss who signs off.",
-    "summary": "Native macOS app running a company of 8 AI department heads (R&D, Phantoms, Product, Clinical, Partnerships, IP/Ops, Management, Finance) on Codex and Gemini CLIs, with local Llama specialists, meetings, task queues and GPU allocation.",
+    "summary": "Native macOS app running Atlas (coordinator) and 7 AI department heads (R&D, Phantoms, Product, Clinical, Partnerships, IP/Ops, Finance) on Codex and Gemini CLIs, with local Llama specialists, meetings, task queues and GPU allocation.",
     "stack": [
       "Swift/macOS",
       "Codex CLI",
@@ -461,27 +461,25 @@
   {
     "id": "tenglish-lm",
     "name": "Tenglish-LM",
-    "kind": "NLP · small language model",
+    "kind": "NLP · tokenization & small LM",
     "status": "active",
     "year": 2026,
-    "eli5": "A research toolkit that turns Telugu subtitle tracks into a tidy, tagged corpus, then teaches a small language model to write Telugu and Tenglish dialogue.",
-    "summary": "Tenglish-LM & Tenglish-Evo: a morphologically-aware small language model for Tenglish (Telugu-English code-mixing) and the corpus pipeline behind it. The pipeline downloads Telugu captions, strips non-dialogue noise, slices the rest into timestamped two-to-four-turn scenes with emotion and dialect tags, and exports SRT, CSV and TXT files to Google Drive from a live-synced Colab notebook. Companion notebooks benchmark off-the-shelf small models and fine-tune Sarvam-2B with QLoRA on Telugu and Tenglish text.",
+    "eli5": "An open benchmark showing why romanized Telugu breaks standard tokenizers, and how continued BPE and lossless phonetic keys fix it.",
+    "summary": "Tenglish-LM benchmarks 17 tokenizers (7 trained schemes, 10 pretrained frontier models) on romanized Telugu across Telugu script, canonical romanization, noisy synthetic spellings, and human typing. It introduces continued-BPE vocabulary extension (cutting Mistral tekken from 3.35 to 2.51 tok/word losslessly), phonokey v2 (a lossless content-plus-edit tokenizer with 0.53 spelling consistency), and a 25M-parameter 6-layer GPT downstream bits-per-character evaluation.",
     "facts": [
-      "Corpus pipeline: captions to scene-tagged CSV/TXT",
-      "3 Tenglish spellings: natural, phonetic, chat",
-      "Movie-level split with no leakage: 60 / 8 / 8",
-      "Work in progress; no trained model released yet"
+      "17 tokenizers (7 trained, 10 pretrained)",
+      "Open data: 2,000 IndicCMix + 2,000 Dakshina sentences",
+      "tekken+16k: 3.35 → 2.51 tok/word (100% lossless)",
+      "phonokey v2: 0.53 spelling consistency, 25M-GPT BPC eval"
     ],
     "stack": [
       "Python",
-      "Jupyter",
-      "Google Colab",
-      "yt-dlp",
-      "youtube-transcript-api",
       "PyTorch",
-      "Transformers",
-      "PEFT / TRL",
-      "Sarvam-2B"
+      "Google Colab",
+      "tiktoken / BPE",
+      "SentencePiece",
+      "IndicCMix & Dakshina",
+      "pytest"
     ],
     "public": true,
     "links": [
@@ -490,72 +488,75 @@
         "href": "https://github.com/SaiKiranKumarNalla/tenglish-lm"
       },
       {
-        "label": "Open in Colab",
-        "href": "https://colab.research.google.com/github/SaiKiranKumarNalla/tenglish-lm/blob/main/notebooks/01_YouTube_Movie_Corpus_Extractor.ipynb"
+        "label": "Open-data benchmark",
+        "href": "https://github.com/SaiKiranKumarNalla/tenglish-lm/blob/main/docs/OPEN_BENCHMARK.md"
+      },
+      {
+        "label": "Phonokey design",
+        "href": "https://github.com/SaiKiranKumarNalla/tenglish-lm/blob/main/docs/PHONOKEY.md"
       }
     ],
-    "note": "A research corpus tool. It reads publicly available subtitle tracks and writes files to the user's own Google Drive; no extracted dialogue or film text is published on this site.",
+    "note": "Private movie corpora and trained model weights stay off-repo; everything needed to reproduce the open-data tokenizer benchmark, phonokey, and 25M-GPT BPC evaluation is public on GitHub.",
     "more": {
-      "problem": "Telugu speakers write and speak in a mix of Telugu and English, with English words carrying Telugu case endings. Generic language models handle that mix badly, and there is no ready, scene-structured Telugu dialogue corpus to study it with.",
+      "problem": "Telugu speakers write in English letters (Tenglish) without fixed spellings: the same word can appear as enti, yenti, or anti. Standard multilingual tokenizers pay a steep token tax on Telugu script and fracture human-typed Tenglish into inconsistent subwords.",
       "approach": [
-        "Download Telugu captions, manual or auto-generated, with youtube-transcript-api and yt-dlp; only Telugu-script tracks are accepted",
-        "Clean the track: drop bracketed sound and music tags, statutory health notices and pure humming lines, merge rolling auto-caption repeats and clamp overlapping timestamps",
-        "Slice into timestamped scenes of two to four turns, attach the metadata supplied per film, and tag each scene with an emotion and a dialect",
-        "Add a three-level coarse-to-fine scene representation adapted from Next-Concept Modeling: a beat trajectory, content and case-marked word anchors, then the full utterance",
-        "Convert Telugu script into three Tenglish spellings (loanword-preserving, phonetic, chat-style), keeping Telugu case suffixes on English loanwords",
-        "Split the corpus by film, not by scene, so train, validation and test scenes never share a film; benchmark Gemma-2 and Sarvam-2B, then fine-tune Sarvam-2B with 4-bit QLoRA"
+        "Benchmark 17 tokenizers (7 trained schemes and 10 open pretrained models including GPT-4o o200k, Mistral tekken, and sarvam-1) across 2,000 IndicCMix sentences, 2,000 Dakshina human-romanized sentences, and 1,500 spelling-variant words",
+        "Score fertility (tokens/word), spelling consistency via a calibrated romanizer (tlm/romanizer.py), and exact round-trip fidelity on one registry",
+        "Extend pretrained BPE vocabularies with high-frequency Tenglish merges (tlm/tokenizers/extend.py), preserving all base token IDs with 100% lossless round-trip",
+        "Build phonokey v2: split each token into a phonetic key content stream and a lexicon-backed sparse side stream of spelling edits so variants share IDs while decoding losslessly",
+        "Evaluate downstream bits per original character (BPC) by training a 25M-parameter 6-layer GPT from scratch (bench/lm_prep.py, bench/lm_train.py), plus a character-transformer Roman-to-Telugu transliteration baseline"
       ],
       "status": [
-        "Working: the extractor, cleaning, scene tagging, SRT/CSV/TXT export and the live-synced Colab notebook",
-        "Working: the Tenglish converter, the split manifest (76 films, 15,597 scenes) and the zero-shot benchmark notebook",
-        "In progress: the fine-tuning notebook has run only a short demonstration on a small sample; no full training run or evaluation results are published",
-        "The repository uses the existing Sarvam-2B tokenizer and does not include a custom tokenizer or a from-scratch model; Tenglish-Evo is named in the repository description but is not documented separately yet",
-        "Builds on the Google DeepMind Small Language Models path (build, train, represent language data, design and train neural networks), completed in November 2026"
+        "Continued-BPE extension cuts Mistral tekken human-typing fertility from 3.35 to 2.51 tok/word (+16k tokens) and GPT-4o o200k from 3.05 to 2.41 tok/word with 100% exact round-trip",
+        "phonokey v2 reaches 2.82 tok/word and 0.53 spelling consistency with 100% exact recovery, outperforming base tekken (0.30) and sarvam-1 (0.38)",
+        "Downstream 25M-GPT test shows standard subword tokenizers converge near 3.17–3.39 human-typing BPC (spm_bpe-16k 3.17 vs tekken 3.36), while phonokey-v2 trades extra side-channel tokens for consistency (4.04 BPC)",
+        "Earlier 3-step prototype (7.6M seq2seq spelling normalizer achieving 6.5/10 exact words on 300 Dakshina sentences + QLoRA sarvam-1 reply model) is documented alongside the tokenizer suite",
+        "Builds on the Google DeepMind Small Language Models learning path, completed in November 2026"
       ]
     },
     "architecture": {
       "hierarchy": [
         {
           "level": "Stage 1",
-          "who": "Caption stream",
-          "does": "Fetch Telugu captions for each film URL with youtube-transcript-api and yt-dlp",
-          "model": "Manual or auto-generated Telugu"
+          "who": "Open & noisy data",
+          "does": "2,000 IndicCMix sentences, 2,000 Dakshina human-typed sentences, and 1,500 spelling variants across four aligned views",
+          "model": "IndicCMix · Dakshina · tlm/romanizer.py"
         },
         {
           "level": "Stage 2",
-          "who": "Noise filter",
-          "does": "Remove sound tags, health notices and humming lines; merge repeated auto-caption lines",
-          "model": "tenglish_lm/movie_harvester.py"
+          "who": "phonokey v2",
+          "does": "Canonicalize phonetic content while storing minimal spelling edits in a lexicon-backed side stream for 100% lossless recovery",
+          "model": "tlm/tokenizers/phonokey.py"
         },
         {
           "level": "Stage 3",
-          "who": "Scene slicer",
-          "does": "Group two to four turns into a timestamped scene and tag emotion and dialect",
-          "model": "extract_youtube_movie.py"
+          "who": "17-tokenizer registry",
+          "does": "Measure token fertility, spelling overlap under calibrated variation, and exact round-trip fidelity",
+          "model": "bench/tokenizers.py · live playground"
         },
         {
           "level": "Stage 4",
-          "who": "Corpus export",
-          "does": "Write SRT, CSV, TXT and a manifest to Google Drive, one folder per film",
-          "model": "Google Drive"
+          "who": "Continued-BPE extension",
+          "does": "Append 16k Tenglish merges to pretrained o200k and tekken without altering existing vocabulary IDs",
+          "model": "tlm/tokenizers/extend.py · 2.51 tok/word"
         },
         {
           "level": "Stage 5",
-          "who": "Small language model",
-          "does": "Benchmark and fine-tune on Telugu and Tenglish text with QLoRA",
-          "model": "Sarvam-2B · in progress"
+          "who": "25M-GPT BPC evaluation",
+          "does": "Train identical 6-layer GPTs for 10 epochs to test whether tokenizer fertility gains lower downstream bits per character",
+          "model": "bench/lm_prep.py · bench/lm_train.py"
         }
       ],
       "deployment": [
-        "Runs in Google Colab; step 1 of the notebook pulls the latest code from GitHub, so repository updates apply without copy-paste",
-        "Output goes to the user's own Google Drive under a Tenglish_LM folder",
-        "Training notebooks target a single Colab GPU using 4-bit quantisation"
+        "Reproducible local CLI benchmark (python bench/tokenizers.py --data open) and 25M-GPT BPC training scripts",
+        "Interactive browser playground (python bench/playground.py) comparing live splits across six spelling variants per Telugu word",
+        "26 unit tests in tests/test_tokenizers.py covering lossless round-trip, continued-BPE ID preservation, and metrics"
       ],
       "safeguards": [
-        "Only Telugu-script captions are extracted; English subtitle tracks are rejected",
-        "Splits are made per film so no film appears in more than one partition",
-        "Treated as a research corpus tool; extracted text is not redistributed",
-        "Results are not claimed until a full training run and evaluation exist"
+        "100% lossless byte-exact round-trip asserted across extended BPE and phonokey v2 tokenizers",
+        "Strict open-data reproducibility: IndicCMix and Dakshina runs require no private movie subtitle files",
+        "Downstream BPC measured per original character so shorter tokenizers cannot game cross-entropy metrics",
+        "Private movie corpus and fine-tuned weights stay excluded from the public repository"
       ]
     }
   }

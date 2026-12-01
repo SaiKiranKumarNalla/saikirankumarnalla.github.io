@@ -192,7 +192,8 @@ function heroBody(k) {
       const p = pod(1.3, 0.5);
       p.grp.position.copy(ell.getPointAt((HU0 + i * 0.25) % 1)).add(V(0, 0.3, 0));
       const e = add(p.grp, 0.15 + i * 0.15);
-      tag(e, name(n, d), [0, 0.42, 0]);
+      const below = i === 0 || i === 3;
+      tag(e, name(n, d), [0, below ? -0.42 : 0.44, 0], below ? 'bd-down' : 'bd-up');
       return p;
     });
     const hgU = 0.07;
@@ -232,7 +233,7 @@ function kageBody(k) {
     const kMainE = add(track(lineC([-4.6, -1.95, 0], [4.6, -1.95, 0]), 0.045, 0.4), 0.05);
     tag(kMainE, '<b>main</b>', [-4.3, -1.78, 0], 'bd-up', 'bd-plain');
     tag(kLaneE[0], '<b>worktree · feat/engine</b>', [-2.75, 1.62, -0.25], 'bd-up', 'bd-plain');
-    tag(kLaneE[1], '<b>worktree · feat/combat</b>', [-2.75, -0.8, 0.3], 'bd-down', 'bd-plain');
+    tag(kLaneE[1], '<b>worktree · feat/combat</b>', [-2.75, -1.25, 0.3], 'bd-down', 'bd-plain');
     const kBoard = pod(1.2, 0.6); kBoard.grp.position.copy(KB);
     tag(add(kBoard.grp, 0.1), name('./crew', 'task board'), [0, 0.45, 0]);
     const kBuild = [[KA, 'Claude Code', 'engine, shaders', 'claude'], [KC, 'Codex', 'gameplay, physics', 'codex']].map(([p, n, d, lg], i) => {
@@ -348,7 +349,7 @@ function officeBody(k) {
       return { h, hp, sp, disp, pk, ping, pe, spec };
     });
     tag(elOf(oHeads[3].spec), '<b>Local specialists · Llama 3.2</b>', [0, -0.3, 0], 'bd-down', 'bd-plain');
-    tag(elOf(oA.grp), '<b>7 department heads</b><i>Gemini CLI · Codex for R&amp;D</i>', [0.95, -0.05, 0], 'bd-right', 'bd-plain');
+    tag(elOf(oA.grp), '<b>7 department heads</b><i>Gemini CLI · Codex (R&amp;D)</i>', [0, -0.62, 0], 'bd-down', 'bd-plain');
     const oPk = packet({ h: 0.24 });
     const oCheck = check(); oCheck.position.copy(OG).add(V(0.62, 0.0, 0.1)); add(oCheck, 1, { dyn: true });
     const OFF_T = 10;
@@ -443,16 +444,16 @@ function animusBody(k) {
     tag(add(aBin, 0.8), name('Archive', 'dead, duplicate, expired'), [0.7, 0, 0], 'bd-right');
     // Model route with fallback: one family is active; on a limit the route falls through to the next.
     const MODELS = ['Claude', 'Codex', 'Gemini', 'API'];
-    const chipX = (i) => -3.2 + i * 1.3;
+    const chipX = (i) => -4.15 + i * 1.02;
     const aChips = MODELS.map((n, i) => {
-      const p = pod(0.86, 0.3, 0.16); p.grp.position.set(chipX(i), 2.75, 0);
+      const p = pod(0.82, 0.3, 0.16); p.grp.position.set(chipX(i), 2.42, 0);
       const l = tag(add(p.grp, 0.85 + i * 0.03), `<b>${esc(n)}</b>`, [0, 0, 0.1], 'bd-mid', 'bd-chip');
       return { p, l, on: false };
     });
-    tag(elOf(aChips[0].p.grp), '<b>Model route · falls through on limits</b>', [-0.43, 0.3, 0], 'bd-upr', 'bd-plain');
-    const aMarker = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 0.05), dyn());
+    tag(elOf(aChips[0].p.grp), '<b>Model route · falls through on limits</b>', [-0.41, 0.28, 0], 'bd-upr', 'bd-plain');
+    const aMarker = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.05, 0.05), dyn());
     add(aMarker, 0.95, { dyn: true });
-    add(track(curve([-1.5, 2.55, 0], [-1.45, 1.3, 0], AR.clone().add(V(0, 0.5, 0))), 0.012, 0.16), 0.9);
+    add(track(curve([-2.6, 2.22, 0], [-2.0, 1.3, 0], AR.clone().add(V(0, 0.5, 0))), 0.012, 0.16), 0.9);
     const AS = 0.85, AL = 6.4, AN = Math.ceil(AL / AS) + 1;
     const aItems = [...Array(AN)].map(() => packet({ round: false, w: 0.3, h: 0.2, d: 0.06 }));
     const halo = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.02, 6, 32), dyn());
@@ -523,7 +524,7 @@ function animusBody(k) {
       const mi = reduceMotion ? 0 : Math.floor(tt / MT) % 4;
       const mf = reduceMotion ? 1 : (tt / MT) % 1;
       const from = (mi + 3) % 4;
-      aMarker.position.set(chipX(from) + (chipX(mi) - chipX(from)) * eio(seg(mf, 0.05, 0.25)), 2.55, 0.12);
+      aMarker.position.set(chipX(from) + (chipX(mi) - chipX(from)) * eio(seg(mf, 0.05, 0.25)), 2.22, 0.12);
       aMarker.material.color.copy(C.accent);
       aChips.forEach((c, i) => {
         const col = c.p.strip.material.color;
@@ -537,12 +538,12 @@ function animusBody(k) {
   return updateAnimus;
 }
 
-// ════════ Tenglish-LM: caption stream -> noise filter -> scene slicer -> corpus -> small LM (in progress) ════════
+// ════════ Tenglish-LM: open data -> phonokey -> 17 tokenizers -> BPE extend -> 25M GPT eval ════════
 function tengBody(k) {
   const { THREE, V, C, P, reduceMotion, lowPower, front, mix, add, elOf, tag, name, setStep, std, basic, dyn, rbox, curve, lineC, pod, track, gateRing, check, cross, packet, progressRing, setRing, esc, seg, eio, eout, eback, bump, rnd, clamp01 } = k;
     const TG_S = V(-4.45, 0, 0), TG_F = V(-2.35, 0, 0), TG_C = V(0.1, 0, 0), TG_A = V(2.6, 0.68, 0), TG_B = V(2.6, -0.68, 0), TG_M = V(4.7, 0, 0);
     const tgSrc = pod(1.4, 0.52); tgSrc.grp.position.copy(TG_S);
-    tag(add(tgSrc.grp, 0.05), name('Caption stream', 'Telugu captions', 'ytdlp'), [0, -0.45, 0], 'bd-down');
+    tag(add(tgSrc.grp, 0.05), name('Open data', 'IndicCMix · Dakshina', 'python'), [0, -0.45, 0], 'bd-down');
     const tgIn = lineC([TG_S.x + 0.78, 0, 0], [TG_F.x - 0.42, 0, 0]);
     const tgMid = lineC([TG_F.x + 0.42, 0, 0], [TG_C.x - 0.9, 0, 0]);
     const tgDrop = curve([TG_F.x, 0, 0], [TG_F.x + 0.12, -0.7, 0.1], [TG_F.x + 0.1, -1.8, 0.1]);
@@ -553,29 +554,30 @@ function tengBody(k) {
     [[tgIn, 0.12], [tgMid, 0.3], [tgToA, 0.5], [tgToB, 0.5], [tgFromA, 0.7], [tgFromB, 0.7]].forEach(([c, o]) => add(track(c, 0.018, 0.22), o));
     add(track(tgDrop, 0.014, 0.18), 0.28);
     const tgGate = gateRing(0.4); tgGate.position.copy(TG_F); tgGate.rotation.y = Math.PI / 2;
-    tag(add(tgGate, 0.22), name('Noise filter', 'non-dialogue lines'), [-0.6, 1.1, 0]);
+    tag(add(tgGate, 0.22), name('Phonokey', 'key + sparse edit stream'), [-0.55, 1.05, 0]);
     const tgBin = new THREE.Mesh(rbox(1.3, 0.34, 0.6, 0.08), std('body'));
     tgBin.position.set(TG_F.x + 0.1, -2.0, 0);
-    tag(add(tgBin, 0.35), name('Dropped', 'not dialogue'), [0.75, 0, 0], 'bd-right');
+    tag(add(tgBin, 0.35), name('Side edits', '100% lossless round-trip'), [0.75, 0, 0], 'bd-right');
     const tgSlice = pod(1.5, 0.6); tgSlice.grp.position.copy(TG_C);
     const tgSliceE = add(tgSlice.grp, 0.4);
-    tag(tgSliceE, name('Scene slicer', '2 to 4 turns, timestamped'), [0, -0.5, 0], 'bd-down');
-    const tgChips = ['emotion', 'dialect'].map((n, i) => tag(tgSliceE, `<b>${n}</b>`, [i ? 0.72 : -0.72, 0.88, 0], 'bd-mid', 'bd-chip'));
+    tag(tgSliceE, name('17 tokenizers', '4 views across scripts'), [0, -0.5, 0], 'bd-down');
+    const tgChips = ['fertility', 'consistency'].map((n, i) => tag(tgSliceE, `<b>${n}</b>`, [i ? 0.72 : -0.72, 0.88, 0], 'bd-mid', 'bd-chip'));
     const tgDots = [C.lane0, C.lane1].map((c, i) => {
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), dyn());
       return { m, c, e: add(m, 1, { dyn: true }), to: V(TG_C.x + (i ? 0.72 : -0.72), 0.62, 0.15), from: V(TG_C.x, 0.1, 0.3) };
     });
-    const tgFileA = pod(0.95, 0.42); tgFileA.grp.position.copy(TG_A);
-    const tgFileB = pod(0.95, 0.42); tgFileB.grp.position.copy(TG_B);
+    const tgFileA = pod(1.05, 0.42); tgFileA.grp.position.copy(TG_A);
+    const tgFileB = pod(1.05, 0.42); tgFileB.grp.position.copy(TG_B);
     const tgFA = add(tgFileA.grp, 0.55), tgFB = add(tgFileB.grp, 0.58);
-    tag(tgFA, name('Scene corpus', 'on Google Drive', 'colab'), [0, 0.42, 0]);
-    tag(tgFA, '<b>CSV</b>', [0, 0, 0.16], 'bd-mid', 'bd-chip');
-    tag(tgFB, '<b>TXT</b>', [0, 0, 0.16], 'bd-mid', 'bd-chip');
+    tag(tgFA, name('Extended BPE', '2.51 tok/word · 0.53 cons.'), [0, 0.42, 0]);
+    tag(tgFA, '<b>tekken+16k</b>', [0, 0, 0.16], 'bd-mid', 'bd-chip');
+    tag(tgFB, '<b>phonokey v2</b>', [0, 0, 0.16], 'bd-mid', 'bd-chip');
     const tgLM = pod(1.4, 1.5, 0.3); tgLM.grp.position.copy(TG_M);
-    tag(add(tgLM.grp, 0.75), name('Language model', 'small, QLoRA, in progress', 'pytorch'), [0, -0.95, 0], 'bd-down');
+    tag(add(tgLM.grp, 0.75), name('25M GPT eval', '6-layer BPC benchmark', 'pytorch'), [0, -0.95, 0], 'bd-down');
     const tgSpin = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.026, 6, lowPower ? 24 : 40, 4.4), dyn());
     tgSpin.position.set(TG_M.x, 0.05, 0.3);
     add(tgSpin, 1, { dyn: true });
+    const tgCheck = check(); tgCheck.position.set(TG_M.x, 0.05, 0.32); add(tgCheck, 1, { dyn: true });
     const TG_T0 = [0.02, 0.07, 0.12, 0.17], TG_SLOT = [0, 1, -1, 2];
     const tgSlots = [-0.4, 0, 0.4].map((x) => V(TG_C.x + x, -0.02, 0.34));
     const tgCap = TG_T0.map(() => packet({ round: false, w: 0.3, h: 0.2, d: 0.06 }));
@@ -640,21 +642,26 @@ function tengBody(k) {
       mix(tgSrc.strip.material.color, C.idle, C.amber, bump(u, 0.02, 0.3));
       mix(tgSlice.strip.material.color, C.idle, C.amber, bump(u, 0.3, 0.64));
       [tgFileA, tgFileB].forEach((f) => mix(f.strip.material.color, C.idle, C.ok, seg(u, 0.74, 0.78) * (1 - seg(u, 0.96, 1))));
-      // Training is not finished: the model stays amber with a slow spinner, never a green check.
-      mix(tgLM.strip.material.color, C.idle, C.amber, reduceMotion ? 0.8 : 0.35 + 0.65 * bump(u, 0.8, 1));
+      // Training and BPC evaluation finish with a green checkmark.
+      const done = reduceMotion ? 1 : bump(u, 0.88, 0.99);
+      mix(tgLM.strip.material.color, C.idle, C.ok, reduceMotion ? 1 : 0.35 + 0.65 * bump(u, 0.8, 1));
       tgSpin.rotation.z = reduceMotion ? 0.6 : -time * 1.4;
-      tgSpin.material.color.copy(C.amber);
+      tgSpin.material.color.copy(u > 0.88 || reduceMotion ? C.ok : C.amber);
+      const ck = reduceMotion ? 1 : eback(seg(u, 0.88, 0.93)) * (1 - seg(u, 0.97, 1));
+      tgCheck.scale.setScalar(Math.max(0.001, ck));
+      tgCheck.material.color.copy(C.ok);
+      tgCheck.visible = ck > 0.01 && done >= 0;
       setStep(u < 0.12 ? 0 : u < 0.4 ? 1 : u < 0.68 ? 2 : u < 0.82 ? 3 : 4);
     }
   return updateTeng;
 }
 
 const FR = {
-  hero: { c: [0, 0.1, 0], dir: [0.05, 0.42, 1], w: 9.0, h: 4.8 },
-  kage: { c: [0, -0.15, 0], dir: [-0.2, 0.16, 1], w: 10.4, h: 6.0 },
-  office: { c: [0, 0.1, 0], dir: [0.08, 0.26, 1], w: 10.2, h: 7.8 },
-  animus: { c: [0, 0, 0], dir: [-0.14, 0.1, 1], w: 10.4, h: 7.4 },
-  teng: { c: [0.1, -0.65, 0], dir: [-0.1, 0.16, 1], w: 12.6, h: 6.4 },
+  hero: { c: [0, 0.15, 0], dir: [0.05, 0.5, 1], w: 9.8, h: 5.5 },
+  kage: { c: [0, 0.05, 0], dir: [-0.18, 0.14, 1], w: 11.6, h: 7.4 },
+  office: { c: [0, 0.12, 0], dir: [0.06, 0.24, 1], w: 11.4, h: 8.6 },
+  animus: { c: [0, 0.15, 0], dir: [-0.12, 0.1, 1], w: 12.0, h: 9.0 },
+  teng: { c: [0.1, -0.35, 0], dir: [-0.08, 0.14, 1], w: 13.0, h: 6.8 },
 };
 const make = (id, body, stepId) => (ctx) => {
   const k = kit(ctx, stepId);

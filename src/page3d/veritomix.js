@@ -390,6 +390,7 @@ runPage({
 
     // Stand-in: a light procedural torso at the real phantom's size, until the mesh arrives.
     const standIn = new THREE.Group();
+    standIn.rotation.y = Math.PI;
     abd.add(standIn);
     const standMats = [];
     {
@@ -445,9 +446,9 @@ runPage({
 
     // Inserted lesions with target rings (the designed truth), at anatomical sites of the phantom.
     const LES = [
-      { p: [0.282, 0.037, -0.169], r: 0.03, name: 'Liver lesion', side: 'vx-left' },
-      { p: [0.057, -0.065, 0.055], r: 0.018, name: 'Para-aortic node', side: 'vx-down' },
-      { p: [0.404, -0.02, -0.19], r: 0.018, name: 'Lung nodule', side: 'vx-right' },
+      { p: [-0.282, 0.037, 0.169], r: 0.03, name: 'Liver lesion', side: 'vx-up' },
+      { p: [-0.057, -0.065, -0.055], r: 0.018, name: 'Para-aortic node', side: 'vx-right' },
+      { p: [-0.404, -0.02, 0.19], r: 0.018, name: 'Lung nodule', side: 'vx-left' },
     ];
     const lesions = LES.map((L, i) => {
       const m = std('lesion', { emissive: P.lesion, emissiveIntensity: 0.9, roughness: 0.3, opacity: 1 });

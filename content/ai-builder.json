@@ -75,13 +75,13 @@
       ]
     },
     "tenglish-lm": {
-      "watch": "Follow one caption track: it is filtered of non-dialogue noise, sliced into a short scene that gets an emotion and a dialect tag, written out as CSV and TXT, and then joins the corpus a small language model trains on. The training stage is still in progress.",
+      "watch": "Follow one Tenglish sentence: phonokey splits canonical phonetic content from sparse spelling edits for 100% lossless recovery, the benchmark evaluates 17 tokenizers plus continued-BPE extensions, and a 25M GPT measures downstream bits per character.",
       "steps": [
-        "Captions",
-        "Filter",
-        "Scenes",
-        "Corpus",
-        "Train"
+        "Open data",
+        "Phonokey",
+        "17 tokenizers",
+        "BPE extend",
+        "25M GPT"
       ]
     }
   }

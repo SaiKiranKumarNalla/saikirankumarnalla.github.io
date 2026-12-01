@@ -16,7 +16,7 @@ const agents = (label, items) => `<ul class="bd-agents" aria-label="${esc(label)
 const tiers = (a) => `<ol class="bd-tiers lk-rv-g">${a.hierarchy.map((h) => `<li><span>${esc(h.level)}</span><b>${esc(h.who)}</b><p>${esc(h.does)}</p>${h.model ? `<em>${esc(h.model)}</em>` : ''}</li>`).join('')}</ol>`;
 const AGENTS = {
   'kage-game': agents('Agents and tools', [['claude', 'Claude Code'], ['codex', 'Codex CLI'], ['antigravity', 'Antigravity'], ['meshy', 'Meshy AI'], ['blender', 'Blender']]),
-  'tenglish-lm': agents('Languages and tools', [['python', 'Python'], ['jupyter', 'Jupyter'], ['colab', 'Google Colab'], ['ytdlp', 'yt-dlp'], ['pytorch', 'PyTorch']]),
+  'tenglish-lm': agents('Languages and tools', [['python', 'Python'], ['pytorch', 'PyTorch'], ['colab', 'Google Colab']]),
 };
 const RELATED = {
   'tenglish-lm': `<a class="bd-gamelink" href="/sections/skills.html#certs"><div><span>Related certification</span><b>Google DeepMind: Small Language Models</b></div><em aria-hidden="true">→</em></a>`,
@@ -52,14 +52,14 @@ const sysHtml = [];
 if (P['kage-game']) {
   const p = P['kage-game'];
   sysHtml.push(
-    band({ id: 'kage', stage: stage('kage', { focus: '0.4 0.06 0.99 0.94', focusM: '0.01 0.03 0.99 0.98' }), over: intro(p, idx(p.id)), below: `${watch(p)}${stepBand(p, 'kage')}` }),
+    band({ id: 'kage', stage: stage('kage', { focus: '0.42 0.14 0.98 0.94', focusM: '0.01 0.03 0.99 0.98' }), over: intro(p, idx(p.id)), below: `${watch(p)}${stepBand(p, 'kage')}` }),
     detailSplit(p, false),
   );
 }
 if (P['veritomix-office']) {
   const p = P['veritomix-office'];
   sysHtml.push(
-    split({ id: 'office', flip: true, cls: 'bd-sys', text: `${intro(p, idx(p.id))}${watch(p)}`, media: stage('office', { cls: 'lk-tall', focus: '0.02 0.03 0.98 0.97', focusM: '0.0 0.03 1 0.97' }) }),
+    split({ id: 'office', flip: true, cls: 'bd-sys', text: `${intro(p, idx(p.id))}${watch(p)}`, media: stage('office', { cls: 'lk-tall', focus: '0.04 0.06 0.96 0.96', focusM: '0.0 0.03 1 0.97' }) }),
     sec(stepBand(p, 'office'), { cls: 'bd-stepsec' }),
     detailSplit(p, false),
   );
@@ -67,7 +67,7 @@ if (P['veritomix-office']) {
 if (P.animus) {
   const p = P.animus;
   sysHtml.push(
-    band({ id: 'animus', cls: 'lk-over-r', stage: stage('animus', { focus: '0.01 0.05 0.6 0.96', focusM: '0.0 0.03 1 0.97' }), over: intro(p, idx(p.id)), below: `${watch(p)}${stepBand(p, 'animus')}` }),
+    band({ id: 'animus', cls: 'lk-over-r', stage: stage('animus', { focus: '0.02 0.15 0.58 0.95', focusM: '0.0 0.03 1 0.97' }), over: intro(p, idx(p.id)), below: `${watch(p)}${stepBand(p, 'animus')}` }),
     detailSplit(p, true),
   );
 }

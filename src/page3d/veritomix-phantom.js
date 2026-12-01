@@ -4,7 +4,7 @@
 //    (public/media/veritomix/abdominal-phantom.glb) and loaded lazily.
 //  - The NEMA IEC body phantom with six micro-spheres, rebuilt from the CASSOULET phantom template
 //    (cassoulet_sim/Phantoms/NEMA IEC Micro sphere/phantom_metadata.json).
-// Lengths in millimetres, scaled by ctx.k. Scene axes: x = head-foot (head towards +x), y = anterior (up), z = lateral.
+// Lengths in millimetres, scaled by ctx.k. Scene axes: x = head-foot (head towards -x, feet-first into bore), y = anterior (up), z = lateral.
 
 // Native GLB frame: x = patient right, y = anterior, z = superior. Centre of the body surface:
 const NATIVE_CENTRE = [-13, 197, -788];
@@ -40,7 +40,7 @@ export async function loadAbdominalPhantom(ctx, url) {
   const inner = gltf.scene;
   inner.position.set(-NATIVE_CENTRE[0], -NATIVE_CENTRE[1], -NATIVE_CENTRE[2]);
   const group = new THREE.Group();
-  group.rotation.y = Math.PI / 2; // native z (superior) -> scene +x, native x (right) -> scene -z
+  group.rotation.y = -Math.PI / 2; // native z (superior) -> scene -x, native x (right) -> scene +z
   group.scale.setScalar(k);
   group.add(inner);
   const byCat = {}, byName = new Map();
