@@ -15,6 +15,21 @@
     "summary": "Porous 3D-printed cubes encode PET contrast through their solidity (50-75 % → target-to-background 2.0-4.0). A 36-insert phantom scanned repeatedly on a GE Discovery MI kept its designed contrast across preparations; day-to-day differences came from preparation, not design."
   },
   {
+    "id": "theratrace",
+    "title": "Decision-level evaluation of zero-shot AI pipeline in dual-tracer PSMA and FDG PET Imaging",
+    "venue": "Preprint (not yet peer-reviewed)",
+    "year": 2026,
+    "status": "preprint",
+    "pdf": "/docs/TheraTrace_preprint.pdf",
+    "tags": [
+      "PET/CT",
+      "PSMA",
+      "FDG",
+      "AI evaluation"
+    ],
+    "abstract": "When AI and expert tumour outlines are passed through the same quantification software, how often do [177Lu]Lu-PSMA therapy-selection criterion results agree? In 100 patients with paired PSMA and FDG PET/CT (DEEP-PSMA), harmonised AI outlines reached median Dice 0.96 (PSMA) and 0.94 (FDG), yet 34 of 100 patients had a different binary criterion result. Neither a zero-shot MedGemma review nor a fixed QC rule flagged discordant patients better than chance, and AI-written reports still contained factual errors. Segmentation tools for therapy selection should be validated on the criterion results they produce, not on voxel overlap alone."
+  },
+  {
     "id": "dualcentre",
     "title": "From Digital File to Transferable Phantom: A Dual-Centre Evaluation of Multi-contrast Phantom for Standardized PET Quantification",
     "venue": "medRxiv preprint",

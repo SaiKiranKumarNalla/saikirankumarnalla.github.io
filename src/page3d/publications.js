@@ -29,7 +29,7 @@ const paper = (p, group) => {
     ${p.statusText ? `<span class="pb-badge">${esc(p.statusText)}</span>` : ''}
     <h3>${esc(p.title)}</h3>
     <p class="pb-venue">${esc(p.venue)} · ${esc(p.year)}${p.doi ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi.org/${esc(p.doi)}</a>` : ''}</p>
-    ${link ? `<a class="pb-read" href="${esc(link)}" target="_blank" rel="noopener">${p.pdf ? 'View full poster PDF ↗' : 'Read paper / manuscript ↗'}</a>` : ''}
+    ${link ? `<a class="pb-read" href="${esc(link)}" target="_blank" rel="noopener">${p.pdf ? (p.status === 'conference' ? 'View full poster PDF ↗' : 'Read preprint PDF ↗') : 'Read paper / manuscript ↗'}</a>` : ''}
     ${more}</div></article>`;
 };
 const grid = (items, group) => `<div class="lk-grid pb-grid">${items.map((p) => paper(p, group)).join('')}</div>`;
