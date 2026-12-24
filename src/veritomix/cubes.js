@@ -1,5 +1,5 @@
 // The printed phantom with 36 porous cubes, drawn from its real design: a sheet gyroid in every cube (pore size and solidity),
-// a round target in the middle of 27 of them, four support plates and the round vessel. One corner of each cube is open to show the target.
+// a round target in the middle of 27 of them, four support plates and the round vessel. Two upper corners of each cube are open to show the target.
 import * as THREE from 'three';
 
 // Layers from the cap down, rows from the top, columns from the left: solidity %, pore mm, target mm.
@@ -18,7 +18,7 @@ const material = (side) => new THREE.ShaderMaterial({
   fragmentShader: `uniform float h; varying vec3 vP, vO, vD;
     float plastic(vec3 p){
       vec3 a = p * 6.2831853 / vD.y; float g = abs(dot(sin(a), cos(a.yzx)));
-      vec3 b = abs(p) - h, c = vec3(-p.x, p.y, -p.z);
+      float side = p.x > 0. ? 1. : -1.; vec3 b = abs(p) - h, c = vec3(-p.x * side, p.y * side, -p.z);
       return max(max((g - vD.x) * vD.y / 12.6, max(b.x, max(b.y, b.z))), max(vD.z - length(p), -max(c.x, max(c.y, c.z))));
     }
     float target(vec3 p){ return vD.z > 0. ? length(p) - vD.z : 1e3; }

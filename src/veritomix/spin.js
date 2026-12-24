@@ -45,7 +45,7 @@ const load = (id) => (models[id] ||= (id === 'abdominal-ct' ? import('./body.js'
   const outer = new THREE.Group(); outer.add(g); g.position.sub(c); w.add(outer);
   const tilt = id === 'abdominal-ct' ? 0.06 : 0.34, r = Math.hypot(s.x, s.z) / 2 * (id === 'abdominal-ct' ? 0.86 : 0.97), hh = s.y / 2 * Math.cos(tilt) + r * Math.sin(tilt);
   outer.scale.setScalar(1 / Math.max(hh, (r * H) / W));
-  w.userData = { tilt, start: id === 'abdominal-ct' ? 0 : 0.5 };
+  w.userData = { tilt, start: id === 'abdominal-ct' ? 0 : id.startsWith('abs36') ? -0.62 : 0.5 };
   return w;
 }).catch((e) => { delete models[id]; throw e; }));
 

@@ -989,7 +989,7 @@
         "Targets of 10, 15 and 20 mm"
       ],
       "use": "The simulations compared with real scans in Toulouse and Haifa",
-      "note": "One corner of each cube is open here, to show the target inside.",
+      "note": "Two corners of each cube are open here, to show the target inside.",
       "paper": "10.1101/2025.04.01.25325022"
     },
     {
@@ -1002,7 +1002,7 @@
         "The same pores, solidity and targets"
       ],
       "use": "Repeating earlier results",
-      "note": "One corner of each cube is open here, to show the target inside.",
+      "note": "Two corners of each cube are open here, to show the target inside.",
       "paper": "10.1101/2025.04.01.25325022"
     }
   ],
