@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Bench | VeriTomiX</title>
+<meta name="description" content="VeriTomiX AI Bench, in development: a test bench for imaging AI where the answer is known. Read TheraTrace, its first study.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="AI Bench | VeriTomiX">
+<meta property="og:description" content="A test bench for imaging AI, in development. Its first study, TheraTrace, is a preprint.">
+<meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/app/og.jpg">
+<link rel="icon" href="/media/veritomix/app/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/veritomix/site.css">
+<link rel="stylesheet" href="/src/veritomix/platform.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="phead bk"><div class="wrap phead-in"><div><p class="soon">VeriTomiX AI Bench<b>In development</b></p><h1>A test bench for imaging AI</h1>
+      <p class="lede">Connect a model, test it where the answer is known, and see where it stops being reliable. We are still building it. Its first study is below.</p>
+      <div class="btns"><a class="btn" href="#theratrace">Read the first study</a></div></div>
+      <div class="lq-desk"><div data-lq-window="bench"></div></div></div></section>
+    <section class="tt" id="theratrace"><div class="wrap"><h2>Good outlines. Different therapy decisions.</h2>
+      <p class="lede">TheraTrace follows AI tumour outlines all the way to the decision they lead to: would this patient meet the published criteria for PSMA therapy?</p>
+      <div class="tt-d"><div class="dots" id="dots100" role="img" aria-label="100 dots, one for each patient, 34 highlighted"></div><div><p class="tt-big">34 of 100</p><p>patients had at least one criterion result that changed when AI outlines replaced the expert ones (95 % confidence interval 25 to 44).</p></div></div>
+      <div class="paper"><h3>Decision-level evaluation of zero-shot AI pipeline in dual-tracer PSMA and FDG PET Imaging</h3><p>Sai Kiran Kumar Nalla, Olivier Caselles</p><p>Preprint, not peer reviewed. Research only: the criteria are the subject of the study, not treatment advice.</p>
+          <div class="btns"><a class="btn" href="/docs/TheraTrace_preprint.pdf" target="_blank" rel="noopener">Read the preprint</a><a class="btn ghost" href="https://github.com/SaiKiranKumarNalla/TheraTrace" target="_blank" rel="noopener">Code on GitHub</a></div>
+          <p class="small" style="color:#5d6e85">Data: DEEP-PSMA, Peter MacCallum Cancer Centre, <a href="https://doi.org/10.5281/zenodo.15281784" target="_blank" rel="noopener" style="color:#0f5fd0">doi:10.5281/zenodo.15281784</a>, CC BY-NC 4.0.</p></div>
+    </div></section>
+  </main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/veritomix/bench.js"></script>
+</body>
+</html>

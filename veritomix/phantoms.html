@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Phantom library | VeriTomiX</title>
+<meta name="description" content="NEMA, IEC and Jaszczak phantoms, printed porous cubes, an abdomen from CT and 143 carotid arteries, ready to scan with a known truth.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="Phantom library | VeriTomiX">
+<meta property="og:description" content="NEMA, IEC and Jaszczak phantoms, printed porous cubes, an abdomen from CT and 143 carotid arteries, ready to scan with a known truth.">
+<meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/app/og.jpg">
+<link rel="icon" href="/media/veritomix/app/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/veritomix/site.css">
+<link rel="stylesheet" href="/src/veritomix/platform.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="phead"><div class="wrap ph-hero"><div><h1>Phantoms with every answer known</h1>
+      <p class="lede">Standard test objects, our printed porous phantom and real anatomy from published scans. Each one is ready to scan, change or print.</p>
+      <div class="btns"><a class="btn" href="#library">Browse the library</a><a class="btn ghost" href="/veritomix/product.html#modeller">Draw your own</a></div></div>
+      <div class="ph-stage"><div id="hero-spin"></div><p>Abdomen built from a public CT. Drag to turn it.</p></div></div></section>
+    <section class="sec" id="library" style="padding-top:0"><div class="wrap"><div class="ph-f" id="filter" role="group" aria-label="Filter phantoms"></div><div class="ph-g" id="grid"></div>
+      <p class="small after">Drawn from the library's own voxel maps. NEMA and IEC name the published test standards; this is not a certification.</p></div></section>
+    <section class="ves" id="arteries"><div class="wrap"><h2>143 real arteries</h2><p class="after">Carotid artery surfaces from patients, published as open anonymised data, with their plaque where it was outlined. Open one in Physics to run a blood flow study inside it.</p><div class="ves-r" id="vessels"></div>
+      <p class="small">Eulzer et al., carotid bifurcation geometries, <a href="https://doi.org/10.5281/zenodo.23593571" target="_blank" rel="noopener">doi:10.5281/zenodo.23593571</a>, CC BY 4.0. Colours added here.</p></div></section>
+    <section class="sec"><div class="wrap"><div class="sh"><h2>What you get with each phantom</h2></div><div class="gives"><div><h3>A model</h3><p>Open it in the Modeller and change any body.</p></div><div><h3>A surface</h3><p>STL for a printer or another program.</p></div><div><h3>Three voxel maps</h3><p>Labels, activity and attenuation at 511 keV, as NIfTI.</p></div><div><h3>A scan</h3><p>Send it to any of the eight scanner models.</p></div></div></div></section>
+    <section class="close"><div class="wrap"><h2>Missing a phantom?</h2><p>Send us the drawing or the STL. We will tell you if it can be scanned.</p><div class="btns"><a class="btn" data-demo href="#">Write to us</a></div></div></section>
+  </main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/veritomix/phantoms.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
     "status": "Active, PET core open source",
     "context": "Started in the PhD at IUCT Oncopole, now the engine of VeriTomiX",
     "eli5": "A flight simulator for medical scanners: put in a virtual patient, get the image a real scanner would make.",
-    "summary": "CASSOULET is a physics-based imaging simulator that began in the PhD and is now the engine of VeriTomiX. The web platform covers phantom design, lesion design, a hot lab, PET/CT, PET/MR, gamma camera, MRI and CT rooms, eight research scanner models, quality control and AI agents. Its PET core is open source.",
+    "summary": "CASSOULET is a physics-based imaging simulator that began in the PhD and is now the engine of VeriTomiX. The web platform covers phantom design, lesion design, a hot lab, PET/CT, PET/MR, MRI and CT rooms, eight research scanner models, quality control and AI agents. Its PET core is open source.",
     "more": {
       "problem": "Vendor simulators are closed and couldn't insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners used in the thesis.",
       "approach": [
@@ -90,7 +90,7 @@
         "label": "research scanner models"
       },
       {
-        "value": "39",
+        "value": "29",
         "label": "worked examples"
       },
       {

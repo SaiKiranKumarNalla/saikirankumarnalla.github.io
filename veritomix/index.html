@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="vx" data-page="home">
+<html lang="en" class="home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VeriTomiX | A research simulator for medical imaging</title>
-<meta name="description" content="Design the body and the disease, run a simulated PET/CT scan, and check the image against a known truth. Powered by the CASSOULET engine. For research use only.">
+<title>VeriTomiX | A virtual imaging department for research</title>
+<meta name="description" content="A virtual imaging department for research. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against a known answer.">
 <meta property="og:site_name" content="VeriTomiX">
-<meta property="og:title" content="VeriTomiX | A research simulator for medical imaging">
-<meta property="og:description" content="Design the body and the disease, run a simulated PET/CT scan, and check the image against a known truth. Powered by the CASSOULET engine. For research use only.">
+<meta property="og:title" content="VeriTomiX | A virtual imaging department for research">
+<meta property="og:description" content="A virtual imaging department for research. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against a known answer.">
 <meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/app/og.jpg">
 <link rel="icon" href="/media/veritomix/app/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,18 +18,63 @@
   document.documentElement.dataset.theme = 'dark';
   try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
 </script>
-<link rel="stylesheet" href="/src/page3d/page3d.css">
 <link rel="stylesheet" href="/src/veritomix/site.css">
+<link rel="stylesheet" href="/src/veritomix/liquid.css">
+<link rel="stylesheet" href="/src/veritomix/body.css">
+<link rel="stylesheet" href="/src/veritomix/home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="s-labels" id="labels" aria-hidden="true"></div>
-  <div id="nav" hidden></div>
   <header id="head"></header>
-  <main class="vx-main" id="main"><noscript><h1>VeriTomiX</h1><p>Design the body and the disease, run a simulated PET/CT scan, and check the image against a known truth. Powered by the CASSOULET engine. For research use only.</p></noscript></main>
-  <nav class="s-dots" id="dots" hidden></nav>
+  <main id="main">
+    <section class="hero" id="mission">
+      <div class="hero-b bd" id="body"></div>
+      <h1><span>From anatomy</span> <span>to image.</span></h1>
+      <div class="hero-l"><p>VeriTomiX is a virtual imaging department. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against the truth.</p>
+        <div class="btns"><a class="btn" data-beta href="#">Ask for early access</a><a class="btn ghost" href="#agent">See an AI run a study</a></div></div>
+      <div class="hero-r"><p>The same body as a simulated PET image. Drag the line to compare.</p></div>
+    </section>
+    <p class="now"><b>We are currently validating the toolkit.</b> Beta testing of CASSOULET Engine will be released soon.</p>
+
+    <section class="sec" id="agent"><div class="wrap">
+      <div class="sh"><h2>Connect your AI to Positron and run your projects</h2><p>Positron is the chat inside CASSOULET Engine. Use the AI subscription you already have, or a local model. Connect it, and let it run. Try a saved run here:</p></div>
+      <div id="console"></div>
+      <div class="three"><div><h3>You approve first</h3><p>Your AI writes the study design first. Nothing starts until you say yes.</p></div>
+        <div><h3>You check it with your own eyes</h3><p>The finished study stays open in the software: the phantom, the scans, the truth and the results.</p></div>
+        <div><h3>Heavy runs go to a GPU</h3><p>Connect Google Colab, Google Cloud, Modal or your own graphics card for big scans. <a href="/veritomix/product.html#ai">See how it connects</a></p></div></div>
+      <p class="small">Real runs from December 2026, by Claude Code and Antigravity. Product names belong to their owners. VeriTomiX is not linked to these companies.</p>
+    </div></section>
+
+    <section class="sec alt" id="software"><div class="wrap">
+      <div class="sh"><h2>Seven modules, one study</h2><p>CASSOULET Engine goes from an empty drawing to a finished report. Finding small lesions is one use of it.</p></div>
+      <div class="mods" id="mods"></div>
+      <a class="more" href="/veritomix/product.html">See everything inside CASSOULET Engine</a>
+    </div></section>
+
+    <section class="sec" id="questions"><div class="wrap qs">
+      <div class="sh"><h2>29 questions, already worked out</h2><p>Every example comes with its images, the known answer and the code. They run on digital patients and phantoms.</p><a class="more" href="/veritomix/product.html#examples">Browse all 29</a></div>
+      <ul id="qs"></ul>
+    </div></section>
+
+    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Eleven phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
+      <div class="strip-r" id="strip"></div></section>
+
+    <section class="sec" id="evidence"><div class="wrap">
+      <div class="sh"><h2>Compared with real scanners</h2><p>A simulator is only useful if you know where it is right, and where it is not.</p></div>
+      <dl class="nums" id="nums"></dl>
+      <a class="more" href="/veritomix/science.html">Read the studies</a>
+    </div></section>
+
+    <section class="sec alt" id="bench"><div class="wrap split bench"><div><p class="tag">In development</p><h2>VeriTomiX AI Bench</h2><p>A test bench for imaging AI, scored where the answer is known. Its first study, TheraTrace, is already a preprint.</p><a class="more" href="/veritomix/ai-bench.html">About the AI Bench</a></div><img src="/media/veritomix/app/emblem-bench.webp" alt="" width="320" height="320" loading="lazy"></div></section>
+
+    <section class="close" id="team"><div class="wrap split top">
+      <div><h2>What would you scan first?</h2><p>Tell us your question. We will write to you when beta testing opens.</p><div class="btns"><a class="btn" data-beta href="#">Ask for early access</a><a class="btn ghost" data-demo href="#">Request a demo</a></div></div>
+      <div><ul class="team" id="people"></ul></div>
+    </div></section>
+    <p class="small wrap credit">Anatomy built from Colon Vascular CT, Hrubovcak J. et al., <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">Zenodo 17407158</a>. Carotid artery from Eulzer et al., <a href="https://doi.org/10.5281/zenodo.23593571" target="_blank" rel="noopener">Zenodo 23593571</a>. Both CC BY 4.0. The scans are simulated.</p>
+    <noscript><p>VeriTomiX needs JavaScript for the 3D body and the live screen.</p></noscript>
+  </main>
   <footer id="foot"></footer>
-  <script type="module" src="/src/page3d/veritomix.js"></script>
+  <script type="module" src="/src/veritomix/home.js"></script>
 </body>
 </html>

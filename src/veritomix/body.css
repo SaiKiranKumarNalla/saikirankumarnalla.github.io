@@ -1,0 +1,13 @@
+/* The body with two views: anatomy left of the line, simulated scan right of it. */
+.bd{--x:50%;--ink:#07132b;--paper:#f3f6fa;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--ink) var(--x),var(--paper) var(--x));touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.bd-c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.bd.ready .bd-c{opacity:1}
+.bd-line{position:absolute;top:0;bottom:0;left:var(--x);width:0;opacity:0;transition:opacity .6s .4s}
+.bd.ready .bd-line{opacity:1}
+.bd-line::before{content:'';position:absolute;inset:0 -1px;background:#2f86ff}
+.bd-line button{position:absolute;left:-26px;bottom:clamp(18px,7%,64px);display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#1463d6;color:#fff;cursor:ew-resize;box-shadow:0 10px 30px rgba(4,20,60,.4),0 0 0 6px rgba(47,134,255,.22);transition:transform .3s var(--ease)}
+.bd-line button:hover,.bd.drag .bd-line button{transform:scale(1.1)}
+.bd-m{position:absolute;left:0;top:0;pointer-events:none;color:#fff}
+.bd-m i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border:2.5px solid #ffb35c;border-radius:50%}
+.bd-m span{position:absolute;left:22px;top:-14px;padding:5px 11px;border-radius:999px;background:#ffb35c;color:#1b1003;font:600 .84rem/1.2 var(--font);white-space:nowrap}
+.bd.flat{background:var(--ink) url(/media/veritomix/library/abdominal-ct.webp) center/contain no-repeat}

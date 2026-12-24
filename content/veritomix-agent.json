@@ -1,0 +1,1014 @@
+{
+ "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Step kinds: say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link, example.",
+ "start": "phantom",
+ "chips": [
+  [
+   "phantom",
+   "Design a multi-contrast PET phantom"
+  ],
+  [
+   "cubes",
+   "Scan the printed cubes on two scanners and compare"
+  ],
+  [
+   "pipe",
+   "Build a pipe for a blood flow study"
+  ],
+  [
+   "detect",
+   "Which small lesions can four PET scanners find?"
+  ],
+  [
+   "lesion",
+   "Insert a 10 mm lesion in the liver"
+  ]
+ ],
+ "by": {
+  "detect": "Claude Code",
+  "run": "Claude Code",
+  "lesion": "Claude Code",
+  "phantom": "Claude Code",
+  "cubes": "Claude Code",
+  "pipe": "Antigravity"
+ },
+ "flows": {
+  "detect": [
+   [
+    "view",
+    "body",
+    {
+     "split": 1,
+     "show": [
+      "liver",
+      "lung",
+      "node"
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Phantom library",
+    "Pulled the abdomen from CT"
+   ],
+   [
+    "say",
+    "I can test that. The abdomen comes from a real CT, so I will place lesions of known size in it, scan it on four scanner models and let a model reader look for them. Here is the design."
+   ],
+   [
+    "design",
+    "Study design",
+    [
+     [
+      "Object",
+      "Abdomen from CT"
+     ],
+     [
+      "Lesions",
+      "8, 10 and 12 mm in the liver, a lung and a lymph node"
+     ],
+     [
+      "Scanners",
+      "DMI-like, OMNI-like, Vision 600-like, Quadra-like"
+     ],
+     [
+      "Scan",
+      "F-18, 2 minutes per position"
+     ],
+     [
+      "Reconstruction",
+      "OSEM, 3 iterations, 12 subsets"
+     ],
+     [
+      "Reader",
+      "200 scans with and 200 without each lesion"
+     ],
+     [
+      "Result",
+      "The contrast needed to be right 85 times in 100"
+     ]
+    ]
+   ],
+   [
+    "approve",
+    "run"
+   ]
+  ],
+  "run": [
+   [
+    "view",
+    "body",
+    {
+     "split": 0.5,
+     "show": []
+    }
+   ],
+   [
+    "tool",
+    "Studies",
+    "Created the study with four scanners"
+   ],
+   [
+    "tool",
+    "Designer",
+    "Placed the lesions and saved their true uptake"
+   ],
+   [
+    "scan",
+    "dmi",
+    "DMI-like 5-ring",
+    "37.7 s"
+   ],
+   [
+    "scan",
+    "omni",
+    "OMNI-like 32",
+    "36.1 s"
+   ],
+   [
+    "scan",
+    "vision600",
+    "Vision 600-like",
+    "32.7 s"
+   ],
+   [
+    "scan",
+    "quadra",
+    "Quadra-like",
+    "34.4 s"
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Read the noise repeats with and without each lesion"
+   ],
+   [
+    "bars",
+    "Contrast a 10 mm lesion needs to be found. Lower is better."
+   ],
+   [
+    "say",
+    "The Quadra-like model needs the least contrast in all nine tests. A 10 mm liver lesion shows at 1.3 to 1 there, and needs 2.2 to 1 on the DMI-like model."
+   ],
+   [
+    "tool",
+    "Quality",
+    "With no lesion at all the reader scored 0.494, so it was guessing, as it should"
+   ],
+   [
+    "note",
+    "This run has no time of flight, which would help the DMI-like and Vision-like models. Uptake is assigned per organ, not measured."
+   ],
+   [
+    "gui",
+    "The abdomen, the four scans and the detectability curve are open as one study.",
+    "map"
+   ],
+   [
+    "ask",
+    [
+     "pipe",
+     "phantom",
+     "lesion"
+    ]
+   ]
+  ],
+  "lesion": [
+   [
+    "view",
+    "body",
+    {
+     "split": 1,
+     "show": [
+      "{organ}"
+     ],
+     "focus": "{focus}"
+    }
+   ],
+   [
+    "say",
+    "Opening the abdomen from CT and shaping a 10 mm lesion for the {place}."
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Opened the abdomen from CT"
+   ],
+   [
+    "tool",
+    "Designer",
+    "Shaped the lesion: {shape}, 10.0 mm"
+   ],
+   [
+    "tool",
+    "Designer",
+    "Placed it in the {place} and saved its mask"
+   ],
+   [
+    "facts",
+    [
+     [
+      "Volume",
+      "{ml} mL"
+     ],
+     [
+      "True uptake",
+      "{hot} kBq/mL"
+     ],
+     [
+      "Around it",
+      "{bg} kBq/mL"
+     ]
+    ]
+   ],
+   [
+    "view",
+    "body",
+    {
+     "split": 0.32,
+     "show": [
+      "{organ}"
+     ],
+     "scanner": "quadra"
+    }
+   ],
+   [
+    "say",
+    "The answer is fixed before any scan. On the right is the same body on the Quadra-like scanner, with the lesion where I put it. Drag the line to compare."
+   ],
+   [
+    "gui",
+    "The lesion is open in the Designer, with its mask and its true uptake.",
+    "designer"
+   ],
+   [
+    "ask",
+    [
+     "detect",
+     "pipe",
+     "allowed"
+    ]
+   ]
+  ],
+  "pipe": [
+   [
+    "view",
+    "flow",
+    {}
+   ],
+   [
+    "say",
+    "I will draw the inside of a pipe, 2 cm wide and 20 cm long, and prepare it for the flow solver."
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Drew one closed fluid body, 62.8 mL"
+   ],
+   [
+    "tool",
+    "Physics",
+    "Built a 3D mesh of 12,410 tetrahedra"
+   ],
+   [
+    "tool",
+    "Physics",
+    "Named the inlet, the outlet and the wall"
+   ],
+   [
+    "facts",
+    [
+     [
+      "Wall area",
+      "0.17 % below exact"
+     ],
+     [
+      "Pipe ends",
+      "1.5 % below exact"
+     ],
+     [
+      "Time taken",
+      "4 minutes"
+     ]
+    ]
+   ],
+   [
+    "say",
+    "The ends are slightly small because the round edge is made of straight pieces, so I would refine the mesh there. The solver itself is checked against the exact pipe formula: the flow profile is off by 0.5 %."
+   ],
+   [
+    "note",
+    "The drawing shows the exact solution for a pipe. The saved run stops here and asks for the fluid and the flow rate."
+   ],
+   [
+    "gui",
+    "The pipe is open in the Modeller, and its mesh in Physics."
+   ],
+   [
+    "ask",
+    [
+     "phantom",
+     "vessels",
+     "detect"
+    ]
+   ]
+  ],
+  "phantom": [
+   [
+    "say",
+    "I will design a phantom with hot and cold rods, give each rod its activity, scan it, and check the image against the design."
+   ],
+   [
+    "design",
+    "Study design",
+    [
+     [
+      "Phantom",
+      "Water cylinder, 200 mm wide and 50 mm long"
+     ],
+     [
+      "Rods",
+      "Eight of 25 mm, from cold to 8 times the background"
+     ],
+     [
+      "Checks",
+      "One lung rod and one bone rod, both without activity"
+     ],
+     [
+      "Scan",
+      "2D, 300 s, DMI-like model"
+     ],
+     [
+      "Reconstruction",
+      "OSEM, 3 iterations, 12 subsets"
+     ],
+     [
+      "Pass mark",
+      "Cold rods below 15 % of the background"
+     ]
+    ]
+   ],
+   [
+    "tool",
+    "You",
+    "Approved the design"
+   ],
+   [
+    "view",
+    "rods",
+    {
+     "build": true
+    }
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Drew the cylinder and eight rods, from cold to 8 times the background"
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Added one lung rod and one bone rod"
+   ],
+   [
+    "tool",
+    "Studies",
+    "Created the study"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "cap": "Left: how much activity is where. Right: how strongly each part stops photons.",
+     "pics": [
+      [
+       "rods-activity",
+       "Activity map"
+      ],
+      [
+       "rods-attenuation",
+       "Attenuation map"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Made the activity map and the attenuation map"
+   ],
+   [
+    "say",
+    "This is the truth. The scanner does not know it, but we do."
+   ],
+   [
+    "view",
+    "ring",
+    {}
+   ],
+   [
+    "tool",
+    "Simulator",
+    "Scanned one slice for 300 s on the DMI-like model"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "cap": "The simulated PET image of this run. Darker means more activity.",
+     "pics": [
+      [
+       "rods-image",
+       "PET image"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Reconstruction",
+    "OSEM, 3 iterations, 12 subsets"
+   ],
+   [
+    "say",
+    "The rods come back in the right places. Now I measure them."
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Measured every rod against its true value"
+   ],
+   [
+    "view",
+    "rods",
+    {
+     "measured": true
+    }
+   ],
+   [
+    "contrast",
+    "Measured contrast against the true one"
+   ],
+   [
+    "say",
+    "The response is a straight line, about 6 % too steep. One check failed: the cold rods read a third of the background, and my limit was 15 %. The likely cause is scatter that is not fully corrected, but I have not confirmed it."
+   ],
+   [
+    "note",
+    "A check that fails is reported, not hidden."
+   ],
+   [
+    "gui",
+    "The phantom, the scan and the Analyser are open as one study."
+   ],
+   [
+    "ask",
+    [
+     "cubes",
+     "gpu",
+     "pipe",
+     "allowed"
+    ]
+   ]
+  ],
+  "cubes": [
+   [
+    "view",
+    "spin",
+    {
+     "id": "abs36-insert"
+    }
+   ],
+   [
+    "say",
+    "I will take the printed phantom from the library, scan it on two scanner models and compare the images with the truth."
+   ],
+   [
+    "tool",
+    "Phantom library",
+    "Pulled the printed phantom: 36 cubes, 27 round targets"
+   ],
+   [
+    "design",
+    "Study design",
+    [
+     [
+      "Activity",
+      "10 kBq/mL in the water and in every target"
+     ],
+     [
+      "Scanners",
+      "DMI-like 5-ring and OMNI-like 32"
+     ],
+     [
+      "Scan",
+      "300 s, 2.5D, one position"
+     ],
+     [
+      "Reconstruction",
+      "OSEM, 3 iterations, 12 subsets, 4 mm filter"
+     ],
+     [
+      "Pass mark",
+      "Background within 10 % of the truth"
+     ]
+    ]
+   ],
+   [
+    "tool",
+    "You",
+    "Approved the design"
+   ],
+   [
+    "tool",
+    "Studies",
+    "Created the study: one phantom, two scanners"
+   ],
+   [
+    "tool",
+    "Simulator",
+    "DMI-like 5-ring, 857 million counts"
+   ],
+   [
+    "tool",
+    "Simulator",
+    "OMNI-like 32, 1.62 billion counts"
+   ],
+   [
+    "tool",
+    "Reconstruction",
+    "Two images, ready to look at"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "cap": "One slice through nine cubes, from this run. Darker means more activity.",
+     "pics": [
+      [
+       "cubes-truth",
+       "The truth"
+      ],
+      [
+       "cubes-dmi",
+       "DMI-like 5-ring"
+      ],
+      [
+       "cubes-omni",
+       "OMNI-like 32"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Measured the background and the targets"
+   ],
+   [
+    "table",
+    [
+     "",
+     "DMI-like",
+     "OMNI-like"
+    ],
+    [
+     [
+      "Background, true 10",
+      "9.82",
+      "9.80"
+     ],
+     [
+      "Noise",
+      "6.2 %",
+      "5.6 %"
+     ],
+     [
+      "Recovery, 20 mm",
+      "0.58",
+      "0.61"
+     ],
+     [
+      "Recovery, 15 mm",
+      "0.43",
+      "0.46"
+     ]
+    ]
+   ],
+   [
+    "say",
+    "Both pass. The background reads about 2 % low on each, and small targets lose signal, as expected. The two images almost match, with a correlation of 0.995."
+   ],
+   [
+    "note",
+    "This quick run treats the plastic as solid and has no time of flight. The full 3D studies keep every pore."
+   ],
+   [
+    "gui",
+    "The phantom, both scans, both images and the comparison are open as one study."
+   ],
+   [
+    "ask",
+    [
+     "gpu",
+     "phantom",
+     "pipe",
+     "detect"
+    ]
+   ]
+  ],
+  "vessels": [
+   [
+    "view",
+    "spin",
+    {
+     "id": "vessel-case_k_001_left"
+    }
+   ],
+   [
+    "say",
+    "The library holds 143 carotid arteries from patients, published as open data. Any of them can be opened in Physics for a blood flow study."
+   ],
+   [
+    "note",
+    "Eulzer et al., Zenodo 23593571, CC BY 4.0."
+   ],
+   [
+    "ask",
+    [
+     "pipe",
+     "detect"
+    ]
+   ]
+  ],
+  "allowed": [
+   [
+    "say",
+    "Your AI proposes and you approve. Every run has a budget, and every tool call is written to a log you can read."
+   ],
+   [
+    "facts",
+    [
+     [
+      "Never",
+      "Delete, sign, approve, release, send or share"
+     ],
+     [
+      "Patient data",
+      "Never goes to a cloud agent"
+     ],
+     [
+      "Afterwards",
+      "The study stays open in the software, so you can check it yourself"
+     ]
+    ]
+   ],
+   [
+    "ask",
+    [
+     "detect",
+     "pipe",
+     "phantom"
+    ]
+   ]
+  ],
+  "bench": [
+   [
+    "say",
+    "That will be the job of VeriTomiX AI Bench. It is still in development. Its first study, TheraTrace, is already a preprint."
+   ],
+   [
+    "link",
+    "/veritomix/ai-bench.html",
+    "About the AI Bench"
+   ],
+   [
+    "ask",
+    [
+     "detect",
+     "allowed"
+    ]
+   ]
+  ],
+  "formats": [
+   [
+    "say",
+    "PETSIRD, CASToR, GATE, STIR, DICOM, NIfTI and STL files all work, and PyTomography can reconstruct the same counts as a second opinion."
+   ],
+   [
+    "link",
+    "/veritomix/product.html#formats",
+    "See what each format supports today"
+   ],
+   [
+    "ask",
+    [
+     "cubes",
+     "detect"
+    ]
+   ]
+  ],
+  "example": [
+   [
+    "say",
+    "There is a worked example for that in the library:"
+   ],
+   [
+    "example"
+   ],
+   [
+    "link",
+    "/veritomix/product.html#examples",
+    "See all 29 examples"
+   ],
+   [
+    "ask",
+    [
+     "detect",
+     "pipe",
+     "phantom"
+    ]
+   ]
+  ],
+  "unknown": [
+   [
+    "say",
+    "This screen replays saved runs, so it can only answer some questions. In the software you can ask your own AI anything. The closest runs here:"
+   ],
+   [
+    "ask",
+    [
+     "detect",
+     "pipe",
+     "phantom",
+     "lesion",
+     "cubes"
+    ]
+   ]
+  ],
+  "ai": [
+   [
+    "say",
+    "Use the AI subscription you already have, or a local model. Connect it to Positron and let it run your study."
+   ],
+   [
+    "logos",
+    [
+     "Claude Code",
+     "Codex",
+     "Gemini CLI",
+     "OpenCode",
+     "Mistral Vibe",
+     "Antigravity"
+    ]
+   ],
+   [
+    "say",
+    "With a local model, nothing leaves your computer. It answers questions and reads results:"
+   ],
+   [
+    "logos",
+    [
+     "Ollama",
+     "vLLM"
+    ]
+   ],
+   [
+    "note",
+    "We do not make these AI models. Benchmarks of them will be released soon."
+   ],
+   [
+    "ask",
+    [
+     "gpu",
+     "allowed",
+     "cubes"
+    ]
+   ]
+  ],
+  "gpu": [
+   [
+    "say",
+    "Yes. Small runs stay on your computer. For a full 3D scan or a big flow problem, connect a GPU you have access to, and the job runs there."
+   ],
+   [
+    "logos",
+    [
+     "Google Colab",
+     "Google Cloud",
+     "Modal",
+     "Kaggle",
+     "Your own NVIDIA card"
+    ]
+   ],
+   [
+    "facts",
+    [
+     [
+      "Sign in",
+      "With your own account. CASSOULET never asks for your cloud keys"
+     ],
+     [
+      "Patient data",
+      "Stays on your computer unless an administrator clears it"
+     ],
+     [
+      "Sandbox",
+      "On a Mac, plugin code writes only to its own run folder and has no network unless it says so"
+     ]
+    ]
+   ],
+   [
+    "ask",
+    [
+     "ai",
+     "cubes",
+     "allowed"
+    ]
+   ]
+  ]
+ },
+ "organs": {
+  "liver": {
+   "organ": "liver",
+   "place": "liver",
+   "focus": "liver",
+   "shape": "lobed",
+   "ml": "0.52",
+   "hot": "23.6",
+   "bg": "6.0"
+  },
+  "lung": {
+   "organ": "lung",
+   "place": "lung",
+   "focus": "lung",
+   "shape": "spiky",
+   "ml": "0.52",
+   "hot": "9.0",
+   "bg": "1.0"
+  },
+  "node": {
+   "organ": "node",
+   "place": "lymph node",
+   "focus": "artery",
+   "shape": "oval",
+   "ml": "0.52",
+   "hot": "14.7",
+   "bg": "0.8"
+  }
+ },
+ "match": [
+  [
+   "gpu",
+   "colab|modal|\\bgcp\\b|google cloud|kaggle|cloud|\\bgpu|sandbox|heavy|nvidia"
+  ],
+  [
+   "bench",
+   "\\b(my|own|our) (ai|model|network|algorithm)|ai bench|theratrace|benchmark"
+  ],
+  [
+   "formats",
+   "petsird|castor|pytomography|gate\\b|stir\\b|dicom|nifti|stl\\b|format|import|export"
+  ],
+  [
+   "ai",
+   "which (ai|model|agent|llm)|local model|ollama|vllm|codex|claude|gemini|mistral|opencode|antigravity|\\bllm|\\bmcp\\b|\\bgpt"
+  ],
+  [
+   "allowed",
+   "allow|delete|safe|privacy|private|patient data|cost|budget|check|verify|trust"
+  ],
+  [
+   "vessels",
+   "carotid|artery|arteries|vessel"
+  ],
+  [
+   "lesion",
+   "(insert|place|add|put|create|draw|make).*(lesion|tumou?r|nodule|metasta|node)|^(lesion|tumou?r)"
+  ],
+  [
+   "cubes",
+   "cube|lattice|gyroid|porous|two scanners|omni.*dmi|dmi.*omni"
+  ],
+  [
+   "pipe",
+   "pipe|flow|fluid|cfd|blood|physics|mesh"
+  ],
+  [
+   "phantom",
+   "phantom|contrast|rod|calibrat|linear"
+  ],
+  [
+   "detect",
+   "detect|find|smallest|scanner|see|visible|four"
+  ]
+ ],
+ "c85": {
+  "scanners": [
+   "DMI-like",
+   "OMNI-like",
+   "Vision 600-like",
+   "Quadra-like"
+  ],
+  "sizes": [
+   8,
+   10,
+   12
+  ],
+  "sites": {
+   "Liver": [
+    [
+     2.8,
+     1.99,
+     2.3,
+     1.5
+    ],
+    [
+     2.15,
+     1.71,
+     1.92,
+     1.32
+    ],
+    [
+     1.75,
+     1.53,
+     1.63,
+     1.25
+    ]
+   ],
+   "Lung": [
+    [
+     5.3,
+     3.33,
+     4.77,
+     2.37
+    ],
+    [
+     3.84,
+     2.5,
+     3.2,
+     1.93
+    ],
+    [
+     3.12,
+     2.19,
+     2.94,
+     1.72
+    ]
+   ],
+   "Lymph node": [
+    [
+     13.34,
+     6.93,
+     12.87,
+     3.16
+    ],
+    [
+     6.94,
+     4.59,
+     7.07,
+     2.53
+    ],
+    [
+     5.58,
+     3.57,
+     5.82,
+     2.1
+    ]
+   ]
+  }
+ },
+ "rods": [
+  [
+   0,
+   0.33
+  ],
+  [
+   0.5,
+   0.59
+  ],
+  [
+   1.5,
+   1.4
+  ],
+  [
+   2,
+   1.99
+  ],
+  [
+   3,
+   3.06
+  ],
+  [
+   4,
+   4.24
+  ],
+  [
+   6,
+   6.39
+  ],
+  [
+   8,
+   8.6
+  ]
+ ]
+}

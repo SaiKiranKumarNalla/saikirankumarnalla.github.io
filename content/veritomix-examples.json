@@ -1,0 +1,176 @@
+[
+ {
+  "title": "Is it Alzheimer's disease?",
+  "text": "Amyloid PET of two digital brains. In the healthy one the folds stay dark; in the other the cortex lights up.",
+  "kind": "PET",
+  "topic": "Amyloid"
+ },
+ {
+  "title": "Is dopamine missing on one side?",
+  "text": "F-18 DOPA PET of a digital brain, event by event in 3D. The left putamen has lost half of its dopamine.",
+  "kind": "PET",
+  "topic": "Movement disorder"
+ },
+ {
+  "title": "Where do the seizures start?",
+  "text": "FDG PET between seizures: the lobe that starts them is quiet. A left-right comparison finds it.",
+  "kind": "PET",
+  "topic": "Epilepsy"
+ },
+ {
+  "title": "How many receptors are available?",
+  "text": "A dynamic PET study with a reversible tracer; the reference-tissue Logan plot gives the binding potential.",
+  "kind": "PET",
+  "topic": "Kinetics"
+ },
+ {
+  "title": "How much calcium is in the coronaries?",
+  "text": "A CT without contrast, a few bright specks and one number: the Agatston score.",
+  "kind": "CT",
+  "topic": "Coronary"
+ },
+ {
+  "title": "CT dose and noise",
+  "text": "One phantom at four tube currents.",
+  "kind": "CT",
+  "topic": "Protocol"
+ },
+ {
+  "title": "Is one wall short of blood?",
+  "text": "N-13 ammonia PET of the heart. How much of the dose is needed before the weak wall shows?",
+  "kind": "PET",
+  "topic": "Perfusion"
+ },
+ {
+  "title": "Watch the heart fill",
+  "text": "Six minutes of Rb-82 PET as a movie, and the blood flow of every pixel of the heart wall.",
+  "kind": "PET",
+  "topic": "Flow"
+ },
+ {
+  "title": "How much blood does the heart muscle get?",
+  "text": "Rb-82 PET at rest and under stress. Two curves become flow in mL per minute per gram.",
+  "kind": "PET",
+  "topic": "Flow"
+ },
+ {
+  "title": "Scar, or alive and hungry?",
+  "text": "Ammonia shows the blood flow, FDG the living muscle. Both in one visit, taken apart afterwards.",
+  "kind": "PET",
+  "topic": "Flow"
+ },
+ {
+  "title": "Draw a patient dose",
+  "text": "How many mL to draw from an F-18 vial, all morning.",
+  "kind": "Hot lab",
+  "topic": "Clinical"
+ },
+ {
+  "title": "Is the new hip infected, or does the image lie?",
+  "text": "Metal spoils the CT, and the CT corrects the PET. The hot rim round the stem is not always real.",
+  "kind": "PET",
+  "topic": "Infection"
+ },
+ {
+  "title": "A small node beside a bright bladder",
+  "text": "Ga-68 PSMA PET of the pelvis with and without time of flight and resolution modelling.",
+  "kind": "PET",
+  "topic": "Prostate"
+ },
+ {
+  "title": "Can this lesion be found?",
+  "text": "A model observer reads 240 scans with and without a 10 mm lesion.",
+  "kind": "PET",
+  "topic": "Detection"
+ },
+ {
+  "title": "The whole body in five beds",
+  "text": "An FDG scan from thigh to head, five beds reconstructed together as one image.",
+  "kind": "PET",
+  "topic": "Whole body"
+ },
+ {
+  "title": "MR contrasts of one slice",
+  "text": "Water, fat, in-phase and T2 images from the same tissues.",
+  "kind": "MR",
+  "topic": "Basics"
+ },
+ {
+  "title": "A phantom in 3D",
+  "text": "Reconstruct a small hot-sphere phantom volume and turn it in the viewer.",
+  "kind": "PET",
+  "topic": "Basics"
+ },
+ {
+  "title": "The lesion that breathing hid",
+  "text": "A lesion at the top of the liver, scanned while the patient breathes. Gating helps, unless the CT was taken breathed in.",
+  "kind": "PET",
+  "topic": "Protocol"
+ },
+ {
+  "title": "What the corrections do",
+  "text": "Switch attenuation and scatter correction off and look at the damage.",
+  "kind": "PET",
+  "topic": "Physics"
+ },
+ {
+  "title": "Dynamic FDG and Patlak",
+  "text": "Sixty minutes of frames, a blood curve and the uptake rate Ki.",
+  "kind": "PET",
+  "topic": "Kinetics"
+ },
+ {
+  "title": "From a PETSIRD file to an image",
+  "text": "Write events in the open PETSIRD format, read them back as if from any scanner, and reconstruct in 3D.",
+  "kind": "PET",
+  "topic": "Vendor formats"
+ },
+ {
+  "title": "Your first PET scan",
+  "text": "Scan the IEC phantom and see the truth, the raw data and the image.",
+  "kind": "PET",
+  "topic": "Basics"
+ },
+ {
+  "title": "How many iterations?",
+  "text": "More updates sharpen the spheres and add noise. Find the balance.",
+  "kind": "PET",
+  "topic": "Reconstruction"
+ },
+ {
+  "title": "Does a larger patient need a longer scan?",
+  "text": "The same 10 mm lesion in five patients. Find the shortest scan that still shows it.",
+  "kind": "PET",
+  "topic": "Protocol"
+ },
+ {
+  "title": "Why rubidium looks blurred",
+  "text": "One lung lesion with F-18, Ga-68, N-13 and Rb-82. The more energy the positron has, the further it flies before it can be seen.",
+  "kind": "PET",
+  "topic": "Physics"
+ },
+ {
+  "title": "How short can the scan be?",
+  "text": "The same phantom for 20 seconds up to 10 minutes.",
+  "kind": "PET",
+  "topic": "Protocol"
+ },
+ {
+  "title": "Two scanners, one lesion",
+  "text": "The same phantom on a DMI-like and a Vision-like scanner, and the filter that brings both inside the EARL limits.",
+  "kind": "PET",
+  "topic": "Protocol"
+ },
+ {
+  "title": "Stand behind the shield",
+  "text": "Map the dose rate around an injected patient, with and without lead.",
+  "kind": "Hot lab",
+  "topic": "Safety"
+ },
+ {
+  "title": "Large-vessel vasculitis: is the aorta wall hot?",
+  "text": "An FDG PET slice with an inflamed aorta segment, read against the liver.",
+  "kind": "PET",
+  "topic": "Vessels"
+ }
+]

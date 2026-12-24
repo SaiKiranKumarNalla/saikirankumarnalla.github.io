@@ -375,7 +375,7 @@
         },
         {
           "kicker": "Patient models · in progress",
-          "name": "Simulation-ready patients, built by AI agents with human review",
+          "name": "Simulation-ready patients, built with outside AI tools and human review",
           "chips": [
             "10 patient models",
             "7 accepted",
@@ -384,7 +384,7 @@
           "lede": "",
           "gsr": {
             "goal": "Turn routine PET/CT into simulation-ready patient models without losing control of quality.",
-            "simulated": "AI segmentation (TotalSegmentator, MONAI, MOOSE), human correction queries, PET hot-spot extraction and organ uptake, applied by agents and reviewed by a human.",
+            "simulated": "AI segmentation (TotalSegmentator, MONAI, MOOSE), human correction queries, PET hot-spot extraction and organ uptake, applied by outside AI agents and reviewed by a human.",
             "results": "10 patient models built: 7 accepted, 3 awaiting review, one case set aside. Simulations on both scanner models are next."
           },
           "fig": null,
@@ -519,7 +519,7 @@
         "date": "Dec 2026",
         "tool": "gpu",
         "name": "The web platform",
-        "text": "CASSOULET becomes one web platform: Modeller, Designer, hot lab, scan rooms, quality control, eight research scanner models, 39 worked examples and AI agents. The PET core is open source.",
+        "text": "CASSOULET becomes one web platform: Modeller, Designer, hot lab, scan rooms, quality control, eight research scanner models, 29 worked examples and support for your own AI agent. The PET core is open source.",
         "img": {
           "src": "/media/veritomix/app/room.webp",
           "caption": "Scanners and rooms in the current build, December 2026."
@@ -704,6 +704,62 @@
   },
   "screens": [
     {
+      "id": "map",
+      "name": "Agent run",
+      "title": "What the AI agent did, step by step",
+      "text": "Modeller, simulators, Physics and Analyser on one map, with the run time of each scan and its score against the truth.",
+      "alt": "Study window: modules joined by wires, an agent run marked done and four scored reconstructions",
+      "src": "/media/veritomix/app/map.webp",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "agent",
+      "name": "Agent",
+      "title": "Your own AI agent works inside the module you have open",
+      "text": "It sees the same screen, uses the same tools and changes the same model. Every action is traced.",
+      "alt": "Modeller window with the agent panel open and the finished agent run listed beside it",
+      "src": "/media/veritomix/app/agent.webp"
+    },
+    {
+      "id": "modeller",
+      "name": "Modeller",
+      "title": "Draw a phantom, body by body",
+      "text": "The NEMA body phantom as an editable model: every wall, rod and sphere has its own material and activity.",
+      "alt": "Modeller window: the NEMA IEC body phantom with its parts and build steps",
+      "src": "/media/veritomix/app/modeller.webp"
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "title": "Place a lesion and keep its truth",
+      "text": "Pick a lesion, click where it belongs, and the image, the mask and the true uptake are saved together.",
+      "alt": "Designer window: an abdomen from CT in three planes with its activity in red",
+      "src": "/media/veritomix/app/designer.webp",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "title": "A real artery, meshed for blood flow",
+      "text": "A carotid artery from the vessel library as 157,297 small elements, ready for the flow solver. This shows the mesh, not a flow result.",
+      "alt": "Physics window: a carotid artery with its mesh, the model tree and the solver buttons",
+      "src": "/media/veritomix/app/physics.webp",
+      "credit": "Carotid artery from Eulzer et al.,",
+      "doi": "10.5281/zenodo.23593571"
+    },
+    {
+      "id": "analyser",
+      "name": "Analyser",
+      "title": "Read the image next to its truth",
+      "text": "Fused planes, lesion tools, curves, voxel maps and phantom tests, on simulated or real series.",
+      "alt": "Analyser window: axial, coronal and sagittal PET planes with a projection view",
+      "src": "/media/veritomix/app/analyser.webp",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
       "id": "room",
       "name": "Scan room",
       "title": "Walk around the scanner",
@@ -738,6 +794,14 @@
       "doi": "10.5281/zenodo.17407158"
     },
     {
+      "id": "hotlab",
+      "name": "Hot lab",
+      "title": "Measure and draw the dose",
+      "text": "Twelve radionuclides, a dose calibrator and a log book. The dose decays until the scan starts.",
+      "alt": "Hot lab window: a dose calibrator reading an F-18 syringe",
+      "src": "/media/veritomix/app/hotlab.webp"
+    },
+    {
       "id": "study",
       "name": "Study map",
       "title": "One study, one map",
@@ -748,20 +812,36 @@
       "doi": "10.5281/zenodo.17407158"
     },
     {
-      "id": "hotlab",
-      "name": "Hot lab",
-      "title": "Measure and draw the dose",
-      "text": "Twelve radionuclides, a dose calibrator and a log book. The dose decays until the scan starts.",
-      "alt": "Hot lab window: a dose calibrator reading an F-18 syringe",
-      "src": "/media/veritomix/app/hotlab.webp"
-    },
-    {
       "id": "home",
       "name": "Home",
       "title": "Start from a question",
-      "text": "Build it by hand, or describe the study. An agent proposes the design and waits for your approval.",
+      "text": "Build it by hand, or describe the study. Your own AI agent proposes the design and waits for your approval.",
       "alt": "Home window: shortcuts and a box asking what you want to study",
       "src": "/media/veritomix/app/home.webp"
+    },
+    {
+      "id": "bench",
+      "name": "AI Bench",
+      "title": "Known answers. Measured confidence.",
+      "text": "Evals, design loops, benchmarks and connected models on one page.",
+      "alt": "AI Bench overview window with evals, design loops, benchmarks and connections",
+      "src": "/media/veritomix/app/bench.webp"
+    },
+    {
+      "id": "evals",
+      "name": "Evals",
+      "title": "Tests with a pass gate",
+      "text": "Ready examples: some should pass, and some are built to fail, so you see where a model breaks.",
+      "alt": "AI Bench evals window: example tests with their gates",
+      "src": "/media/veritomix/app/evals.webp"
+    },
+    {
+      "id": "theratrace",
+      "name": "TheraTrace",
+      "title": "A finished study with a locked design",
+      "text": "Swap one of its four AI models, run it again and see which results change.",
+      "alt": "AI Bench study window: TheraTrace agreement, outline and review tables",
+      "src": "/media/veritomix/app/theratrace.webp"
     }
   ],
   "evidence": [
@@ -785,5 +865,364 @@
       "value": "8 scanners",
       "text": "The same simulated data reconstructed by CASSOULET and by PyTomography, side by side."
     }
-  ]
+  ],
+  "library": [
+    {
+      "id": "abdominal-ct",
+      "name": "Abdomen from CT",
+      "group": "Real anatomy",
+      "standard": "Built from a public contrast CT",
+      "facts": [
+        "139 surfaces: organs, bones, muscles, arteries, veins, skin and fat",
+        "15 materials on a 0.9 × 0.9 × 0.7 mm grid",
+        "Relative FDG uptake for every material"
+      ],
+      "use": "Lesions in realistic surroundings",
+      "note": "Outlined with TotalSegmentator. The skin is an assumed 2 mm shell. It is not a validated digital twin.",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "nema-iec-body",
+      "name": "NEMA IEC body",
+      "group": "Standard tests",
+      "standard": "NEMA NU 2-2018, IEC 61675-1",
+      "facts": [
+        "Body 290 × 221 × 193 mm inside, with a lung insert",
+        "Six hot spheres: 10, 13, 17, 22, 28 and 37 mm"
+      ],
+      "use": "Image quality and recovery",
+      "note": ""
+    },
+    {
+      "id": "nema-iec-body-cold",
+      "name": "NEMA IEC body, two cold spheres",
+      "group": "Standard tests",
+      "standard": "NEMA NU 2-2007 and 2012",
+      "facts": [
+        "Body 290 × 221 × 193 mm inside, with a lung insert",
+        "Four hot spheres, with the 28 and 37 mm spheres cold"
+      ],
+      "use": "Hot and cold contrast",
+      "note": ""
+    },
+    {
+      "id": "nema-iec-micro-spheres",
+      "name": "NEMA body, micro spheres",
+      "group": "Standard tests",
+      "standard": "IEC 61675-1 body, small-sphere insert",
+      "facts": [
+        "Body 290 × 221 × 193 mm inside, with a lung insert",
+        "Spheres from 3.95 to 12.43 mm"
+      ],
+      "use": "The smallest lesion a scanner can show",
+      "note": ""
+    },
+    {
+      "id": "nema-nu2-scatter",
+      "name": "NEMA scatter",
+      "group": "Standard tests",
+      "standard": "NEMA NU 2-2018",
+      "facts": [
+        "Polyethylene cylinder, 203 mm wide and 700 mm long",
+        "Line source 45 mm off the axis"
+      ],
+      "use": "Scatter fraction and count losses",
+      "note": ""
+    },
+    {
+      "id": "nema-nu2-sensitivity",
+      "name": "NEMA sensitivity",
+      "group": "Standard tests",
+      "standard": "NEMA NU 2-2018",
+      "facts": [
+        "Five aluminium sleeves, 700 mm long",
+        "Line source tube inside"
+      ],
+      "use": "Scanner sensitivity",
+      "note": "The test removes the sleeves one at a time."
+    },
+    {
+      "id": "nema-nu4-iq",
+      "name": "NEMA small animal",
+      "group": "Standard tests",
+      "standard": "NEMA NU 4-2008",
+      "facts": [
+        "Body 33.5 × 50 mm",
+        "Five rods, 1 to 5 mm, and two cold chambers"
+      ],
+      "use": "Preclinical PET",
+      "note": ""
+    },
+    {
+      "id": "jaszczak-deluxe",
+      "name": "Jaszczak Deluxe",
+      "group": "Standard tests",
+      "standard": "Data Spectrum dimensions",
+      "facts": [
+        "Cold rods from 4.8 to 12.7 mm in six sectors",
+        "Six cold spheres, 9.5 to 31.8 mm"
+      ],
+      "use": "Resolution tests",
+      "note": "Sphere heights are approximate."
+    },
+    {
+      "id": "uniform-cylinder",
+      "name": "Uniform cylinder",
+      "group": "Standard tests",
+      "standard": "Calibration",
+      "facts": [
+        "200 × 200 mm inside, 3 mm wall",
+        "5 kBq/mL everywhere"
+      ],
+      "use": "Uniformity and calibration",
+      "note": ""
+    },
+    {
+      "id": "abs36-insert-4600",
+      "name": "36 porous cubes, 39 mm",
+      "group": "Porous",
+      "standard": "Our printed phantom",
+      "facts": [
+        "36 cubes in four layers, in 4.6 L of solution",
+        "Gyroid pores of 5, 7 and 10 mm at 50, 60 and 70 % solid",
+        "Targets of 10, 15 and 20 mm"
+      ],
+      "use": "The simulations compared with real scans in Toulouse and Haifa",
+      "note": "One corner of each cube is open here, to show the target inside.",
+      "paper": "10.1101/2025.04.01.25325022"
+    },
+    {
+      "id": "abs36-insert",
+      "name": "36 porous cubes, 40 mm",
+      "group": "Porous",
+      "standard": "Our printed phantom, earlier geometry",
+      "facts": [
+        "36 cubes at a 45 mm pitch",
+        "The same pores, solidity and targets"
+      ],
+      "use": "Repeating earlier results",
+      "note": "One corner of each cube is open here, to show the target inside.",
+      "paper": "10.1101/2025.04.01.25325022"
+    }
+  ],
+  "agentRun": {
+    "question": "Which 8 to 12 mm lesions can four PET scanners detect?",
+    "steps": [
+      {
+        "name": "You ask",
+        "on": [],
+        "text": "Write the question in plain words, or start from a worked example.",
+        "log": [
+          [
+            "Question received",
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "Pulls a phantom",
+        "on": [
+          "modeller"
+        ],
+        "text": "Your AI takes a phantom from the library. Here it is an abdomen built from a real CT.",
+        "log": [
+          [
+            "Abdomen from CT opened",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "name": "Creates the study",
+        "on": [
+          "modeller",
+          "designer"
+        ],
+        "text": "Lesions, scanners, scan time, analysis and pass numbers are written down first. Nothing runs until you approve.",
+        "log": [
+          [
+            "Study design proposed",
+            "waiting"
+          ],
+          [
+            "Approved by you",
+            "ok"
+          ],
+          [
+            "Three 10 mm lesions placed",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "name": "Simulates",
+        "on": [
+          "simulator"
+        ],
+        "text": "Four scanner models scan the same patient. Your AI can hand steps to helper agents and check what comes back.",
+        "log": [
+          [
+            "DMI-like 5-ring",
+            "37.7 s"
+          ],
+          [
+            "OMNI-like 32",
+            "36.1 s"
+          ],
+          [
+            "Vision 600-like",
+            "32.7 s"
+          ],
+          [
+            "Quadra-like",
+            "34.4 s"
+          ]
+        ]
+      },
+      {
+        "name": "Makes the images",
+        "on": [
+          "simulator"
+        ],
+        "text": "Each scan is reconstructed into an image, like on a real console.",
+        "log": [
+          [
+            "Four images reconstructed",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "name": "Analyses",
+        "on": [
+          "analyser",
+          "quality"
+        ],
+        "text": "Each image opens beside its truth. Every lesion is read against the size and uptake it really has.",
+        "log": [
+          [
+            "Image opened with its truth",
+            "ok"
+          ],
+          [
+            "Detectability curve saved",
+            "ok"
+          ]
+        ]
+      },
+      {
+        "name": "You check",
+        "on": [
+          "modeller",
+          "designer",
+          "simulator",
+          "analyser"
+        ],
+        "text": "Your AI leaves the finished study open in the software. Look through the phantom, the scans, the truth and the results with your own eyes, change a setting and run it again.",
+        "log": [
+          [
+            "24 log entries kept",
+            "ok"
+          ],
+          [
+            "Study open in the software",
+            "ok"
+          ]
+        ]
+      }
+    ],
+    "modules": [
+      [
+        "modeller",
+        "Modeller",
+        "CAD, lattices, meshes"
+      ],
+      [
+        "designer",
+        "Designer",
+        "Lesions and masks"
+      ],
+      [
+        "physics",
+        "Physics",
+        "Flow, transport, decay"
+      ],
+      [
+        "simulator",
+        "Simulator",
+        "PET, CT, MRI"
+      ],
+      [
+        "analyser",
+        "Analyser",
+        "Lesions, kinetics, maps"
+      ],
+      [
+        "quality",
+        "Quality",
+        "NEMA, EARL, detectability"
+      ]
+    ],
+    "rails": [
+      [
+        "You approve first",
+        "Your AI proposes, you approve. That is the default."
+      ],
+      [
+        "It leaves a study",
+        "Every run ends as a normal study you can open and look at."
+      ],
+      [
+        "A budget",
+        "Every run has a token and cost limit."
+      ],
+      [
+        "A full log",
+        "Each tool call is recorded and can be read later."
+      ],
+      [
+        "Closed doors",
+        "It cannot delete, sign, approve, release, send or share."
+      ],
+      [
+        "Data stays home",
+        "Patient-class data never goes to a cloud agent."
+      ]
+    ],
+    "ai": [
+      {
+        "name": "Your AI subscription",
+        "text": "Sign in with the account you already have. These agents can run whole studies.",
+        "items": [
+          "Claude Code",
+          "Codex",
+          "Gemini CLI",
+          "OpenCode",
+          "Mistral Vibe",
+          "Antigravity"
+        ]
+      },
+      {
+        "name": "Or a local model",
+        "text": "It answers questions and reads results. Nothing leaves your computer.",
+        "items": [
+          "Ollama",
+          "vLLM",
+          "Any OpenAI-compatible server"
+        ]
+      },
+      {
+        "name": "A GPU for heavy runs",
+        "text": "Big scans and flow problems can run on a GPU you choose, signed in with your own account.",
+        "items": [
+          "Google Colab",
+          "Google Cloud",
+          "Modal",
+          "Kaggle",
+          "Your own NVIDIA card"
+        ]
+      }
+    ]
+  }
 }

@@ -1,0 +1,77 @@
+// The front page: one body with two views, the live agent screen, the modules, the examples and the phantoms.
+import './site.js';
+import vtx from '../../content/veritomix.json';
+import examples from '../../content/veritomix-examples.json';
+import { SCREENS } from './liquid.js';
+import { spinner } from './spin.js';
+import { mountConsole } from './console.js';
+
+const $ = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 900px)');
+
+// The line moves by itself once when the page opens: right, left, then back to the middle. Any touch or key stops it.
+function glide(body) {
+  const [a, z] = body.range, mid = body.split, reach = Math.min(z - mid, mid - a) * 0.72, LONG = 6500;
+  let on = true, t0 = 0;
+  const stop = () => { on = false; };
+  ['pointerdown', 'keydown'].forEach((e) => host.addEventListener(e, stop, { once: true }));
+  const step = (t) => {
+    if (!on) return;
+    t0 ||= t;
+    const p = Math.min(1, (t - t0) / LONG);
+    body.setSplit(mid + reach * Math.sin(p * Math.PI * 2) * Math.min(1, p * 5));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  setTimeout(() => requestAnimationFrame(step), 700);
+}
+
+// ── The body. The 3D code loads after the text is on screen.
+const host = $('body');
+import('./body.js').then(async ({ createBody, lineHandle }) => {
+  const body = await createBody(host, phone.matches ? { fit: 0.94 } : { fit: 0.83, wide: 0.235, drop: 26 });
+  lineHandle(host, body, 'Compare the anatomy with the simulated scan');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) glide(body);
+}).catch(() => host.classList.add('flat'));
+
+mountConsole($('console'));
+
+// ── Modules: the list on the left changes the window on the right.
+const MODS = [
+  ['modeller', 'Modeller', 'Draw a phantom, print it, or open a standard one', 'modeller'],
+  ['designer', 'Designer', 'Build disease with a known size and uptake', 'designer'],
+  ['physics', 'Physics', 'Solve blood flow, tracer transport and decay', 'physics'],
+  ['simulator', 'Simulator', 'Hot lab, PET, CT and MRI rooms', 'room'],
+  ['analyser', 'Analyser', 'Uptake, kinetics, radiomics and voxel maps', 'analyser'],
+  ['quality', 'Quality', 'NEMA and EARL tests, detectability, motion and metal', 'ct'],
+  ['studies', 'Studies', 'Every setting, image and result on one map', 'study'],
+];
+const mods = $('mods');
+mods.innerHTML = `<div class="mods-l" role="tablist" aria-label="Modules" aria-orientation="vertical">${MODS.map(([id, n, t], i) => `<button type="button" role="tab" id="m-${id}" aria-controls="m-view" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
+  <div class="mods-v" id="m-view" role="tabpanel" aria-labelledby="m-modeller"></div>`;
+const tabs = [...mods.querySelectorAll('[role="tab"]')], view = $('m-view');
+const pick = (i, focus) => {
+  const [id, name, , shot] = MODS[i], s = SCREENS.find((x) => x.id === shot);
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+  if (focus) tabs[i].focus();
+  view.setAttribute('aria-labelledby', `m-${id}`);
+  view.innerHTML = `<button type="button" class="shot" data-lq="${s.id}" aria-label="Open large: ${name}"><img src="${s.src}" srcset="${s.src.replace('.webp', '-s.webp')} 800w, ${s.src} 1600w" sizes="(max-width:1000px) 92vw, 800px" alt="${s.alt}" width="1600" height="900" loading="lazy"></button><p>${s.text}</p>`;
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(i));
+  t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + MODS.length) % MODS.length, true); } });
+});
+pick(0);
+
+// ── Examples: a mix from every room.
+const KIND = { MR: 'MRI' };
+$('qs').innerHTML = ['Watch the heart fill', 'How much calcium is in the coronaries?', 'Is dopamine missing on one side?', 'MR contrasts of one slice', 'Why rubidium looks blurred', 'Stand behind the shield']
+  .map((t) => examples.find((e) => e.title === t)).filter(Boolean).map((e) => `<li><b>${e.title}</b><span>${KIND[e.kind] || e.kind}</span></li>`).join('');
+
+$('strip').append(...['nema-iec-body', 'abs36-insert-4600', 'abdominal-ct', 'jaszczak-deluxe', 'vessel-case_w_003_right'].map((id) => {
+  const it = vtx.library.find((x) => x.id === id), a = document.createElement('a');
+  a.href = '/veritomix/phantoms.html';
+  a.append(spinner(id, { auto: true, drag: false }), Object.assign(document.createElement('b'), { textContent: it?.name || 'Carotid artery' }));
+  return a;
+}));
+$('nums').innerHTML = vtx.evidence.map((e) => `<div><dd>${e.value}</dd><dt>${e.name}</dt><dd class="t">${e.text}</dd></div>`).join('');
+$('people').innerHTML = `${vtx.team.map((t) => `<li><b>${t.name}</b>${t.role}</li>`).join('')}<li>${vtx.closing}</li>`;

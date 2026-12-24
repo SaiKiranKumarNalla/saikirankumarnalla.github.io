@@ -7,5 +7,6 @@
 media/sources.local.tsv
 node_modules/
 dist/
+dist-veritomix/
 .DS_Store
 scratch/

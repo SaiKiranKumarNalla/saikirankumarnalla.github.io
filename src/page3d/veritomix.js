@@ -1,6 +1,6 @@
 // VeriTomiX: a physics-based test bench for medical imaging, with CASSOULET as its simulation engine.
-// Full-bleed hero, alternating split sections, wide bands, liquid windows for the software (liquid.js),
-// a case-study grid with a study viewer and a horizontal timeline. One 3D scene drives every "stage" on the page:
+// Today it is the Science page: science.js writes the top, this file the case studies (grid and study viewer), the model, the
+// timeline and the goals. One 3D scene drives every "stage" on the page:
 // each section carries a .vx-stage window; the scene is composed into whichever window is in view and the
 // canvas is clipped to it, so the 3D never sits behind body text.
 //   0 Hero        the scanner model and the CASSOULET abdominal phantom waiting on the couch.
@@ -24,8 +24,8 @@ import { SCANNERS, buildScanner } from './veritomix-scanners.js';
 import { loadAbdominalPhantom, buildNema } from './veritomix-phantom.js';
 import { initUI } from './veritomix-ui.js';
 import './veritomix.css';
-import { DEMO } from '../veritomix/site.js';
-import { SCREENS, mountWindows } from '../veritomix/liquid.js';
+import { mail } from '../veritomix/site.js';
+import { scienceTop, mountScience } from '../veritomix/science.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const list = (a, cls = 'vx-list') => `<ul class="${cls}">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -33,19 +33,9 @@ const chips = (a) => `<div class="vx-chips">${a.map((x) => `<span>${esc(x)}</spa
 // A figure that opens large in the lightbox; figures with the same group page through together.
 const zoom = (f, group, cls = '') => `<figure class="vx-f ${cls}"><button type="button" class="vx-zoom" data-src="${esc(f.src)}" data-cap="${esc(f.caption)}" data-group="${esc(group)}" aria-label="Enlarge figure: ${esc(f.caption)}">
     <img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" decoding="async"><span class="vx-zoom-i" aria-hidden="true"></span></button><figcaption>${esc(f.caption)}</figcaption></figure>`;
-const C5 = vtx.cassoulet, SC = vtx.scanners, PHS = vtx.phantoms, TL = vtx.timeline;
+const C5 = vtx.cassoulet, SC = vtx.scanners, TL = vtx.timeline;
 // stage(step, focus, focusPhone): focus = "left top right bottom" fractions of the window where the subject is composed.
 const stage = (step, focus = '0.04 0.06 0.96 0.94', focusM = focus, cls = '') => `<div class="vx-stage ${cls}" data-step="${step}" data-focus="${focus}" data-focus-m="${focusM}" aria-hidden="true"></div>`;
-
-// Pipeline icons (simple line drawings, theme-coloured through currentColor).
-const ICON = [
-  '<path d="M9 3h6l1.5 4-1 5 1 9h-9l1-9-1-5z"/><path d="M10 9h4"/>',
-  '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-  '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M5 7l3 2M19 17l-3-2"/>',
-  '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="14" cy="10" r="2.5"/><path d="M3.5 16l5-4 4 3 3-2 5 4"/>',
-  '<path d="M12 3l8.5 4.2L12 11.4 3.5 7.2z"/><path d="M3.5 12l8.5 4.2 8.5-4.2"/><path d="M3.5 16.6l8.5 4.2 8.5-4.2"/>',
-];
-const svg = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
 // Case-study cards (grid) and their full view (opened in the study viewer).
 const CASES = ['validation', 'simulation'].flatMap((k) => vtx.cases[k].items.map((c, i) => ({ ...c, id: `${k[0]}${i}`, set: k })));
@@ -73,120 +63,15 @@ const tlItem = (t, i) => {
     ${t.more ? `<div class="vx-tl-more">${t.more.map((f) => zoom(f, g, 'vx-thumb')).join('')}</div>` : ''}</li>`;
 };
 
-// ── Two pages share this file and one 3D scene: the front page (stages 0 to 5, then 10) and Science (6 to 9).
+// ── The Science page. The scene still knows all eleven stages; this page uses 6 to 9.
 document.documentElement.classList.add('vx');
-const PAGE = document.documentElement.dataset.page === 'science' ? 'science' : 'home';
 const VAL = vtx.cases.validation, SIM = vtx.cases.simulation;
 const caseTitle = (k) => esc(vtx.cases[k].title.replace('Case studies: ', '').replace(/^./, (c) => c.toUpperCase()));
-const peek = (id, text) => { const s = SCREENS.find((x) => x.id === id); return `<button type="button" class="lq-open" data-lq="${id}"><img src="${s.src.replace('.webp', '-s.webp')}" alt="" width="64" height="40" loading="lazy">${esc(text)}</button>`; };
-const logo = `<span class="vx-logo" role="img" aria-label="VeriTomiX">
-    <img class="only-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="" width="960" height="326"><img class="only-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="" width="960" height="326"></span>`;
 
-const HOME = () => `
-  <section class="vx-sec vx-hero" id="mission">
-    ${stage(0, '0.30 0.17 0.99 0.78', '0 0.14 1 0.52', 'vx-bleed')}
-    <div class="vx-hero-in">
-      <div class="vx-hero-l vx-rv">
-        <h1 class="vx-h1">${logo}</h1>
-        <p class="vx-tag-line">Scan a patient who does not exist yet.</p>
-      </div>
-      <div class="vx-hero-r vx-rv">
-        <p class="vx-lede">Design the body and the disease, run the scan, then check the image against an answer you already know.</p>
-        <div class="vx-cta"><a class="vx-btn" data-demo href="#">Request a demo</a><a class="vx-btn vx-btn-g" href="#software">See the software</a></div>
-      </div>
-    </div>
-    <p class="vx-cue" aria-hidden="true">Scroll</p>
-  </section>
-
-  <section class="vx-sec vx-split" id="why">
-    <div class="vx-split-t vx-rv">
-      <h2>${esc(vtx.why.title)}</h2>
-      <p class="vx-lede">${esc(vtx.why.lede)}</p>
-      <ul class="vx-compare vx-rv-g">${vtx.why.compare.map((c) => `<li><b>${esc(c.name)}</b><span>${esc(c.good)}</span><em>${esc(c.gap)}</em></li>`).join('')}</ul>
-      <p>${esc(vtx.why.answer)}</p>
-    </div>
-    <div class="vx-split-s">${stage(1, '0.06 0.08 0.94 0.84')}<p class="vx-cap">The abdominal phantom, rebuilt from a real CT, with lesions of known size and uptake in the liver, a lymph node and the lung.</p></div>
-  </section>
-
-  <section class="vx-sec vx-band-sec" id="cassoulet">
-    <div class="vx-band">
-      ${stage(2, '0.44 0.08 0.98 0.92', '0 0.04 1 0.96')}
-      <div class="vx-over lq vx-rv">
-        <h2 class="vx-cass-h"><img class="vx-cass-logo" src="/media/cassoulet-logo.webp" alt="CASSOULET, the engine inside VeriTomiX" width="1600" height="419" loading="lazy"></h2>
-        <p class="vx-motto">${esc(C5.motto)}</p>
-        <p>${esc(C5.lede)}</p>
-        <a class="vx-more" href="/veritomix/developers.html">Its PET core is open source</a>
-      </div>
-    </div>
-    <div class="vx-wrap">
-      <div class="vx-tests vx-rv-g">${C5.twoTests.map((t) => `<div><b>${esc(t.name)}</b><p>${esc(t.steps)}</p></div>`).join('<i aria-hidden="true">+</i>')}</div>
-      <p class="vx-note vx-rv">${esc(C5.compare)}</p>
-    </div>
-  </section>
-
-  <section class="vx-sec vx-soft" id="software">
-    <div class="vx-soft-h vx-rv"><h2>The software, in one window</h2><p class="vx-lede">A whole imaging department on your own machine. Pick a room, then open it large.</p></div>
-    <div class="lq-desk vx-rv"><div class="vx-soft-w" data-lq-window="room xray petmr ct study hotlab home"></div></div>
-  </section>
-
-  <section class="vx-sec vx-scan" id="scanners">
-    <header class="vx-sh vx-c vx-rv"><h2>Change the scanner, keep the patient</h2><p class="vx-lede">${esc(SC.lede)}</p></header>
-    <div class="vx-tabs vx-toggle vx-rv" role="group" aria-label="Scanner model in the 3D view">
-      ${SC.models.map((m, i) => `<button type="button" data-scanner="${m.id}" aria-pressed="${i === 0}"><b>${esc(m.name)}</b></button>`).join('')}
-    </div>
-    <div class="vx-scanners" hidden>${SC.models.map((m) => `<div data-model="${m.id}"></div>`).join('')}</div>
-    <div class="vx-wide">${stage(3, '0.08 0.06 0.92 0.94')}</div>
-    <div class="vx-peeks vx-rv">${peek('room', 'Walk around all eight models')}${peek('xray', 'Look through the covers')}</div>
-  </section>
-
-  <section class="vx-sec vx-split vx-flip vx-phan" id="phantoms">
-    <div class="vx-split-s">${stage(4, '0.06 0.08 0.94 0.92')}</div>
-    <div class="vx-split-t vx-rv">
-      <h2>Objects with known truth</h2>
-      <p class="vx-lede">${esc(PHS.lede)}</p>
-      <div class="vx-ptabs" role="tablist" aria-label="Phantoms">${PHS.items.map((it, i) => `<button type="button" role="tab" id="vxPt${i}" aria-controls="vxPp${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-phantom="${i}">${esc(it.name)}</button>`).join('')}</div>
-      ${PHS.items.map((it, i) => { const f = [it.fig, ...it.figs].filter(Boolean); return `<div class="vx-ppanel" role="tabpanel" id="vxPp${i}" aria-labelledby="vxPt${i}"${i ? ' hidden' : ''}>
-        <p>${esc(it.text)}</p>
-        ${f.length ? `<div class="vx-gallery ${f.length > 1 ? 'vx-g2' : 'vx-g1'}">${f.map((x) => zoom(x, `ph${i}`)).join('')}</div>` : ''}</div>`; }).join('')}
-      <p>${peek('ct', 'Scan the same anatomy with CT')}</p>
-    </div>
-  </section>
-
-  <section class="vx-sec vx-pipe-sec" id="pipeline">
-    <header class="vx-sh vx-c vx-rv"><h2>${esc(vtx.pipeline.title)}</h2><p class="vx-lede">${esc(vtx.pipeline.lede)}</p></header>
-    <div class="vx-wide vx-wide-s">${stage(5, '0.02 0.08 0.98 0.92', '0.02 0.06 0.98 0.94')}</div>
-    <ol class="vx-pipe vx-rv-g">${vtx.pipeline.steps.map((s, i) => `<li><span class="vx-pipe-ic">${svg(ICON[i])}</span><b>${esc(s.name)}</b><p>${esc(s.text)}</p></li>`).join('')}</ol>
-    <div class="vx-peeks vx-rv">${peek('study', 'See a full study as one map')}</div>
-  </section>
-
-  <section class="vx-sec vx-ev" id="evidence">
-    <div class="vx-wrap">
-      <div class="vx-ev-h vx-rv"><h2>Checked against real scanners</h2><p class="vx-lede">A simulator is only useful if you know where it is right, and where it is not.</p></div>
-      <dl class="vx-ev-g vx-rv-g">${vtx.evidence.map((e) => `<div><dt>${esc(e.name)}</dt><dd><b>${esc(e.value)}</b><span>${esc(e.text)}</span></dd></div>`).join('')}</dl>
-      <p class="vx-note">The engine is analytic, not Monte Carlo, and it does not replace clinical validation. <a class="vx-more" href="/veritomix/science.html">Open the studies</a></p>
-    </div>
-  </section>
-
-  <section class="vx-sec vx-close" id="team">
-    <div class="vx-band vx-band-c">
-      ${stage(10, '0.36 0.06 0.98 0.94', '0 0.04 1 0.96')}
-      <div class="vx-over vx-over-c lq vx-rv">
-        <h2>Bring a question. We will run it with you.</h2>
-        <p>Next on the bench: a digital twin of the scanner and the body, fast enough to use every day.</p>
-        <div class="vx-cta"><a class="vx-btn" data-demo href="#">Request a demo</a></div>
-      </div>
-    </div>
-    <div class="vx-closing vx-rv-g">
-      <ul class="vx-team">${vtx.team.map((t) => `<li><b>${esc(t.name)}</b><span>${esc(t.role)}</span></li>`).join('')}</ul>
-      <p>${esc(vtx.closing)}</p>
-      <div class="vx-links"><a href="/veritomix/product.html">Everything it does</a><a href="/veritomix/developers.html">Open-source core</a><a href="/">Sai Nalla's portfolio</a></div>
-    </div>
-  </section>`;
-
-const SCIENCE = () => `
-  <section class="vx-sec vx-split vx-flip vx-first" id="cases">
+const SCIENCE = () => `${scienceTop()}
+  <section class="vx-sec vx-split vx-flip" id="cases">
     <div class="vx-split-s">${stage(6, '0.06 0.1 0.94 0.9')}</div>
-    <div class="vx-split-t vx-rv"><h1>${caseTitle('validation')}</h1><p class="vx-lede">${esc(VAL.lede)}</p>
+    <div class="vx-split-t vx-rv"><h2>${caseTitle('validation')}</h2><p class="vx-lede">${esc(VAL.lede)}</p>
       <p class="vx-meta">${VAL.items.length} studies. Open any card for the goal, the simulation, the results and every figure.</p></div>
   </section>
   <section class="vx-sec vx-cases vx-cont"><div class="vx-grid vx-rv-g">${CASES.filter((c) => c.set === 'validation').map(caseCard).join('')}</div></section>
@@ -229,9 +114,9 @@ const SCIENCE = () => `
     <div class="vx-goals vx-rv-g">${vtx.goals.map((g) => `<div><b>${esc(g.name)}</b><p>${esc(g.text)}</p></div>`).join('')}</div>
   </section>`;
 
-document.getElementById('main').innerHTML = PAGE === 'science' ? SCIENCE() : HOME();
-mountWindows();
-document.querySelectorAll('[data-demo]').forEach((a) => { a.href = DEMO; });
+document.getElementById('main').innerHTML = SCIENCE();
+mountScience();
+mail();
 
 initUI({ cases: CASES, esc, zoom, list, chips });
 

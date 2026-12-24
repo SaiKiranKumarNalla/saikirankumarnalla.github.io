@@ -1,7 +1,12 @@
-// The desk: software windows you can drag around, and a dock that opens more of them.
+// The engine page. The desk: software windows you can drag around, and a dock that opens more of them.
 // On phones the dock opens the large popup instead, and one tabbed window stays on the desk.
 import './site.js';
-import { SCREENS, liquidWindow, openLiquid } from './liquid.js';
+import { SCREENS as ALL, liquidWindow, openLiquid } from './liquid.js';
+import { mountAgent, rails, aiList } from './agent.js';
+import { photonRing } from './draw.js';
+import examples from '../../content/veritomix-examples.json';
+
+const SCREENS = ALL.filter((s) => !['bench', 'evals', 'theratrace'].includes(s.id));
 
 const desk = document.getElementById('desk'), dock = document.getElementById('dock');
 const small = matchMedia('(max-width: 1060px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,4 +48,22 @@ dock.addEventListener('click', (e) => {
   else { const n = wins.size; put(id, 14 + ((n * 9) % 38), 4 + ((n * 5) % 22), 46); }
 });
 if (small.matches) desk.insertBefore(liquidWindow(SCREENS.map((s) => s.id)), dock);
-else { put('study', 2, 6, 40); put('ct', 57, 4, 41); put('room', 22, 13, 54); }
+else { put('modeller', 2, 5, 42); put('analyser', 56, 4, 42); put('map', 22, 14, 54); }
+
+// Live drawings, the agent run, the AI list and the worked examples.
+const setMode = photonRing(document.getElementById('dim'));
+document.querySelectorAll('.dims [role="tab"]').forEach((t, i) => new MutationObserver(() => { if (t.getAttribute('aria-selected') === 'true') setMode(i); }).observe(t, { attributes: true, attributeFilter: ['aria-selected'] }));
+mountAgent(document.getElementById('agentflow'));
+document.getElementById('rails').innerHTML = rails();
+document.getElementById('ailist').innerHTML = aiList();
+
+const exs = document.getElementById('ex-list'), kinds = ['All', ...new Set(examples.map((e) => e.kind))], NAME = { MR: 'MRI' };
+const filter = document.getElementById('ex-filter');
+filter.innerHTML = kinds.map((k, i) => `<button type="button" aria-pressed="${!i}" data-k="${k}">${NAME[k] || k} <small>${i ? examples.filter((e) => e.kind === k).length : examples.length}</small></button>`).join('');
+exs.innerHTML = examples.map((e) => `<li data-k="${e.kind}"><b>${e.title}</b><p>${e.text}</p><span>${NAME[e.kind] || e.kind}, ${e.topic.toLowerCase()}</span></li>`).join('');
+filter.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  filter.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  exs.querySelectorAll('li').forEach((li) => { li.hidden = b.dataset.k !== 'All' && li.dataset.k !== b.dataset.k; });
+});

@@ -1,0 +1,22 @@
+/* Top of the Science page (science.js). */
+.sci-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(120px,17vh,170px) 0 clamp(56px,8vw,100px)}
+.sci-hero h1{font-size:clamp(2.4rem,4.7vw,4.3rem);line-height:1.03;letter-spacing:-.045em}
+.sci-hero .lede{margin-top:22px}.sci-hero .small{margin-top:16px;text-align:center}
+.sci-pick{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 20px}.sci-pick .ph-f{margin:0}
+.cmp{--x:50%;position:relative;width:min(100%,72vh);aspect-ratio:1;margin-inline:auto;border-radius:32px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.cmp-r,.cmp-s{position:absolute;inset:0;background:#fff url(/media/veritomix/compare-cubes.webp) 0 0/300% 200%}
+.cmp-s{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:var(--btn)}
+.cmp i::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 8px 24px rgba(4,16,40,.4)}
+.cmp b{position:absolute;bottom:18px;padding:8px 14px;border-radius:999px;background:#0a1626;color:#fff;font-size:.92rem;line-height:1.2;font-weight:600;pointer-events:none}.cmp .l{left:18px}.cmp .r{right:18px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--btn);outline-offset:4px}
+#checks .small,#detect .small{margin-top:18px;max-width:80ch}
+#checks .wait{opacity:.72}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,64px);margin-top:12px}
+.det h3{font-size:1.3rem}.det dl{margin:14px 0 0}.det dl div{padding:12px 0;border-top:1px solid var(--line)}
+.det dt{color:var(--muted);font-size:.98rem}.det dd{display:flex;align-items:center;gap:12px;margin:7px 0 0}
+.det i{flex:none;width:calc((100% - 86px)*var(--w));height:12px;border-radius:0 4px 4px 0;background:var(--btn);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.det b{color:var(--text);font-weight:600;white-space:nowrap}
+@media (max-width:860px){.sci-hero,.det{grid-template-columns:minmax(0,1fr)}.sci-hero{padding-top:110px}.cmp b{bottom:12px}.cmp .l{left:12px}.cmp .r{right:12px}}
+@media (prefers-reduced-motion:reduce){.det i{transition:none}}

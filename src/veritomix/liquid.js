@@ -57,16 +57,21 @@ export function liquidWindow(ids, { big = false, start = 0, label = 'Software sc
 
 // The popup: grows out of the clicked element like a drop, and falls back into it when closed.
 export function openLiquid(id, from, ids = SCREENS.map((s) => s.id)) {
-  const d = document.createElement('dialog');
-  d.className = 'lq-pop';
-  d.setAttribute('aria-label', 'Software screen');
   const w = liquidWindow(ids, { big: true, start: ids.indexOf(id) });
-  d.appendChild(w);
-  document.body.appendChild(d);
-  d.showModal();
+  popup(w, 'Software screen', from);
   const on = w.querySelector('[aria-selected="true"]');
   on.focus({ preventScroll: true });
   on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 16;
+}
+
+// Any glass element can be shown this way; a .lq-x button inside it closes the popup.
+export function popup(w, label, from) {
+  const d = document.createElement('dialog');
+  d.className = 'lq-pop';
+  d.setAttribute('aria-label', label);
+  d.appendChild(w);
+  document.body.appendChild(d);
+  d.showModal();
   document.documentElement.classList.add('lq-lock');
   const morph = () => {
     const a = from?.getBoundingClientRect(), b = w.getBoundingClientRect();

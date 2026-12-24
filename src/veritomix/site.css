@@ -8,6 +8,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
 img,video{display:block;max-width:100%;height:auto}
 a{color:var(--accent)}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
@@ -97,14 +98,10 @@ p{margin:0;color:var(--muted);text-wrap:pretty}
 .dock button{display:grid;justify-items:center;gap:5px;width:76px;padding:0;border:0;background:none;color:var(--lq-text);font:500 .74rem/1.1 var(--font);cursor:pointer;transition:transform .35s var(--ease)}
 .dock button:hover,.dock button:focus-visible{transform:translateY(-10px) scale(1.12)}
 .dock img{width:58px;height:58px;object-fit:cover;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 8px 18px rgba(0,0,0,.3)}
-.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,96px)}
-.mods article{padding:30px 0 34px;border-top:1px solid var(--line)}
-.mods h3{font-size:1.5rem}
-.mods p{margin-top:8px;color:var(--text)}
-.mods ul{margin:14px 0 0;padding:0;list-style:none;color:var(--muted)}
-.mods li{padding:4px 0 4px 18px;position:relative}
-.mods li::before{content:'';position:absolute;left:0;top:.95em;width:8px;height:2px;background:var(--accent)}
 .lq-link{margin-top:14px;padding:8px 0;border:0;background:none;color:var(--accent);font:600 1rem/1.3 var(--font);cursor:pointer}
+
+/* A turning phantom (spin.js) */
+.spin{display:block;width:100%;aspect-ratio:360/328;cursor:grab;touch-action:pan-y}.spin:active{cursor:grabbing}
 
 /* Close and footer */
 .close{padding:clamp(72px,10vw,140px) 0;text-align:left;border-top:1px solid var(--line)}
@@ -127,14 +124,15 @@ p{margin:0;color:var(--muted);text-wrap:pretty}
   .dock{position:static;transform:none;margin-top:18px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
   .dock button{flex:none}
 }
-@media (max-width:820px){
-  .mods{grid-template-columns:minmax(0,1fr)}
+@media (max-width:980px){
   .burger{display:grid}
   .nav{position:absolute;top:calc(100% + 8px);left:10px;right:10px;flex-direction:column;padding:12px 16px;border-radius:24px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line),var(--shadow);display:none;pointer-events:auto}
   .open .nav{display:flex}
   .nav a{padding:13px 10px;font-size:1.05rem}
   .nav a[aria-current]{box-shadow:none;color:var(--accent)}
   .head-r{margin-left:auto}
+}
+@media (max-width:820px){
   .who,.foot-in{grid-template-columns:minmax(0,1fr)}
   .who div,.who div+div{padding:22px 0;border-left:0}
   .who div+div{border-top:1px solid var(--line)}
@@ -145,3 +143,7 @@ p{margin:0;color:var(--muted);text-wrap:pretty}
 
 /* Science page: older vx- blocks rely on default paragraph margins. */
 :where(.vx-main,.vx-cv) p{margin:1em 0}
+
+.lg{display:inline-block;flex:none;width:24px;height:24px}
+i.lg:not(.lg-t){background:var(--mc,currentColor);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.lg-t{display:grid;place-items:center;border-radius:7px;background:var(--line);font:600 .82rem/1 var(--font)}

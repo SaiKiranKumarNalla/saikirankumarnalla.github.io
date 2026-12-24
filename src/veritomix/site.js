@@ -1,10 +1,18 @@
 // Shared shell of the VeriTomiX site: header, footer, theme and tabs. Software screens are in liquid.js.
 import './site.css';
 import profile from '../../content/profile.json';
+import site from '../../content/veritomix-site.json';
 
-export const DEMO = `mailto:${profile.email}?subject=${encodeURIComponent('VeriTomiX demo')}`;
-const REPO = 'https://github.com/SaiKiranKumarNalla/cassoulet-sim';
-const NAV = [['/veritomix/', 'Overview'], ['/veritomix/product.html', 'Product'], ['/veritomix/science.html', 'Science'], ['/veritomix/developers.html', 'Developers']];
+export const DEMO = `mailto:${site.email || profile.email}?subject=${encodeURIComponent('VeriTomiX demo')}`;
+const BETA = DEMO.replace(/subject=.*/, `subject=${encodeURIComponent('CASSOULET Engine beta: early access')}`);
+// Buttons marked data-demo or data-beta open an email.
+export const mail = () => {
+  document.querySelectorAll('[data-demo]').forEach((a) => { a.href = DEMO; });
+  document.querySelectorAll('[data-beta]').forEach((a) => { a.href = BETA; });
+};
+const PORTFOLIO = 'https://saikirankumarnalla.github.io/';
+const REPO = `${site.github}/cassoulet-sim`;
+const NAV = [['/veritomix/', 'Overview'], ['/veritomix/product.html', 'Engine'], ['/veritomix/phantoms.html', 'Phantoms'], ['/veritomix/ai-bench.html', 'AI Bench'], ['/veritomix/science.html', 'Science'], ['/veritomix/developers.html', 'Developers']];
 const here = location.pathname.replace(/index\.html$/, '');
 const logo = (w) => `<img class="only-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="VeriTomiX" width="960" height="326"><img class="only-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="VeriTomiX" width="960" height="326">`;
 const root = document.documentElement;
@@ -39,12 +47,14 @@ sync();
 const foot = document.getElementById('foot');
 foot.className = 'foot';
 foot.innerHTML = `<div class="wrap"><div class="foot-in">
-  <div>${logo()}<p>A research simulator for medical imaging,<br>powered by the CASSOULET engine.</p></div>
+  <div>${logo()}<p>Two research products for medical imaging:<br>CASSOULET Engine and VeriTomiX AI Bench.</p></div>
   <div><h2>Site</h2><ul>${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
-  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/#software">Software screens</a></li></ul></div>
-  <div><h2>Contact</h2><ul><li><a href="${DEMO}">Request a demo</a></li><li><a href="/veritomix/#team">Team</a></li><li><a href="/">Sai Nalla's portfolio</a></li></ul></div></div>
+  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/ai-bench.html#theratrace">TheraTrace preprint</a></li><li><a href="/veritomix/#software">Software screens</a></li></ul></div>
+  <div><h2>Contact</h2><ul><li><a href="${DEMO}">Request a demo</a></li><li><a href="/veritomix/#team">Team</a></li><li><a href="${PORTFOLIO}">Sai Nalla's portfolio</a></li></ul></div></div>
   <p class="foot-b">VeriTomiX is an independent research entity, not a registered company. The software is for research use only. It is not a medical device and must not be used for diagnosis. Scanner models are built from published specifications, not vendor system models. Scanner names belong to their owners.</p></div>`;
-document.querySelectorAll('[data-demo]').forEach((a) => { a.href = DEMO; });
+// One setting moves every GitHub link (content/veritomix-site.json).
+document.querySelectorAll('a[href^="https://github.com/SaiKiranKumarNalla/"]').forEach((a) => { a.href = a.href.replace('https://github.com/SaiKiranKumarNalla', site.github); });
+mail();
 
 // Tabs: [role=tablist] buttons with aria-controls; arrow keys move between them.
 document.querySelectorAll('[role="tablist"]').forEach((list) => {
