@@ -118,24 +118,4 @@ export function initUI({ cases, esc, zoom, list, chips }) {
   track?.addEventListener('scroll', syncTl, { passive: true });
   addEventListener('resize', syncTl);
   syncTl();
-
-  // ── Header anchors: highlight the section being read.
-  const anchors = [...document.querySelectorAll('.vx-anchors a')];
-  const secs = [...document.querySelectorAll('.vx-sec[data-nav]')];
-  let cur = '';
-  const sync = () => {
-    const y = innerHeight * 0.35;
-    let id = secs[0]?.dataset.nav;
-    for (const s of secs) if (s.getBoundingClientRect().top <= y) id = s.dataset.nav;
-    if (id === cur) return;
-    cur = id;
-    anchors.forEach((a) => {
-      const on = a.getAttribute('href') === `#${id}`;
-      a.classList.toggle('on', on);
-      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollTo({ left: a.offsetLeft - 12, behavior: reduce ? 'auto' : 'smooth' });
-    });
-  };
-  addEventListener('scroll', sync, { passive: true });
-  sync();
 }

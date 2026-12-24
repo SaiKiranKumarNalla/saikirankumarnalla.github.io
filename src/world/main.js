@@ -17,6 +17,10 @@ import { makeKoi, makeSkyLanterns, makeClouds, makeShootingStars, makeButterflie
 import { makeKage } from './kageModel.js';
 import { makeSky, makeMoon, makeStars, makeMountains, makeFireflies, makePond, makeBamboo, makeBanner, makeRocks } from './atmosphere.js';
 import { makeSpeech } from './companion.js';
+import { mountWalk, GATE_ANGLE } from './walk.js';
+import { makeGate } from './gate.js';
+import { makeChristmas } from './christmas.js';
+import { isXmas, xmasButton, garland } from '../festive/xmas.js';
 import { makeEntranceMarkers, MARKER_RADIUS } from './markers.js';
 import { thesisDropdown, vtxLink, wireDropdown } from '../page3d/nav.js';
 
@@ -118,11 +122,17 @@ const koi = reduceMotion ? null : makeKoi(POND[0], POND[1], { count: lowPower ? 
 if (koi) scene.add(koi.group);
 const avoid = buildings.map((b) => b.group.position);
 const groves = [1, 3, 5].map((i) => { const [x, z] = mid(i, 31); const b = makeBamboo(x, z, lowPower ? 6 : 10); scene.add(b); avoid.push(b.position); return b.position; });
-for (let i = 0; i < 8; i++) {
-  const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-  const ban = makeBanner(Math.cos(a) * 8.6, Math.sin(a) * 8.6, i % 2 ? 0x8b1a1a : 0x1d1b24);
+// Banners stand between the paths, so no building is hidden behind one.
+const bannerSpots = BUILDINGS.map((_, i) => mid(i, 9.4)).filter((_, i) => i !== 0 && i !== 4); // two gaps stay free: the gate, and the view on the first screen
+bannerSpots.forEach(([x, z], i) => {
+  const ban = makeBanner(x, z, i % 2 ? 0x8b1a1a : 0x1d1b24);
   ban.lookAt(0, 0, 0); scene.add(ban); animated.push(ban);
-}
+});
+// The scanner gate between the dojo and the forge leads out to the VeriTomiX site.
+const gate = makeGate({ lowPower, reduceMotion });
+gate.position.set(Math.cos(GATE_ANGLE) * 24, 0, Math.sin(GATE_ANGLE) * 24);
+gate.lookAt(0, 0, 0); scene.add(gate); animated.push(gate);
+const GATE_DOOR = new THREE.Vector3(Math.cos(GATE_ANGLE), 0, Math.sin(GATE_ANGLE)).multiplyScalar(16.6);
 scene.add(makeRocks(lowPower ? 22 : 40, 33, 70));
 // A stream winds in from the forest and feeds the pond.
 const stream = (() => {
@@ -212,7 +222,8 @@ buildings.forEach((b) => obstacles.push({ x: b.group.position.x, z: b.group.posi
 obstacles.push({ x: POND[0], z: POND[1], r: 5.9 }); // pond, stone rim and bridge ends
 groves.forEach((g) => obstacles.push({ x: g.x, z: g.z, r: 2.8 }));
 for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + Math.PI / 12; obstacles.push({ x: Math.cos(a) * 19.6, z: Math.sin(a) * 19.6, r: 0.9 }); }
-for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + Math.PI / 8; obstacles.push({ x: Math.cos(a) * 8.6, z: Math.sin(a) * 8.6, r: 0.7 }); }
+bannerSpots.forEach(([x, z]) => obstacles.push({ x, z, r: 0.7 }));
+obstacles.push({ x: gate.position.x, z: gate.position.z, r: 5.6 });
 const doorOf = (b) => new THREE.Vector3(Math.cos(b.angle), 0, Math.sin(b.angle)).multiplyScalar(RADIUS - b.def.footprint - 2.2);
 // Entrance markers: the ring's radius is the door trigger, so standing in it opens the building.
 const DOOR_R = MARKER_RADIUS + 0.1;
@@ -223,21 +234,31 @@ const markFor = (b) => doorMarks.find((d) => d.b === b);
 scene.add(markers.group);
 
 const goldenNow = () => { const d = new Date(); return location.search.includes('golden') || d.getMinutes() === 0 && d.getSeconds() < 20; };
+// Christmas: on in season, switched with the snowflake button.
+const [tx, tz] = mid(BUILDINGS.length - 1, 22.5);
+const christmas = makeChristmas({ scene, buildings, poles: bannerSpots.map(([x, z]) => new THREE.Vector3(x, 5.4, z)), treeAt: new THREE.Vector3(tx, 0, tz), skip: [kage, gate, ground, emblem], lowPower, reduceMotion });
+obstacles.push({ x: tx, z: tz, r: 5 });
+pathMat.onBeforeCompile = () => {}; pathMat.customProgramCacheKey = () => 'path'; // paths stay readable under the snow
+const XMAS = {
+  dark: { sky: [0x040a1c, 0x1c3a66, 0x0a1226], fog: 0x12203a, ground: 0x7d8ca8, path: 0x3a4156, hemiSky: 0x7f9ccc, hemiGround: 0x2a2430, hemi: 0.95, moon: 0xcfe0ff, moonI: 1.25, mountains: [0x2a3d5e, 0x1a2944] },
+  light: { sky: [0x9fc3e2, 0xe9f1f7, 0xf1f2f2], fog: 0xe4ecf2, ground: 0xe9eff5, path: 0xc3b8a6, hemiSky: 0xf2f7ff, moon: 0xffe9cc, mountains: [0xaebccc, 0xcbd6e0] },
+};
 let golden = goldenNow();
 setInterval(() => { const g = goldenNow(); if (g !== golden) { golden = g; applyTheme(); } }, 1000);
 function applyTheme() {
-  let p = PALETTES[theme()];
+  const xmas = isXmas();
+  let p = xmas ? { ...PALETTES[theme()], ...XMAS[theme()] } : PALETTES[theme()];
   // Golden hour: for the first 20 seconds of every hour the village glows amber.
   if (goldenNow()) p = p.night
     ? { ...p, sky: [0x2a1408, 0x8a4a18, 0x3a1a0a], fog: 0x3a2010, hemiSky: 0xffb070, moon: 0xffa040, moonI: 3.2 }
     : { ...p, sky: [0xf2b46a, 0xf7d29a, 0xf4e2c4], fog: 0xf0d2a4, hemiSky: 0xffd9a0, moon: 0xffb050, moonI: 2.8, mountains: [0xc08a68, 0xd8ae88] };
   sky.set(...p.sky);
   scene.fog.color.set(p.fog);
-  groundMat.color.set(theme() === 'light' ? SEASONS[season].ground : p.ground); pathMat.color.set(p.path);
+  groundMat.color.set(theme() === 'light' && !xmas ? SEASONS[season].ground : p.ground); pathMat.color.set(p.path);
   hemi.color.set(p.hemiSky); hemi.groundColor.set(p.hemiGround); hemi.intensity = p.hemi;
   moonLight.color.set(p.moon); moonLight.intensity = p.moonI;
   mountains.userData.mats.forEach((m, i) => m.color.set(p.mountains[i]));
-  markers.setNight(p.night); stream.setNight(p.night); village.setNight(p.night); pondObj.userData.setNight?.(p.night); moon.setNight(p.night); stars.visible = p.night; fireflies?.setVisible(p.night);
+  markers.setNight(p.night); stream.setNight(p.night); village.setNight(p.night); pondObj.userData.setNight?.(p.night); moon.setNight(p.night, xmas); christmas.set(xmas, p.night); gate.userData.setNight(p.night); stars.visible = p.night; fireflies?.setVisible(p.night);
   skyLanterns?.setVisible(p.night); shooting?.setVisible(p.night); clouds.setVisible(!p.night); butterflies?.setVisible(!p.night);
   if (renderer) renderer.toneMappingExposure = p.exposure;
   if (bloom) bloom.strength = p.bloom;
@@ -245,6 +266,8 @@ function applyTheme() {
   buildings.forEach((b) => b.group.userData.setGlow?.(p.lantern));
   $('wTheme').textContent = p.night ? '☾' : '☀';
 }
+xmasButton($('wTheme'), () => applyTheme());
+garland(document.querySelector('.w-nav'));
 $('wTheme').addEventListener('click', () => {
   const next = theme() === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
@@ -309,7 +332,7 @@ let presentPending = null; // time a panel was requested; it opens when Kage arr
 function openPanel(id, { push = true } = {}) {
   const def = PANELS[id];
   if (!def) return;
-  hideHero();
+  hideHero(false);
   $('wPanelKicker').textContent = def.kicker;
   $('wPanelTitle').textContent = def.title;
   $('wPanelBody').innerHTML = def.html();
@@ -335,7 +358,7 @@ function closePanel({ push = true } = {}) {
   focus = null;
   presentPending = null;
   kage.userData.setPresenting(false);
-  routeTo(KAGE_HOME);
+  if (exploring) routeTo(KAGE_HOME); else resumeWalk();
   if (push && location.hash) history.pushState(null, '', location.pathname);
   document.title = 'Sai Kiran Kumar Nalla, PhD | Medical Imaging Scientist & AI Builder';
 }
@@ -367,17 +390,22 @@ addEventListener('keyup', (e) => held.delete(keyOf(e)));
 addEventListener('blur', () => held.clear());
 addEventListener('popstate', () => { const id = location.hash.slice(1); if (PANELS[id]) openPanel(id, { push: false }); else closePanel({ push: false }); });
 
-// ── Hero ──
-const heroEl = $('wHero');
-function hideHero() { heroEl.classList.add('gone'); document.body.classList.add('exploring'); }
-// Kage greets once, the first time the visitor drags around the village with no panel open.
+// ── Hero and walk ──
+// The page has two modes: the walk (scrolling moves the camera from stop to stop) and exploring
+// (the page is still, drag to look around). Opening a panel pauses the walk and closing it resumes it.
+const root = document.documentElement;
+const walk = mountWalk({ narrow, reduceMotion });
+let exploring = false; // chosen by the visitor, as opposed to a panel opened over the walk
+function hideHero(stay = true) { exploring = exploring || stay; document.body.classList.add('exploring'); root.classList.add('w-still'); }
+function resumeWalk() { exploring = false; document.body.classList.remove('exploring'); root.classList.remove('w-still'); walkStop = -1; }
+let walkStop = -1;
+// Kage greets once, the first time the visitor explores.
 let greeted = false;
-$('wViewWork').addEventListener('click', () => { hideHero(); greeted = true; speech.say("Welcome to the village. Click any building, or pick a section from the menu.", clock.elapsedTime, 5000); });
-$('wHome').addEventListener('click', (e) => { e.preventDefault(); closePanel(); heroEl.classList.remove('gone'); document.body.classList.remove('exploring'); });
-// Hero numbers come from the same content files as the pages they link to.
-$('wStatPubs').textContent = pubs.filter((p) => p.status !== 'in-preparation').length;
-$('wStatProj').textContent = repos.length;
-$('wStatActive').textContent = repos.filter((r) => r.state === 'active').length;
+function explore() { hideHero(); routeTo(KAGE_HOME); if (!greeted) { greeted = true; speech.say('Welcome to the village. Click any building, or pick a section from the menu.', clock.elapsedTime, 5000); } }
+$('wViewWork').addEventListener('click', explore);
+$('wWalk').addEventListener('click', (e) => { if (e.target.closest('[data-explore]')) explore(); });
+$('wBack').addEventListener('click', () => { closePanel(); resumeWalk(); });
+$('wHome').addEventListener('click', (e) => { e.preventDefault(); closePanel(); resumeWalk(); walk.goTo(0); });
 const GREETINGS = [['ようこそ', 'ja'], ['Welcome', 'en'], ['నమస్కారం', 'te'], ['नमस्ते', 'hi'], ['Bonjour', 'fr']];
 let greetIdx = 0;
 // "I am a …": each role fades out and the next one fades in.
@@ -391,14 +419,14 @@ const ROLES = [
 ];
 let roleIdx = 0;
 setInterval(() => {
-  if (heroEl.classList.contains('gone')) return;
+  if (walkStop > 0 || exploring) return;
   const w = $('wWord');
   if (!w) return;
   w.classList.add('swap');
   setTimeout(() => { w.textContent = ROLES[++roleIdx % ROLES.length]; w.classList.remove('swap'); }, 350);
 }, 2200);
 setInterval(() => {
-  if (heroEl.classList.contains('gone')) return;
+  if (walkStop > 0 || exploring) return;
   const g = $('wGreet');
   g.classList.add('swap');
   setTimeout(() => { const [w, l] = GREETINGS[++greetIdx % GREETINGS.length]; g.innerHTML = `<span lang="${l}">${w}</span>`; g.classList.remove('swap'); }, 400);
@@ -412,7 +440,7 @@ const speech = makeSpeech(kageEl);
 function recruiterNudge() {
   try { if (sessionStorage.getItem('sai-recruiter-nudge')) return; sessionStorage.setItem('sai-recruiter-nudge', '1'); } catch (e) { /* storage blocked: show once per load */ }
   setTimeout(() => {
-    if (heroEl.classList.contains('gone') || focus) return;
+    if (walkStop > 0 || exploring || focus) return;
     const btn = $('wRecruiter');
     btn.classList.add('nudge');
     speech.say('Recruiter in a hurry? The one-page summary has everything at a glance.', clock.elapsedTime, 7000);
@@ -425,6 +453,7 @@ const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let drag = null, yawOffset = 0, downAt = null;
 const buildingFromHit = (o) => { while (o.parent && o.parent !== scene) o = o.parent; return buildings.find((b) => b.group === o); };
+const onGate = () => raycaster.intersectObject(gate, true).length > 0; // uses the ray of the last pick()
 function pick(e) {
   pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
@@ -433,11 +462,10 @@ function pick(e) {
 }
 canvas.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY }; drag = { x: e.clientX, yaw: yawOffset }; canvas.setPointerCapture?.(e.pointerId); });
 canvas.addEventListener('pointermove', (e) => {
-  if (drag) yawOffset = drag.yaw - (e.clientX - drag.x) * 0.005;
-  if (drag && !greeted && !focus && Math.abs(e.clientX - drag.x) > 40) { greeted = true; hideHero(); speech.say("I'm Kage, Sai's guide. Pick a section from the menu, or click any building.", clock.elapsedTime, 5500); }
+  if (drag && document.body.classList.contains('exploring')) yawOffset = drag.yaw - (e.clientX - drag.x) * 0.005;
   if (!isTouch && !drag) {
     const hb = pick(e);
-    canvas.style.cursor = hb ? 'pointer' : 'grab';
+    canvas.style.cursor = hb || onGate() ? 'pointer' : exploring ? 'grab' : '';
     buildings.forEach((b) => { b.hovered = b === hb; b.group.userData.setHover?.(b === hb); b.labelEl.classList.toggle('hover', b === hb); });
   }
 });
@@ -449,6 +477,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;
   const b = pick(e);
   if (b) openPanel(b.def.panel);
+  else if (onGate()) open('/veritomix/', '_blank', 'noopener');
 });
 
 // ── Camera: slow overview orbit, or a framed view of the focused building ──
@@ -470,6 +499,8 @@ addEventListener('resize', resize);
 resize();
 
 let frames = 0;
+let walkNow = null;
+const MOON_HOME = moon.group.position.clone(), moonWant = new THREE.Vector3();
 let debugCam = null; // dev only: window.__village.view(pos, look)
 function step(fixedDt) {
   let dt;
@@ -486,6 +517,21 @@ function step(fixedDt) {
     right.subVectors(wantLook, wantPos).cross(THREE.Object3D.DEFAULT_UP).normalize();
     if (!narrow()) wantLook.addScaledVector(right, 3.6); // Kage sits in the middle of the area left of the panel
     else wantLook.y -= 2.5; // Kage sits above the bottom sheet
+  } else if (!exploring) {
+    // The walk: the scroll position sets the camera; Kage goes ahead to the door of the next stop.
+    const w = walk.at();
+    walkNow = w;
+    if (w.stop !== walkStop) {
+      walkStop = w.stop;
+      const id = walk.panelAt(w.stop);
+      routeTo(id === 'gate' ? GATE_DOOR : id ? doorOf(byPanel[id]) : KAGE_HOME);
+      if (id && id !== 'gate') markers.flash(markFor(byPanel[id]));
+    }
+    lean.x += (lean.tx - lean.x) * Math.min(1, dt * 2); lean.y += (lean.ty - lean.y) * Math.min(1, dt * 2);
+    const a = w.a + lean.x * 0.025 + (w.stop === 6 && !reduceMotion ? Math.sin(t * 0.08) * 0.12 : 0);
+    const c = Math.cos(a), s = Math.sin(a);
+    wantPos.set(c * w.radius, w.h - lean.y * 0.4, s * w.radius);
+    wantLook.set(c * w.lr - s * w.side, w.lh, s * w.lr + c * w.side);
   } else {
     const a = (reduceMotion ? 0.6 : t * 0.03 + 0.6) + yawOffset;
     const r = narrow() ? 62 : 52;
@@ -493,11 +539,19 @@ function step(fixedDt) {
     wantPos.set(Math.cos(a + lean.x * 0.06) * r, (narrow() ? 38 : 30) - lean.y * 4, Math.sin(a + lean.x * 0.06) * r);
     wantLook.set(0, 3, 0);
   }
-  const k = 1 - Math.exp(-dt * (focus ? 1.8 : 1.2));
+  const onWalk = !focus && !exploring;
+  const k = reduceMotion || (onWalk && frames < 2) ? 1 : 1 - Math.exp(-dt * (focus ? 1.8 : onWalk ? 4.5 : 1.2));
   camPos.lerp(wantPos, k);
   camLook.lerp(wantLook, k);
   camera.position.copy(camPos);
   camera.lookAt(camLook);
+  // On the walk the moon keeps its place in the picture; when exploring it hangs in the sky.
+  if (onWalk) moonWant.set(Math.cos(walkNow.a + walkNow.moon[0]) * 165, walkNow.moon[1], Math.sin(walkNow.a + walkNow.moon[0]) * 165);
+  else moonWant.copy(MOON_HOME);
+  moon.group.position.lerp(moonWant, onWalk && frames < 2 ? 1 : k);
+  moon.group.scale.setScalar(moon.group.scale.x + ((onWalk ? walkNow.moon[2] : 1) - moon.group.scale.x) * (frames < 2 ? 1 : k));
+  if (import.meta.env.DEV && debugCam?.[2]) { moon.group.position.set(...debugCam[2]); moon.group.scale.setScalar(debugCam[3]); }
+  moon.group.lookAt(camera.position);
   if (import.meta.env.DEV && debugCam) { camera.position.copy(debugCam[0]); camera.lookAt(debugCam[1]); }
 
   // Kage walks his route; when he arrives he faces the open building (or the camera at home).
@@ -585,6 +639,7 @@ function step(fixedDt) {
     fireflies?.update(t);
   }
   lanterns.flicker(t);
+  christmas.update(t);
   markers.update(t, dt, (d) => d.b.hovered || d.b === focus);
 
   // Labels follow their buildings; hidden behind the hero.
@@ -620,7 +675,7 @@ if (renderer) {
 }
 addEventListener('pageshow', (e) => { if (e.persisted) $('wLoader').classList.add('done'); });
 import('../kage/widget.js').then((m) => m.mountKage());
-if (import.meta.env.DEV) window.__village = { kage, buildings, openPanel, closePanel, get route() { return route; }, camera, scene, kites, village, view: (p, l) => { debugCam = p ? [new THREE.Vector3(...p), new THREE.Vector3(...l)] : null; }, pond: POND, tick: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); } };
+if (import.meta.env.DEV) window.__village = { THREE, moon, gate, emblem, skyLanterns, animated, markers, christmas, kage, buildings, openPanel, closePanel, get route() { return route; }, camera, scene, kites, village, view: (p, l, m, s) => { debugCam = p ? [new THREE.Vector3(...p), new THREE.Vector3(...l), m, s] : null; }, pond: POND, tick: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); } };
 
 // Deep links: /#publications opens straight to that panel.
 const initial = location.hash.slice(1);

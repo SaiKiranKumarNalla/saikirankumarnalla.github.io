@@ -1,4 +1,4 @@
-// Shared shell of the VeriTomiX site: header, footer, theme, enlargeable screenshots, tabs, lazy loops.
+// Shared shell of the VeriTomiX site: header, footer, theme and tabs. Software screens are in liquid.js.
 import './site.css';
 import profile from '../../content/profile.json';
 
@@ -41,27 +41,10 @@ foot.className = 'foot';
 foot.innerHTML = `<div class="wrap"><div class="foot-in">
   <div>${logo()}<p>A research simulator for medical imaging,<br>powered by the CASSOULET engine.</p></div>
   <div><h2>Site</h2><ul>${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
-  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/#film">Launch film</a></li></ul></div>
+  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/#software">Software screens</a></li></ul></div>
   <div><h2>Contact</h2><ul><li><a href="${DEMO}">Request a demo</a></li><li><a href="/veritomix/#team">Team</a></li><li><a href="/">Sai Nalla's portfolio</a></li></ul></div></div>
   <p class="foot-b">VeriTomiX is an independent research entity, not a registered company. The software is for research use only. It is not a medical device and must not be used for diagnosis. Scanner models are built from published specifications, not vendor system models. Scanner names belong to their owners.</p></div>`;
 document.querySelectorAll('[data-demo]').forEach((a) => { a.href = DEMO; });
-
-// Screenshots open large.
-const lb = document.createElement('dialog');
-lb.className = 'lb';
-lb.setAttribute('aria-label', 'Screenshot');
-lb.innerHTML = '<img alt=""><p></p><button type="button" aria-label="Close">×</button>';
-document.body.appendChild(lb);
-lb.addEventListener('click', () => lb.close());
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('.shot button');
-  if (!b) return;
-  const im = b.querySelector('img');
-  lb.querySelector('img').src = im.getAttribute('src');
-  lb.querySelector('img').alt = im.alt;
-  lb.querySelector('p').textContent = b.parentElement.querySelector('figcaption')?.textContent || im.alt;
-  lb.showModal();
-});
 
 // Tabs: [role=tablist] buttons with aria-controls; arrow keys move between them.
 document.querySelectorAll('[role="tablist"]').forEach((list) => {
@@ -82,10 +65,3 @@ document.querySelectorAll('[role="tablist"]').forEach((list) => {
     if (d) { e.preventDefault(); pick(tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length], true); }
   });
 });
-
-// Short silent loops play only while visible, and never with reduced motion.
-const loops = document.querySelectorAll('video[data-loop]');
-if (loops.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.play().catch(() => {}); else target.pause(); }), { threshold: 0.3 });
-  loops.forEach((v) => io.observe(v));
-}

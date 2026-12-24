@@ -1,0 +1,30 @@
+{
+  "stops": [
+    { "id": "veritomix", "place": "The gate", "jp": "門", "side": "right" },
+    { "id": "projects", "place": "The forge", "jp": "鍛冶場", "side": "left",
+      "title": "What I'm building now", "ids": ["psadecide", "theratrace", "auv-hull-surrogate", "hemoflow-bench"],
+      "href": "/sections/projects.html", "cta": "All projects" },
+    { "id": "publications", "place": "The scroll house", "jp": "巻物", "side": "right",
+      "title": "What I've published", "ids": ["pesm2025", "theratrace", "dualcentre"],
+      "href": "/sections/publications.html", "cta": "All papers and talks" },
+    { "id": "builder", "place": "The workshop", "jp": "工房", "side": "left",
+      "title": "The AI teams I run", "lede": "Agents build, check each other's work and wait for my approval.",
+      "ids": ["kage-game", "veritomix-office", "animus", "tenglish-lm"],
+      "href": "/sections/builder.html", "cta": "Open the workshop" },
+    { "id": "research", "place": "The shrine", "jp": "神社", "side": "right",
+      "title": "A PhD about knowing the right answer",
+      "lede": "I printed and simulated tumours whose true value I knew, then checked what hospital PET scanners said about them.",
+      "href": "/sections/research.html", "cta": "Read the thesis in a nutshell" }
+  ],
+  "veritomix": {
+    "title": "VeriTomiX has its own home now",
+    "lede": "A virtual imaging department in the browser: build the patient, run one of eight scanner models, and check the image against the known truth.",
+    "screens": ["room", "ct", "study"],
+    "cta": "Visit VeriTomiX"
+  },
+  "end": {
+    "title": "The village is open",
+    "lede": "Nine buildings, one for each part of my work and life. Look around, or write to me.",
+    "open": "Open to roles in Paris, London, Amsterdam, Berlin or remote"
+  }
+}

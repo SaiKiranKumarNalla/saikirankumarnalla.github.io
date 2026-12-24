@@ -521,7 +521,7 @@
         "name": "The web platform",
         "text": "CASSOULET becomes one web platform: Modeller, Designer, hot lab, scan rooms, quality control, eight research scanner models, 39 worked examples and AI agents. The PET core is open source.",
         "img": {
-          "src": "/media/veritomix/product/scanners.webp",
+          "src": "/media/veritomix/app/room.webp",
           "caption": "Scanners and rooms in the current build, December 2026."
         }
       },
@@ -554,10 +554,7 @@
       {
         "name": "NEMA IEC body phantom",
         "text": "The standard image-quality phantom, rebuilt as a CASSOULET template: D-shaped tank, lung insert and six micro-spheres from 4 to 12.4 mm, with PET activity, synthetic CT and a 511 keV μ-map.",
-        "fig": {
-          "src": "/media/veritomix/html-nema-viewer.webp",
-          "caption": "NEMA IEC template viewer: PET activity, synthetic CT and μ-map."
-        },
+        "fig": null,
         "figs": []
       },
       {
@@ -571,32 +568,6 @@
       }
     ]
   },
-  "nav": [
-    [
-      "mission",
-      "Why"
-    ],
-    [
-      "cassoulet",
-      "Engine"
-    ],
-    [
-      "scanners",
-      "Scanners"
-    ],
-    [
-      "phantoms",
-      "Phantoms"
-    ],
-    [
-      "cases",
-      "Case studies"
-    ],
-    [
-      "timeline",
-      "Timeline"
-    ]
-  ],
   "footer": "VeriTomiX, independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
   "openSource": {
     "repo": "https://github.com/SaiKiranKumarNalla/cassoulet-sim",
@@ -687,7 +658,132 @@
             "    --save-scan --out run"
           ]
         ]
+      },
+      {
+        "name": "In the platform",
+        "lines": [
+          [
+            "",
+            "# Scan the IEC phantom for one minute"
+          ],
+          [
+            ">>>",
+            "import cassoulet.api as cas"
+          ],
+          [
+            ">>>",
+            "from cassoulet.validation.benchmarks import iec_slice"
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            ">>>",
+            "activity, mu, labels, names = iec_slice(pixel_mm=2.0)"
+          ],
+          [
+            ">>>",
+            "scan = cas.simulate_slice(activity, mu, labels, pixel_mm=2.0,"
+          ],
+          [
+            "...",
+            "    names=names, scanner=\"dmi_5ring\", duration_s=60)"
+          ],
+          [
+            ">>>",
+            "images = {n: cas.reconstruct(scan, iterations=n, subsets=12)"
+          ],
+          [
+            "...",
+            "    for n in (1, 2, 4, 8)}"
+          ]
+        ]
       }
     ]
-  }
+  },
+  "screens": [
+    {
+      "id": "room",
+      "name": "Scan room",
+      "title": "Walk around the scanner",
+      "text": "Eight research scanner models stand in a 3D room. Change a crystal, the ring or the timing, and keep your own copy.",
+      "alt": "Scanner window: a two-metre-long PET/CT research model in a 3D room, with its detector settings",
+      "src": "/media/veritomix/app/room.webp"
+    },
+    {
+      "id": "xray",
+      "name": "X-ray view",
+      "title": "Look through the covers",
+      "text": "The detector ring, the bore and the couch, drawn to the dimensions of the model you are editing.",
+      "alt": "X-ray view of a long PET/CT model: detector cylinder and rings inside transparent covers",
+      "src": "/media/veritomix/app/xray.webp"
+    },
+    {
+      "id": "petmr",
+      "name": "PET/MR",
+      "title": "PET/CT and PET/MR",
+      "text": "Two of the eight models are PET/MR systems, with their smaller ring and their own timing.",
+      "alt": "Scanner window: a PET/MR research model in a 3D room",
+      "src": "/media/veritomix/app/petmr.webp"
+    },
+    {
+      "id": "ct",
+      "name": "CT bench",
+      "title": "Scan real anatomy with your own settings",
+      "text": "Move the tube voltage and current, then read each organ against its true CT number.",
+      "alt": "CT bench window: an abdominal CT slice with the measured and true CT number of each organ",
+      "src": "/media/veritomix/app/ct.webp",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "study",
+      "name": "Study map",
+      "title": "One study, one map",
+      "text": "One abdomen followed through four scanners: object, raw data, image and the measured over true activity.",
+      "alt": "Study window: a CT-derived abdomen followed through four scanner models to a recovery curve",
+      "src": "/media/veritomix/app/study.webp",
+      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "hotlab",
+      "name": "Hot lab",
+      "title": "Measure and draw the dose",
+      "text": "Twelve radionuclides, a dose calibrator and a log book. The dose decays until the scan starts.",
+      "alt": "Hot lab window: a dose calibrator reading an F-18 syringe",
+      "src": "/media/veritomix/app/hotlab.webp"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "title": "Start from a question",
+      "text": "Build it by hand, or describe the study. An agent proposes the design and waits for your approval.",
+      "alt": "Home window: shortcuts and a box asking what you want to study",
+      "src": "/media/veritomix/app/home.webp"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "Printed phantom, two hospitals",
+      "value": "−2.2 to −2.9 %",
+      "text": "Bias over 36 inserts and 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend."
+    },
+    {
+      "name": "Statistical equivalence",
+      "value": "377 of 576",
+      "text": "Comparisons equivalent to the measurement within ±10 %. The others are reported too."
+    },
+    {
+      "name": "Organs in a CT-derived abdomen",
+      "value": "0.95 to 1.01",
+      "text": "Recovered activity against the assigned truth, with 11 lesions inserted."
+    },
+    {
+      "name": "Second reconstruction program",
+      "value": "8 scanners",
+      "text": "The same simulated data reconstructed by CASSOULET and by PyTomography, side by side."
+    }
+  ]
 }

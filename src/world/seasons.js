@@ -7,7 +7,7 @@ export const SEASONS = {
   summer: { ground: 0x8fa860, crowns: [0x4f7f3a, 0x6b9a45, 0x3e6b30], grass: [0x9fb85a, 0xd8c477], leaves: [0x7fae4a, 0xa8c860], fall: 'leaf', count: 90 },
   rainy: { ground: 0x6f8f58, crowns: [0x3f6e3c, 0x557f43, 0x2f5a33], grass: [0x6f9450, 0x8fae62], leaves: [0x5e8c46], fall: 'rain', count: 1400 },
   fall: { ground: 0xa9a26a, crowns: [0xd2542a, 0xe8902f, 0xb8321f, 0xf0b03a], grass: [0xd8b25c, 0xf0d488], leaves: [0xe0602a, 0xf0a030, 0xc23a1c, 0xf4c24a], fall: 'leaf', count: 320 },
-  winter: { ground: 0xdfe4e8, crowns: [0xe9eef2, 0xcfd8de, 0xb8c4cc], grass: [0xc9c2a8, 0xe4dfcf], leaves: [0xffffff], fall: 'snow', count: 700 },
+  winter: { ground: 0xdfe4e8, crowns: [0xe9eef2, 0xcfd8de, 0xb8c4cc], grass: [0xc9c2a8, 0xe4dfcf], leaves: [0xffffff], fall: 'snow', count: 1300 },
 };
 
 export function currentSeason() {
@@ -101,6 +101,15 @@ function makeLeaves(count, colors, spread) {
   };
 }
 
+// A soft round flake.
+function flake() {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  r.addColorStop(0, '#fff'); r.addColorStop(0.45, 'rgba(255,255,255,.9)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(c);
+}
+
 // Rain (slanted streaks) or snow (soft points).
 function makePrecip(kind, count, spread) {
   const rain = kind === 'rain';
@@ -110,7 +119,7 @@ function makePrecip(kind, count, spread) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const object = rain
     ? new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xaab8c8, transparent: true, opacity: 0.45 }))
-    : new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.22, transparent: true, opacity: 0.9, depthWrite: false }));
+    : new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.26, map: flake(), transparent: true, opacity: 0.9, depthWrite: false }));
   object.frustumCulled = false;
   const pts = Array.from({ length: count }, seed);
   return {

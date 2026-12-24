@@ -79,7 +79,7 @@ const closing = cta({
 });
 
 mountPage({
-  active: 'projects',
+  active: 'projects', scene: 'game',
   html: hero({ stage: stage('hero', { cls: 'lk-bleed', focus: '0.55 0.12 0.98 0.92', focusM: '0.04 0.1 0.96 0.96' }), html: heroHtml })
     + story + environment + gameplay + records_ + recordGallery + crew + closing,
   stages: { hero: heroStage, story: storyStage },

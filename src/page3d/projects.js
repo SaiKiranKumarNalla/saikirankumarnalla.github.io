@@ -3,6 +3,9 @@
 // the window is the only part of the page left transparent, so the 3D never sits behind text.
 import repos from '../../content/repos.json';
 import { runPage } from './engine.js';
+import { mountCovers, hasCover } from './covers.js';
+import { setScene } from './scene-bg.js';
+import { snowOver } from '../festive/xmas.js';
 import './projects.css';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,61 +29,54 @@ const toolMark = (name) => (TOOL_LOGOS[name]
   ? `<img src="/media/logos/tools/${TOOL_LOGOS[name]}" alt="" width="16" height="16" loading="lazy">`
   : `<span class="pj-mono">${esc(name.slice(0, 2))}</span>`);
 const toolPill = (name) => `<li><span class="pj-logo" aria-hidden="true">${toolMark(name)}</span>${esc(name)}</li>`;
-const toolIcons = (r) => (r.tools?.length
-  ? `<ul class="pj-tico" aria-label="Tools">${r.tools.map((t) => `<li title="${esc(t)}"><span class="pj-logo">${toolMark(t)}</span><span class="pj-sr">${esc(t)}</span></li>`).join('')}</ul>`
-  : `<ul class="pj-tags" aria-label="Methods">${(r.stack || []).slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`);
-
-const allTools = (() => {
-  const n = {};
-  repos.forEach((r) => (r.tools || []).forEach((t) => { n[t] = (n[t] || 0) + 1; }));
-  return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
-})();
-
 // ── Grid view
 const isActive = (r) => r.state === 'active';
 const status = (r) => `<span class="pj-state${isActive(r) ? ' on' : ''}"><i aria-hidden="true"></i>${isActive(r) ? 'Active' : 'Finished'}</span>`;
-const data = (r) => `data-id="${esc(r.id)}" data-domain="${r.domain}" data-tools="${esc((r.tools || []).join('|'))}"`;
+const data = (r) => `data-id="${esc(r.id)}" data-domain="${r.domain}"`;
 const isExt = (h) => /^https?:/.test(h) || h.startsWith('/veritomix');
 
-// Main projects: wide rows with a large image. The title link covers the row; repo links sit above it.
-const mainRow = (r) => `<article class="pj-item pj-main" ${data(r)}>
-  <div class="pj-main-img"><img src="${esc(r.cover)}" alt="" width="800" height="500"></div>
-  <div class="pj-main-text">
-    <p class="pj-main-top">${status(r)}<span>${esc(r.years)}</span><span class="pj-dom">${icon(r.domain)}${DOMAINS[r.domain].label}</span></p>
+// The picture of a project: a living drawing where there is one, a glass window for software, else its image.
+const visual = (r, lazy = true) => (hasCover(r.id) ? `<canvas data-cover="${esc(r.id)}" role="img" aria-label="Illustration of ${esc(r.name)}"></canvas>`
+  : `<img src="${esc(r.cover)}" alt="" width="1600" height="900"${lazy ? ' loading="lazy"' : ''}>`);
+
+// Current work: full-width sheets that stack over each other while scrolling.
+const sheet = (r, i, all) => `<article class="pj-item pj-sheet${r.id === 'cassoulet' ? ' pj-app-sheet' : ''}" ${data(r)} style="--n:${i}">
+  <div class="pj-sheet-art">${r.id === 'cassoulet' ? `<div class="pj-win"><span aria-hidden="true"><i></i><i></i><i></i></span>${visual(r, false)}</div>` : visual(r)}</div>
+  <div class="pj-sheet-text">
+    <p class="pj-sheet-top">${status(r)}<span>${esc(r.kind)}</span><span>${esc(r.updated)}</span></p>
     <h3><a href="#${esc(r.id)}">${esc(r.name)}</a></h3>
-    <p class="pj-main-hl">${esc(r.headline || r.eli5)}</p>
-    <dl class="pj-main-stats">${(r.stats || []).slice(0, 3).map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
-    <p class="pj-main-links"><span class="pj-open">Problem, build and result <span aria-hidden="true">→</span></span>${(r.links || []).filter((l) => l.href).slice(0, 2).map((l) => `<a href="${esc(l.href)}"${isExt(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('')}</p>
+    <p class="pj-sheet-hl">${esc(r.headline)}</p>
+    <dl class="pj-sheet-stats">${(r.stats || []).slice(0, 3).map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
+    ${r.latest ? `<p class="pj-latest"><b>Latest</b>${esc(r.latest)}</p>` : ''}
+    <p class="pj-main-links"><span class="pj-open">Open the project <span aria-hidden="true">→</span></span>${(r.links || []).filter((l) => l.href).slice(0, 2).map((l) => `<a href="${esc(l.href)}"${isExt(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('')}</p>
   </div></article>`;
 
-const card = (r) => `<a class="pj-item pj-card" href="#${esc(r.id)}" ${data(r)}>
-  <span class="pj-cover"><img src="${esc(r.cover)}" alt="" width="800" height="500" loading="lazy">
-    <span class="pj-badge">${icon(r.domain)}${DOMAINS[r.domain].label}</span>
-    ${r.cardStat ? `<span class="pj-key"><b>${esc(r.cardStat.value)}</b><span>${esc(r.cardStat.label)}</span></span>` : ''}
-  </span>
-  <span class="pj-card-body">
-    <span class="pj-meta">${status(r)}<span>${esc(r.kind)} · ${esc(r.years)}</span></span>
-    <h3>${esc(r.name)}</h3>
-    <p>${esc(r.headline || r.eli5)}</p>
-    ${toolIcons(r)}
-    <span class="pj-open">View project <span aria-hidden="true">→</span></span>
-  </span></a>`;
+const tile = (r) => `<a class="pj-item pj-tile" href="#${esc(r.id)}" ${data(r)}>
+  <span class="pj-tile-art">${visual(r)}</span>
+  <span class="pj-tile-text"><span class="pj-sheet-top">${status(r)}<span>${esc(r.updated)}</span></span>
+  <h3>${esc(r.name)}</h3><span class="pj-tile-hl">${esc(r.headline)}</span><span class="pj-open">Open the project <span aria-hidden="true">→</span></span></span></a>`;
+
+// Earlier work: one line each, with the picture appearing on hover.
+const line = (r) => `<li class="pj-item" ${data(r)}><a href="#${esc(r.id)}"><span class="pj-line-y">${esc(r.years)}</span><span class="pj-line-n"><b>${esc(r.name)}</b><span>${esc(r.context)}</span></span><img src="${esc(r.cover)}" alt="" width="160" height="100" loading="lazy"><span class="pj-line-go" aria-hidden="true">→</span></a></li>`;
 
 const foot = '<footer class="pj-foot"><span>© 2026 Sai Kiran Kumar Nalla</span><a href="/">Back to the village</a></footer>';
-const gridHTML = () => `<div class="pj-wrap">
-  <header class="pj-head"><div><p class="s-kicker">Projects &amp; repos</p><h1>Things I've built</h1>
-  <p class="pj-lede">Simulators, AI evaluations, flow solvers and hardware. Open one for the problem, what I built and the result.</p></div>
-  <dl class="pj-sum">${[[repos.length, 'projects'], [repos.filter(isActive).length, 'active now'], [Object.keys(DOMAINS).length, 'disciplines'], [repos.filter((r) => (r.links || []).some((l) => /^https:\/\/github\.com/.test(l.href || ''))).length, 'with public code']].map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></header>
+const current = repos.filter((r) => r.main), also = repos.filter((r) => !r.main && !r.archive), early = repos.filter((r) => r.archive);
+const gridHTML = () => `<header class="pj-forge" id="pjForge"><div class="pj-wrap">
+    <p class="pj-place"><span lang="ja">鍛冶場</span>The forge</p>
+    <h1>Fresh off the anvil</h1>
+    <p class="pj-lede">Scanner simulators, AI evaluations and flow solvers. The newest work is on top, and each project opens on the problem, what I built and the result.</p>
+    <dl class="pj-sum">${[[repos.filter(isActive).length, 'active now'], [repos.length, 'projects since 2020'], [repos.filter((r) => (r.links || []).some((l) => /^https:\/\/github\.com/.test(l.href || ''))).length, 'with public code']].map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  </div></header>
+<div class="pj-wrap">
   <div class="pj-filters" role="group" aria-label="Filter projects">
-    <div class="pj-chiprow" data-group="domain"><span class="pj-flabel">Domain</span>
+    <div class="pj-chiprow" data-group="domain">
       <button class="pj-chip on" data-val="">All</button>${Object.entries(DOMAINS).map(([k, d]) => `<button class="pj-chip" data-val="${k}" data-domain="${k}">${icon(k)}${d.label}</button>`).join('')}</div>
-    <div class="pj-chiprow" data-group="tool"><span class="pj-flabel">Tool</span>
-      <button class="pj-chip on" data-val="">Any</button>${allTools.map((t) => `<button class="pj-chip" data-val="${esc(t)}"><span class="pj-logo" aria-hidden="true">${toolMark(t)}</span>${esc(t)}</button>`).join('')}</div>
     <p class="pj-count" id="pjCount" aria-live="polite"></p>
   </div>
-  <section class="pj-block"><h2>Main projects</h2><div class="pj-mains">${repos.filter((r) => r.main).map(mainRow).join('')}</div></section>
-  <section class="pj-block"><h2>More projects</h2><div class="pj-grid" id="pjGrid">${repos.filter((r) => !r.main).map(card).join('')}</div></section>
-  <p class="pj-empty" id="pjEmpty" hidden>No project matches both filters.</p>
+  <section class="pj-block pj-now"><h2 class="pj-sr">Current work</h2>${current.map(sheet).join('')}</section>
+  <section class="pj-block"><h2>Also in progress, and just finished</h2><div class="pj-tiles">${also.map(tile).join('')}</div></section>
+  <section class="pj-block"><h2>Earlier work</h2><ul class="pj-lines">${early.map(line).join('')}</ul></section>
+  <p class="pj-empty" id="pjEmpty" hidden>No project in this field.</p>
   <p class="pj-note">AI agent systems live on the <a href="/sections/builder.html">AI Builds</a> page.</p>
   ${foot}</div>`;
 
@@ -121,7 +117,7 @@ function detailHTML(r, mode) {
           <button role="tab" data-mode="fig" aria-selected="${mode === 'fig'}">Figure</button>
           <button role="tab" data-mode="3d" aria-selected="${mode === '3d'}">3D explainer</button>
         </div>` : ''}
-        <button class="pj-hero-img" data-lb="0" aria-label="Enlarge image"><img src="${esc(r.cover)}" alt="${esc(r.name)}" width="800" height="500"></button>
+        ${hasCover(r.id) ? `<div class="pj-hero-img pj-hero-cv">${visual(r)}</div>` : `<button class="pj-hero-img" data-lb="0" aria-label="Enlarge image"><img src="${esc(r.cover)}" alt="${esc(r.name)}" width="800" height="500"></button>`}
         <div class="pj-stage" id="pjStage" role="img" aria-label="Animated 3D explainer of ${esc(r.name)}"></div>
       </div>
     </section>
@@ -163,11 +159,11 @@ lb.addEventListener('click', (e) => {
 });
 
 // Filters
-const filt = { domain: '', tool: '' };
+const filt = { domain: '' };
 function applyFilters(animate = true) {
   let n = 0;
   gridView.querySelectorAll('.pj-item').forEach((c) => {
-    const ok = (!filt.domain || c.dataset.domain === filt.domain) && (!filt.tool || c.dataset.tools.split('|').includes(filt.tool));
+    const ok = !filt.domain || c.dataset.domain === filt.domain;
     c.hidden = !ok;
     if (ok) { n += 1; if (animate) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } }
   });
@@ -184,9 +180,12 @@ gridView.addEventListener('click', (e) => {
   applyFilters();
 });
 applyFilters(false);
+setScene('projects');
+snowOver(document.getElementById('pjForge'));
+mountCovers(gridView);
 
 // Routing
-let view = null, mode = 'fig', gridTop = 0, swapTimer = 0, current = null;
+let view = null, mode = 'fig', gridTop = 0, swapTimer = 0, openId = null;
 const setTitle = (r) => { document.title = `${r ? r.name : 'Projects'} | Sai Kiran Kumar Nalla, PhD`; };
 const goto = (id) => {
   if (id) location.hash = id;
@@ -200,9 +199,10 @@ function route() {
   const first = view === null, quick = first || reduceMotion;
   if (r) {
     if (view === 'grid') gridTop = gridView.scrollTop;
-    current = r.id;
+    openId = r.id;
     detailView.innerHTML = detailHTML(r, mode);
     detailView.dataset.domain = r.domain;
+    mountCovers(detailView);
     detailView.hidden = false;
     detailView.scrollTop = 0;
     document.documentElement.classList.remove('pj-grid-mode');
@@ -213,8 +213,8 @@ function route() {
     detailView.querySelector('#pjTitle')?.focus({ preventScroll: true });
     view = 'detail';
   } else {
-    const was = current;
-    current = null;
+    const was = openId;
+    openId = null;
     gridView.hidden = false;
     document.documentElement.classList.add('pj-grid-mode');
     void gridView.offsetWidth;
@@ -229,7 +229,7 @@ function route() {
   showMode(startMode());
 }
 // Main projects open on their real figure; the others open on the 3D explainer where there is one.
-const startMode = () => (byId[current]?.main || !HAS_3D.has(current) ? 'fig' : mode);
+const startMode = () => (byId[openId]?.main || !HAS_3D.has(openId) ? 'fig' : mode);
 function setMode(m) { mode = m; showMode(m); }
 function showMode(m) {
   detailView.dataset.mode = m;
@@ -240,7 +240,7 @@ detailView.addEventListener('click', (e) => {
   const tab = e.target.closest('.pj-tabs button');
   if (tab) { setMode(tab.dataset.mode); return; }
   const b = e.target.closest('[data-lb]');
-  if (b && current) lbOpen(imagesOf(byId[current]), +b.dataset.lb, b);
+  if (b && openId) lbOpen(imagesOf(byId[openId]), +b.dataset.lb, b);
 });
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
@@ -251,7 +251,7 @@ addEventListener('keydown', (e) => {
     else if (e.key === 'ArrowLeft') lb.querySelector('.prev').click();
     return;
   }
-  if (e.key === 'Escape' && current) goto(null);
+  if (e.key === 'Escape' && openId) goto(null);
 });
 
 runPage({
@@ -429,7 +429,7 @@ runPage({
           }
         }
         for (const [id, ex] of Object.entries(explainers)) {
-          ex.s += ((live && id === current ? 1 : 0) - ex.s) * k;
+          ex.s += ((live && id === openId ? 1 : 0) - ex.s) * k;
           ex.g.visible = ex.s > 0.01;
           if (ex.g.visible) { ex.g.scale.setScalar(ex.s * ex.base); ex.tick(time, dt); }
         }

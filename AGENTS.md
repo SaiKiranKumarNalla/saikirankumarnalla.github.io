@@ -5,10 +5,12 @@ This folder, `~/Downloads/sainalla-portfolio-v2`, is the only copy of the site. 
 - Branch: `main`. Pushing `main` deploys to https://saikirankumarnalla.github.io/ through GitHub Actions (`npm ci && npm run build`, which publishes `dist/`).
 - Run locally: `npx vite` for the dev server, or `npx vite build` to build.
 - Pages:
-  - Home (3D village): `index.html` and `src/world/`.
+  - Home (3D village): `index.html` and `src/world/`. The page is a scroll walk (`walk.js`, `walk.css`, texts in `content/home.json`): each stop is one building with one glass pane, and scrolling moves the camera. `Explore the village` switches to free look. `gate.js` is the scanner ring that leads to VeriTomiX.
   - Section pages: `sections/<name>.html` with `src/page3d/<name>.js`. Content lives in `content/*.json`.
-  - VeriTomiX product site: `veritomix/{index,product,science,developers}.html` with `src/veritomix/` (own header, footer, fonts and colours) and `src/page3d/veritomix.js` for the 3D Science page. Link it as `/veritomix/`; `sections/veritomix.html` only redirects old links. Screenshots are in `public/media/veritomix/product/`.
-- Projects: `content/repos.json`. `main: true` gives a wide row at the top, `state` is `active` or `done`; the counts on the home page and the Projects page come from this file.
+  - VeriTomiX product site: `veritomix/{index,product,science,developers}.html` with `src/veritomix/` (own header, footer, fonts and colours). The front page and Science share `src/page3d/veritomix.js` (scroll-driven 3D). Software screens are in `content/veritomix.json` (`screens`) and `public/media/veritomix/app/`, and are shown in liquid glass windows and popups (`src/veritomix/liquid.js`). Use real screens of the platform: no screenshots of synthetic example cases and no product video. Link it as `/veritomix/`; `sections/veritomix.html` only redirects old links.
+- Projects: `content/repos.json`, newest first. `main: true` gives a full-width sheet, `archive: true` puts it in the Earlier work list, the rest are tiles. `latest` and `updated` say what is new; `state` is `active` or `done`. Covers are small animated canvases in `src/page3d/covers.js`; counts drawn there must match the data.
+- Section heroes sit on pictures of the village (`public/media/village/<page>-<dark|light>[-xmas].webp`, set by `src/page3d/scene-bg.js`).
+- Christmas theme: `src/festive/` and `src/world/christmas.js`. It turns on by itself from 1 December to 6 January, has its own button in the menu during that time, and works on top of light and dark. `?xmas=1` and `?xmas=0` force it.
 - Link section pages as `/sections/<name>.html`.
 - Media goes in `public/media/`. Use WebP for images and MP4 for video, keep files small, and don't keep duplicate copies.
 

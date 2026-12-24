@@ -11,11 +11,11 @@ html.lk.lk-lock,html.lk.lk-lock body{overflow:hidden}
 .lk-main{position:relative}
 .lk-main p,.lk-main li{color:var(--muted);line-height:1.7;font-size:1rem}
 .lk-main h1,.lk-main h2{font-family:'Zen Antique',serif;font-weight:400;color:var(--text);margin:0 0 .8rem}
-.lk-main h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04}
-.lk-main h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12}
+.lk-main h1{font-size:clamp(2.9rem,min(6vw,10.5vh),6.2rem);line-height:.97;letter-spacing:-.018em;text-wrap:balance}
+.lk-main h2{font-size:clamp(2.1rem,3.9vw,3.7rem);line-height:1.05;letter-spacing:-.012em;text-wrap:balance}
 .lk-main h3{color:var(--text);font-size:1.05rem;font-weight:600;margin:1.6rem 0 .6rem}
 .lk-main a{color:var(--accent)}
-.lk-k{margin:0 0 .7rem !important;font-size:.76rem !important;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent) !important}
+.lk-k{margin:0 0 .7rem !important;font-size:.95rem !important;font-weight:500;color:var(--accent) !important}
 .lk-lede{font-size:1.14rem !important;line-height:1.62 !important;color:var(--text) !important}
 .lk-meta{font-size:.86rem !important;color:var(--faint) !important;line-height:1.6 !important}
 .lk-list{padding-left:1.15rem;margin:.4rem 0}
@@ -39,7 +39,14 @@ html.lk.lk-lock,html.lk.lk-lock body{overflow:hidden}
 .lk-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lk-stage.lk-short{height:min(48vh,440px)}
 .lk-stage.lk-tall{height:min(80vh,760px)}
-.lk-stage.lk-bleed{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(70% 70% at 68% 45%,var(--lk-glow),transparent 70%),var(--bg)}
+.lk-stage.lk-bleed{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none;background:var(--bg)}
+/* The village behind the hero object (scene-bg.js sets the pictures). It drifts a little as the page scrolls. */
+:root{--scene:var(--scene-dark)}:root[data-theme="light"]{--scene:var(--scene-light)}
+html[data-xmas]{--scene:var(--scene-dark-x)}html[data-xmas][data-theme="light"]{--scene:var(--scene-light-x)}
+.lk-hero .lk-bleed::before{content:'';position:absolute;inset:-2% -2% 0;z-index:-1;background:var(--scene) 60% 60%/cover no-repeat;animation:lk-scene-in 1.6s var(--lk-ease) both}
+.lk-hero .lk-bleed::after{content:'';position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(to top,var(--bg),transparent)}
+@keyframes lk-scene-in{from{opacity:0;transform:scale(1.07)}}
+@supports (animation-timeline:scroll()){.lk-hero .lk-bleed{animation:lk-drift linear both;animation-timeline:scroll();animation-range:0 100vh}@keyframes lk-drift{to{transform:translateY(14vh) scale(1.05)}}}
 .lk-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lk-tag{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .35s;will-change:transform}
 .lk-tag.on{opacity:1}
@@ -52,13 +59,14 @@ html.lk.lk-lock,html.lk.lk-lock body{overflow:hidden}
 .lk-tag.lk-tag-chip.lk-hot>*{border-color:var(--accent);color:var(--accent)}
 
 /* ── Hero: full-bleed stage; the copy sits on a scrim on the left, the subject is framed on the right */
-.lk-hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:96px var(--lk-pad) 72px;overflow:hidden}
+.lk-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:110px var(--lk-pad) 64px;overflow:hidden}
 .lk-hero::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(var(--lk-scrim),.94) 0%,rgba(var(--lk-scrim),.82) 34%,rgba(var(--lk-scrim),0) 60%)}
+  background:radial-gradient(ellipse 66% 108% at 12% 78%,rgba(var(--lk-scrim),.95) 20%,rgba(var(--lk-scrim),.78) 52%,rgba(var(--lk-scrim),0) 100%)}
 .lk-hero-in{position:relative;z-index:1;width:100%;max-width:var(--lk-max);margin:0 auto}
-.lk-hero-copy{max-width:min(600px,46%)}
+.lk-hero-copy{max-width:min(760px,53%)}
+.lk-hero-copy .lk-lede,.lk-hero-copy>p:not(.lk-k){max-width:36em}
 .lk-hero-copy .lk-lede{font-size:clamp(1.1rem,1.5vw,1.3rem) !important}
-.lk-cue{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:6px}
+.lk-cue{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px}
 .lk-cue::after{content:'';width:1px;height:26px;background:linear-gradient(var(--accent),transparent);animation:lk-cue 2s ease-in-out infinite}
 @keyframes lk-cue{50%{transform:translateY(6px);opacity:.4}}
 
@@ -256,6 +264,8 @@ html.lk.lk-lock,html.lk.lk-lock body{overflow:hidden}
   .lk-sec{padding:56px 16px}
   .lk-hero{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:0;padding:0 16px 40px}
   .lk-hero::after{display:none}
+  .lk-hero .lk-bleed{animation:none}
+  .lk-hero .lk-bleed::before{background-position:66% 60%}
   .lk-hero .lk-stage.lk-bleed{position:relative;inset:auto;height:52svh;min-height:300px;margin:0 -16px 8px;width:calc(100% + 32px)}
   .lk-hero-copy{max-width:none}
   .lk-cue{display:none}
@@ -289,3 +299,14 @@ html.lk.lk-lock,html.lk.lk-lock body{overflow:hidden}
   .lk-lb{padding:60px 12px}
   .lk-lb-p,.lk-lb-n{top:auto;bottom:40px}
 }
+
+/* A long title gets a calmer size; labels of the hero object sit on glass, clear of the picture. */
+.lk-main h1.lk-long{font-size:clamp(2.3rem,min(4.1vw,7.4vh),4.2rem);line-height:1.02}
+.lk-hero .lk-tag:not(.lk-tag-chip)>*{padding:5px 11px;border-radius:13px;background:var(--glass);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);text-shadow:none}
+
+/* Glass surfaces: cards, stat strips and callouts catch the light on their top edge, like the home panes. */
+.lk-card,.lk-stats,.lk-callout{border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,236,224,.16)}
+:root[data-theme="light"] :is(.lk-card,.lk-stats,.lk-callout){box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(90,60,40,.07)}
+.lk-hero :is(.lk-stats,.lk-callout){background:var(--glass);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5)}
+.lk-stage:not(.lk-bleed){border-radius:28px}
+@media (prefers-reduced-motion:reduce){.lk-hero .lk-bleed,.lk-hero .lk-bleed::before{animation:none}}

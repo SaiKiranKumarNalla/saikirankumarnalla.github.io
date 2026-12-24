@@ -108,11 +108,18 @@ export function activeStep(id, index) {
 }
 
 // ── Page ───────────────────────────────────────────────────────────────────────────────────────
-export function mountPage({ active, html, stages = {}, kage = true }) {
+import { setScene } from './scene-bg.js';
+import { snowOver } from '../festive/xmas.js';
+
+export function mountPage({ active, scene = active, html, stages = {}, kage = true }) {
   renderNav(active);
   wireTheme();
   document.documentElement.classList.add('lk');
   document.getElementById('main').innerHTML = html;
+  setScene(scene);
+  const h1 = document.querySelector('.lk-hero h1');
+  if (h1 && h1.textContent.length > 36) h1.classList.add('lk-long');
+  document.querySelectorAll('.lk-hero').forEach(snowOver);
   initReveal();
   initBars();
   initLightbox();

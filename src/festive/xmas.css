@@ -1,0 +1,18 @@
+/* Christmas theme: midnight blue, warm lights and snow over the usual crimson. */
+html[data-xmas]{--x-gold:#ffcf7a}
+html[data-xmas][data-theme="dark"]{--accent:#ff8672;--bg:#060b18;--panel:rgba(10,17,34,.88);--glass:rgba(14,24,46,.6);--wk-pane:rgba(12,20,40,.58);--wk-num:#ffcf7a;--lk-scrim:6,11,24;--lk-stage:#0a1226;--lk-card-solid:#0c1428;--lk-glow:rgba(255,196,110,.14)}
+html[data-xmas][data-theme="light"]{--x-gold:#9a6512;--bg:#eef2f6;--lk-scrim:238,242,246;--lk-stage:#e2e9f0;--lk-card-solid:#fbfcfe;--wk-pane:rgba(255,255,255,.7)}
+.x-btn svg{width:19px;height:19px}
+.x-btn[aria-pressed="true"]{color:var(--x-gold);border-color:color-mix(in srgb,var(--x-gold) 55%,transparent)}
+.x-garland{position:absolute;left:0;top:0;width:100%;height:28px;z-index:-1;pointer-events:none;opacity:0;transform:translateY(-100%);transition:transform .9s cubic-bezier(.2,.9,.25,1),opacity .5s}
+html[data-xmas] .x-garland{opacity:1;transform:none}
+.x-garland path{fill:none;stroke:rgba(255,226,180,.4);stroke-width:1.3}
+html[data-xmas][data-theme="light"] .x-garland path{stroke:rgba(40,70,50,.5)}
+.x-garland circle{animation:x-tw 3.2s ease-in-out infinite}
+.x-garland .b0{fill:#ffd98f}.x-garland .b1{fill:#ff6a55;animation-delay:-.8s}.x-garland .b2{fill:#ffe9c4;animation-delay:-1.6s}.x-garland .b3{fill:#6fd39a;animation-delay:-2.4s}
+html[data-xmas][data-theme="light"] .x-garland .b0{fill:#e3a12c}html[data-xmas][data-theme="light"] .x-garland .b2{fill:#c8261d}html[data-xmas][data-theme="light"] .x-garland .b3{fill:#2f8f5b}
+@keyframes x-tw{50%{opacity:.35}}
+.x-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+html[data-xmas] .x-snow{display:block}
+@media (max-width:860px){.x-garland{height:20px}}
+@media (prefers-reduced-motion:reduce){.x-garland circle{animation:none}.x-garland{transition:none}}

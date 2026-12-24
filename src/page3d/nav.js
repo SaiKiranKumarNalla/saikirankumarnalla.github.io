@@ -1,3 +1,5 @@
+import { xmasButton, garland } from '../festive/xmas.js';
+
 // Shared top navigation for the 3D section pages (same look as the home page menu).
 // "Thesis" is a dropdown: PhD, Master's and Bachelor's each have their own page.
 export const THESES = [
@@ -73,6 +75,8 @@ export function renderNav(active) {
       <a class="w-cv" href="/Assets/Sai_Nalla_CV.pdf" target="_blank" rel="noopener">CV</a>
       <button class="w-icon w-burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>`;
+  xmasButton(document.getElementById('themeBtn'));
+  garland(header);
   wireDropdown(header);
   const burger = document.getElementById('burger');
   burger.addEventListener('click', () => {

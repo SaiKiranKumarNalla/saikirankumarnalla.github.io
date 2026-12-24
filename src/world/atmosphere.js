@@ -36,7 +36,7 @@ export function makeSky() {
 export function makeMoon() {
   const g = new THREE.Group();
   const disc = new THREE.Mesh(
-    new THREE.SphereGeometry(9, 32, 16),
+    new THREE.SphereGeometry(9, 64, 32),
     new THREE.MeshBasicMaterial({ color: 0xff5a3c, fog: false })
   );
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,90,60,0.9)', 'rgba(140,10,10,0)'), fog: false, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -47,9 +47,10 @@ export function makeMoon() {
   spots.position.set(-2.5, 1.5, 8);
   g.add(halo, disc, spots);
   g.position.set(-70, 62, -150);
+  const red = halo.material.map, gold = glowTexture('rgba(235,196,130,0.5)', 'rgba(60,110,190,0)');
   return {
     group: g,
-    setNight(on) { disc.material.color.set(on ? 0xff5a3c : 0xfff2d6); halo.material.opacity = on ? 1 : 0.55; spots.visible = on; },
+    setNight(on, xmas = false) { disc.material.color.set(!on ? 0xd63a26 : xmas ? 0xe2bd84 : 0xff5a3c); spots.material.color.set(xmas ? 0xa87f4c : 0x7a1a14); halo.material.map = on && xmas ? gold : red; halo.material.opacity = on ? (xmas ? 0.6 : 1) : 0.3; spots.visible = on; },
   };
 }
 

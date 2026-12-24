@@ -46,12 +46,16 @@
     ],
     "figures": [
       {
-        "src": "/media/veritomix/product/scanners.webp",
-        "caption": "Scanner models in a 3D room, December 2026 build."
+        "src": "/media/veritomix/app/room.webp",
+        "caption": "The scan room, December 2026 build."
       },
       {
-        "src": "/media/veritomix/product/detect.webp",
-        "caption": "Which lesions would a reader find at this dose?"
+        "src": "/media/veritomix/app/ct.webp",
+        "caption": "The CT bench on a real anatomy. Colon Vascular CT data: Hrubovcak J. et al., Zenodo doi:10.5281/zenodo.17407158, CC BY 4.0."
+      },
+      {
+        "src": "/media/veritomix/app/study.webp",
+        "caption": "The study map: every subject, scan and reconstruction in one tree. Colon Vascular CT data: Hrubovcak J. et al., Zenodo doi:10.5281/zenodo.17407158, CC BY 4.0."
       },
       {
         "src": "/media/projects/cassoulet-pipeline.webp",
@@ -90,8 +94,8 @@
         "label": "worked examples"
       },
       {
-        "value": "150+",
-        "label": "dated studies by Oct 2026"
+        "value": "2",
+        "label": "hospitals in the real-scan comparison"
       }
     ],
     "tools": [
@@ -102,7 +106,7 @@
       "parallelproj"
     ],
     "domain": "imaging",
-    "cover": "/media/veritomix/product/petct.webp",
+    "cover": "/media/veritomix/app/room.webp",
     "cardStat": {
       "value": "8",
       "label": "scanner models"
@@ -110,7 +114,60 @@
     "role": "Designed and wrote the simulator and the platform, then ran the thesis studies with it: cross-validation against 3D-printed porous phantoms on the GE Discovery MI and Omni Legend, and a feasibility study on eight patient-derived lesion geometries.",
     "team": "PhD at IUCT Oncopole, Université de Toulouse. Related papers with Q. Maronnier, J. A. Kennedy and O. Caselles.",
     "state": "active",
-    "main": true
+    "main": true,
+    "updated": "Dec 2026",
+    "latest": "The same 36 porous cubes now run on all eight scanner models in 2D, 2.5D and 3D, next to PyTomography under matched conditions."
+  },
+  {
+    "id": "psadecide",
+    "name": "PSADecide",
+    "kind": "Prostate MRI and AI",
+    "years": "2026",
+    "status": "Active, preprint in preparation",
+    "state": "active",
+    "context": "VeriTomiX project · private repository",
+    "domain": "imaging",
+    "cover": "/media/projects/cover-psadecide.svg",
+    "eli5": "Does the way we measure the prostate change who gets a biopsy?",
+    "headline": "A few millilitres of volume error can move a man across the biopsy threshold, so the model also says when it is unsure.",
+    "summary": "Follows prostate segmentation error on MRI into PSA density, the number guidelines use when the MRI is unclear, and into the biopsy decision. The output is biopsy, no biopsy or uncertain, with a calibrated interval.",
+    "brief": {
+      "problem": "PSA density is the PSA level divided by prostate volume, and 0.15 ng/mL/cc is a common biopsy threshold. Volume is usually estimated by hand with an ellipsoid formula, so a small error can change the decision.",
+      "built": "A training and evaluation pipeline for a 3D U-Net, SegResNet and SwinUNETR on the public PI-CAI data (1,199 scans to train, 150 to validate, 150 to test), an external test on the 158 scans of Prostate158, conformal intervals for PSA density and a decision audit for every patient.",
+      "result": "On the PI-CAI test set, median Dice was 0.943 to 0.953 and median volume error 1.4 to 2.0 mL. The models disagreed with the reference biopsy decision in 2 to 5 of 146 patients. On Prostate158, Dice stayed close to the agreement between two readers, but the intervals covered fewer cases than planned, so they need recalibration at each site. Draft results, not peer-reviewed."
+    },
+    "stats": [
+      {
+        "value": "158",
+        "label": "external scans, Prostate158"
+      },
+      {
+        "value": "0.94 to 0.95",
+        "label": "median Dice, PI-CAI test set"
+      },
+      {
+        "value": "2 to 5 / 146",
+        "label": "patients whose decision changed"
+      }
+    ],
+    "cardStat": {
+      "value": "2 to 5 / 146",
+      "label": "decisions changed"
+    },
+    "tools": [
+      "Python"
+    ],
+    "stack": [
+      "PyTorch",
+      "MONAI",
+      "nnU-Net",
+      "Conformal prediction"
+    ],
+    "role": "Designed the study and the pipeline. Research use only, not a medical device.",
+    "team": "Sai Kiran Kumar Nalla",
+    "main": true,
+    "updated": "Dec 2026",
+    "latest": "External test on Prostate158 finished; the manuscript is being written."
   },
   {
     "id": "theratrace",
@@ -170,6 +227,73 @@
         "href": "https://github.com/SaiKiranKumarNalla/TheraTrace/blob/main/docs/TheraTrace_preprint.pdf"
       }
     ],
+    "main": true,
+    "updated": "Dec 2026",
+    "latest": "The preprint PDF is public. It is not peer-reviewed yet."
+  },
+  {
+    "id": "auv-hull-surrogate",
+    "name": "AUV Hull Surrogate",
+    "kind": "CFD and physics-AI benchmark",
+    "years": "2026",
+    "status": "Active, personal project",
+    "context": "Personal project",
+    "domain": "fluids",
+    "cover": "/media/projects/auv-cover.webp",
+    "eli5": "Can an AI model replace slow flow simulations when designing the hull of an underwater robot?",
+    "headline": "An automated OpenFOAM pipeline, 6-DOF vehicle dynamics and a fair benchmark of physics-AI models on the data it produces.",
+    "summary": "An automated OpenFOAM CFD pipeline with gates at every stage, a Fossen 6-DOF simulator validated on REMUS 100, and a benchmark of neural-network surrogates. PINN surrogates: tried, not complete (in progress).",
+    "brief": {
+      "problem": "How well can modern physics-AI models replace CFD for vehicle design, and which architecture wins where?",
+      "built": "A pipeline from design recipe to geometry check, mesh, OpenFOAM and a checked result, where any sample that fails a gate is logged and rejected. A replication of Vardhan et al. (2023) on 3,021 published Myring hulls, and a Fossen 6-DOF simulator validated on REMUS 100. The multi-family CFD corpus is still running.",
+      "result": "The OpenFOAM setup matches the paper's reference drag within 2.8 % on the validation hulls, with a grid-convergence index of 0.86 %. A physics-hybrid 5-member ensemble reaches 1.59 % mean error on drag, against 1.85 % reported in the paper. Fat hulls stay at 11 to 19 % error for every model."
+    },
+    "stats": [
+      {
+        "value": "3,021",
+        "label": "published hulls replicated"
+      },
+      {
+        "value": "1.59 %",
+        "label": "drag error, physics-hybrid ensemble"
+      },
+      {
+        "value": "0.86 %",
+        "label": "grid-convergence index"
+      }
+    ],
+    "cardStat": {
+      "value": "1.59 %",
+      "label": "drag error, ensemble"
+    },
+    "tools": [
+      "Python",
+      "OpenFOAM"
+    ],
+    "stack": [
+      "PINN surrogates (tried, not complete)",
+      "Fossen 6-DOF",
+      "REMUS 100",
+      "Docker",
+      "GCP virtual machines"
+    ],
+    "role": "Personal project, not part of VeriTomiX.",
+    "team": "Sai Kiran Kumar Nalla",
+    "links": [
+      {
+        "label": "GitHub: auv-hull-surrogate",
+        "href": "https://github.com/SaiKiranKumarNalla/auv-hull-surrogate"
+      }
+    ],
+    "state": "active",
+    "figures": [
+      {
+        "src": "/media/projects/auv-hulls.webp",
+        "caption": "Eight of the hull designs, from torpedo shapes to fish-like bodies."
+      }
+    ],
+    "updated": "Dec 2026",
+    "latest": "Paper replication and the 6-DOF simulator are done. The wider CFD corpus is still running.",
     "main": true
   },
   {
@@ -237,56 +361,9 @@
         "caption": "Velocity in seven of the channel shapes, Newtonian runs at the median Reynolds number of each family."
       }
     ],
-    "main": true
-  },
-  {
-    "id": "psadecide",
-    "name": "PSADecide",
-    "kind": "Prostate MRI and AI",
-    "years": "2026",
-    "status": "Active, manuscript in progress",
-    "state": "active",
-    "context": "VeriTomiX project · private repository",
-    "domain": "imaging",
-    "cover": "/media/projects/cover-psadecide.svg",
-    "eli5": "Does the way we measure the prostate change who gets a biopsy?",
-    "headline": "A few millilitres of volume error can move a man across the biopsy threshold, so the model also says when it is unsure.",
-    "summary": "Compares four segmentation models for prostate volume on MRI and follows the error into PSA density, the number guidelines use when the MRI is unclear. The output is biopsy, no biopsy or uncertain, with a calibrated interval.",
-    "brief": {
-      "problem": "PSA density is the PSA level divided by prostate volume, and 0.15 ng/mL/cc is a common biopsy threshold. Volume is usually estimated by hand with an ellipsoid formula, so a small error can change the decision.",
-      "built": "A training and evaluation pipeline for U-Net, SegResNet, SwinUNETR and nnU-Net on the public PI-CAI data, with an external check on Prostate158, conformal intervals for PSA density and a decision audit per patient.",
-      "result": "On 150 PI-CAI test cases, Dice was 0.93 to 0.95 and the absolute volume error about 2 mL. The decision audit is being written up and is not published yet."
-    },
-    "stats": [
-      {
-        "value": "4",
-        "label": "segmentation models compared"
-      },
-      {
-        "value": "0.93 to 0.95",
-        "label": "Dice, 150 test cases"
-      },
-      {
-        "value": "~2 mL",
-        "label": "absolute volume error"
-      }
-    ],
-    "cardStat": {
-      "value": "~2 mL",
-      "label": "volume error"
-    },
-    "tools": [
-      "Python"
-    ],
-    "stack": [
-      "PyTorch",
-      "MONAI",
-      "nnU-Net",
-      "Conformal prediction"
-    ],
-    "role": "Designed the study and the pipeline. Research use only, not a medical device.",
-    "team": "Sai Kiran Kumar Nalla",
-    "main": true
+    "main": true,
+    "updated": "Dec 2026",
+    "latest": "The run corpus is complete and the interactive explorer is live."
   },
   {
     "id": "agent-harness",
@@ -320,69 +397,9 @@
         "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
       }
     ],
-    "state": "active"
-  },
-  {
-    "id": "auv-hull-surrogate",
-    "name": "AUV Hull Surrogate",
-    "kind": "CFD and physics-AI benchmark",
-    "years": "2026",
-    "status": "Active, personal project",
-    "context": "Personal project",
-    "domain": "fluids",
-    "cover": "/media/projects/auv-cover.webp",
-    "eli5": "Can an AI model replace slow flow simulations when designing the hull of an underwater robot?",
-    "headline": "An automated OpenFOAM pipeline, 6-DOF vehicle dynamics and a fair benchmark of physics-AI models on the data it produces.",
-    "summary": "An automated OpenFOAM CFD pipeline with gates at every stage, a Fossen 6-DOF simulator validated on REMUS 100, and a benchmark of neural-network surrogates. PINN surrogates: tried, not complete (in progress).",
-    "brief": {
-      "problem": "How well can modern physics-AI models replace CFD for vehicle design, and which architecture wins where?",
-      "built": "A pipeline from design recipe to geometry check, mesh, OpenFOAM and a checked result, where any sample that fails a gate is logged and rejected. A replication of Vardhan et al. (2023) on 3,021 published Myring hulls, and a Fossen 6-DOF simulator validated on REMUS 100. The multi-family CFD corpus is still running.",
-      "result": "The OpenFOAM setup matches the paper's reference drag within 2.8 % on the validation hulls, with a grid-convergence index of 0.86 %. A physics-hybrid 5-member ensemble reaches 1.59 % mean error on drag, against 1.85 % reported in the paper. Fat hulls stay at 11 to 19 % error for every model."
-    },
-    "stats": [
-      {
-        "value": "3,021",
-        "label": "published hulls replicated"
-      },
-      {
-        "value": "1.59 %",
-        "label": "drag error, physics-hybrid ensemble"
-      },
-      {
-        "value": "0.86 %",
-        "label": "grid-convergence index"
-      }
-    ],
-    "cardStat": {
-      "value": "1.59 %",
-      "label": "drag error, ensemble"
-    },
-    "tools": [
-      "Python",
-      "OpenFOAM"
-    ],
-    "stack": [
-      "PINN surrogates (tried, not complete)",
-      "Fossen 6-DOF",
-      "REMUS 100",
-      "Docker",
-      "GCP virtual machines"
-    ],
-    "role": "Personal project, not part of VeriTomiX.",
-    "team": "Sai Kiran Kumar Nalla",
-    "links": [
-      {
-        "label": "GitHub: auv-hull-surrogate",
-        "href": "https://github.com/SaiKiranKumarNalla/auv-hull-surrogate"
-      }
-    ],
     "state": "active",
-    "figures": [
-      {
-        "src": "/media/projects/auv-hulls.webp",
-        "caption": "Eight of the hull designs, from torpedo shapes to fish-like bodies."
-      }
-    ]
+    "updated": "Dec 2026",
+    "latest": "Three agents reproduced the same phantom scan. Repeated runs are in progress."
   },
   {
     "id": "seg2d-lab",
@@ -428,7 +445,9 @@
     ],
     "role": "Built the ladder, the training loop and the evaluation scripts. Built with Mistral Vibe. No public repository.",
     "team": "Sai Kiran Kumar Nalla",
-    "state": "active"
+    "state": "active",
+    "updated": "Dec 2026",
+    "latest": "All 23 architectures are in place. The multi-centre results table is still being filled."
   },
   {
     "id": "mupet",
@@ -492,110 +511,8 @@
     ],
     "role": "First and corresponding author. The preprint compares MuPET images with experimental PET acquisitions of a 3D-printed phantom and with a conventional synthetic lesion insertion pipeline.",
     "team": "Nalla, Maronnier, Kennedy, Uppapalli, Caselles. IUCT and Oncopole Toulouse, Rambam Health Care Campus and Technion (Haifa), Mahindra University, Tachyons SAS.",
-    "state": "done"
-  },
-  {
-    "id": "ppvi",
-    "name": "Bench test for pulmonary valve implantation",
-    "kind": "Surgical simulation bench",
-    "years": "2022",
-    "status": "Finished",
-    "context": "M1 internship · Hôpital Marie Lannelongue (Groupe Hospitalier Paris Saint-Joseph)",
-    "eli5": "A 3D-printed heart on a bench, so cardiologists can rehearse fitting a new valve before the real operation.",
-    "summary": "Redesign of a surgical simulation bench test for percutaneous pulmonary valve implantation (PPVI) in congenital heart disease, advised by Dr Sébastien Hascoët.",
-    "more": {
-      "problem": "Patients with right-ventricular outflow tract dysfunction need a valve implanted by catheter; landing-zone size and coronary compression are hard to judge beforehand. Existing benches replicated geometry well but flow poorly, took long to set up and leaked.",
-      "approach": [
-        "Pipeline from patient CT/MR to segmentation and a 3D-printed model of the outflow tract",
-        "Bench replicating the cath-lab procedure: flow inlet and outlet, contrast injection and balloon dilation",
-        "Benchmarked against a commercial bench (4-6 min setup, negligible leakage)",
-        "New connector and holder design for faster setup and fewer leaks"
-      ],
-      "outcome": [
-        "A compact PPVI bench concept with lower setup time, plus observation of live procedures to identify clinical needs"
-      ]
-    },
-    "stack": [
-      "3D printing",
-      "Segmentation",
-      "Bench testing"
-    ],
-    "headline": "A redesigned bench for rehearsing catheter pulmonary valve implantation on 3D-printed, patient-specific outflow tracts, built to set up faster and leak less.",
-    "brief": {
-      "problem": "In congenital right-ventricular outflow tract dysfunction, a valve is implanted by catheter. Landing-zone diameter, balloon size, feasibility and the absence of coronary compression are hard to judge beforehand. Available simulation benches reproduce the geometry well but the flow poorly.",
-      "built": "A review of the image-guided pipeline (CT/MR/angiography, segmentation, 3D model, fusion imaging) and of the current bench: heart and oesophagus holders in a plexiglass tank, ultrasound access, flow inlet and outlet, contrast injection and balloon dilation. Its fixed connectors made set-up slow and leaked. The proposed PPVI bench keeps the materials of the current bench, borrows the compactness of the Biomodex device and improves the connections.",
-      "result": "A compact bench concept with lower setup time, benchmarked against a commercial bench (4-6 min setup, negligible leakage), plus clinical needs gathered by observing live procedures."
-    },
-    "tools": [
-      "Autodesk Meshmixer"
-    ],
-    "knowMore": false,
-    "domain": "devices",
-    "cover": "/media/projects/ppvi/cover-bench-cad.webp",
-    "role": "Studied the existing congenital-heart simulation bench against the cath-lab procedure, benchmarked a commercial bench, and proposed a PPVI bench concept with a faster set-up and better connections. Presented as an M1 project.",
-    "team": "M1 BME, École Polytechnique. Advisor Dr Sébastien Hascoët, Hôpital Marie Lannelongue.",
-    "figures": [
-      {
-        "src": "/media/projects/ppvi/fig-bench-parts.webp",
-        "caption": "The existing bench (CAD): heart and oesophagus holders, plexiglass walls and connectors."
-      },
-      {
-        "src": "/media/projects/ppvi/fig-bench-circuit.webp",
-        "caption": "Hydraulic circuit: flow inlet and outlet, contrast injection and balloon dilation."
-      },
-      {
-        "src": "/media/projects/ppvi/fig-connectors.webp",
-        "caption": "Fixed connectors of various sizes: the source of the long set-up and the leaks."
-      }
-    ],
-    "stats": [
-      {
-        "value": "4-6 min",
-        "label": "set-up of the commercial bench used as benchmark"
-      }
-    ],
-    "state": "done"
-  },
-  {
-    "id": "ladhyx",
-    "name": "Soft particles for drug delivery",
-    "kind": "Microfluidics",
-    "years": "2022",
-    "status": "Finished",
-    "context": "Research internship · LadHyX, École Polytechnique",
-    "eli5": "Watch tiny soft gel beads squeeze through channels to learn how drug carriers might move in blood.",
-    "summary": "Experiments on soft gels and particle suspensions as model drug-delivery systems, with Gabriel Amselem and Charles Paul Moore.",
-    "more": {
-      "problem": "Drug carriers deform and interact as they flow; soft-gel particles are a controllable model to study that.",
-      "approach": [
-        "Microfluidic experiments with soft gels and particle suspensions",
-        "Automated pipeline to track and analyse particles in image sequences, speeding up result synthesis"
-      ],
-      "outcome": [
-        "Faster, reproducible analysis of experimental videos"
-      ]
-    },
-    "stack": [
-      "Microfluidics",
-      "Python",
-      "Image tracking"
-    ],
-    "headline": "Flow experiments on soft gel particles as stand-ins for deformable drug carriers, with an automated pipeline that tracks particles across the recorded image sequences.",
-    "brief": {
-      "problem": "Drug carriers deform and interact as they flow. A soft hydrogel microparticle pushed through a constriction is a controllable model, but each test produces long image sequences at several flow rates that are slow to measure by hand.",
-      "built": "MATLAB tools for the experiments. Image sequences are cleaned with a median image, and circle detection finds the microgels. A line ROI on thresholded images tracks interface displacement, with the frame rate as input. For each microgel tested at several flow rates in the same gap, elongation is measured semi-automatically, PIV gives the flow and hydrodynamic resistance, pressure follows, and the elastic modulus is estimated iteratively as the combined modulus of the microgel and the trap walls.",
-      "result": "Faster, reproducible analysis of the experimental videos, which sped up the synthesis of results."
-    },
-    "tools": [
-      "MATLAB",
-      "Python"
-    ],
-    "knowMore": false,
-    "domain": "fluids",
-    "cover": "/media/projects/cover-ladhyx.svg",
-    "role": "Wrote MATLAB analysis scripts (the gel-detection and interface-displacement scripts carry his author header): image pre-processing, microgel detection, semi-automated length and interface measurements. The elasticity and resistance script builds on PIVlab.",
-    "team": "Research internship, LadHyX, École Polytechnique (2022).",
-    "state": "done"
+    "state": "done",
+    "updated": "2025"
   },
   {
     "id": "electrodes",
@@ -667,7 +584,113 @@
         "caption": "Composite electrodes: PDMS with PEDOT:PSS or silver ink."
       }
     ],
-    "state": "done"
+    "state": "done",
+    "archive": true
+  },
+  {
+    "id": "ppvi",
+    "name": "Bench test for pulmonary valve implantation",
+    "kind": "Surgical simulation bench",
+    "years": "2022",
+    "status": "Finished",
+    "context": "M1 internship · Hôpital Marie Lannelongue (Groupe Hospitalier Paris Saint-Joseph)",
+    "eli5": "A 3D-printed heart on a bench, so cardiologists can rehearse fitting a new valve before the real operation.",
+    "summary": "Redesign of a surgical simulation bench test for percutaneous pulmonary valve implantation (PPVI) in congenital heart disease, advised by Dr Sébastien Hascoët.",
+    "more": {
+      "problem": "Patients with right-ventricular outflow tract dysfunction need a valve implanted by catheter; landing-zone size and coronary compression are hard to judge beforehand. Existing benches replicated geometry well but flow poorly, took long to set up and leaked.",
+      "approach": [
+        "Pipeline from patient CT/MR to segmentation and a 3D-printed model of the outflow tract",
+        "Bench replicating the cath-lab procedure: flow inlet and outlet, contrast injection and balloon dilation",
+        "Benchmarked against a commercial bench (4-6 min setup, negligible leakage)",
+        "New connector and holder design for faster setup and fewer leaks"
+      ],
+      "outcome": [
+        "A compact PPVI bench concept with lower setup time, plus observation of live procedures to identify clinical needs"
+      ]
+    },
+    "stack": [
+      "3D printing",
+      "Segmentation",
+      "Bench testing"
+    ],
+    "headline": "A redesigned bench for rehearsing catheter pulmonary valve implantation on 3D-printed, patient-specific outflow tracts, built to set up faster and leak less.",
+    "brief": {
+      "problem": "In congenital right-ventricular outflow tract dysfunction, a valve is implanted by catheter. Landing-zone diameter, balloon size, feasibility and the absence of coronary compression are hard to judge beforehand. Available simulation benches reproduce the geometry well but the flow poorly.",
+      "built": "A review of the image-guided pipeline (CT/MR/angiography, segmentation, 3D model, fusion imaging) and of the current bench: heart and oesophagus holders in a plexiglass tank, ultrasound access, flow inlet and outlet, contrast injection and balloon dilation. Its fixed connectors made set-up slow and leaked. The proposed PPVI bench keeps the materials of the current bench, borrows the compactness of the Biomodex device and improves the connections.",
+      "result": "A compact bench concept with lower setup time, benchmarked against a commercial bench (4-6 min setup, negligible leakage), plus clinical needs gathered by observing live procedures."
+    },
+    "tools": [
+      "Autodesk Meshmixer"
+    ],
+    "knowMore": false,
+    "domain": "devices",
+    "cover": "/media/projects/ppvi/cover-bench-cad.webp",
+    "role": "Studied the existing congenital-heart simulation bench against the cath-lab procedure, benchmarked a commercial bench, and proposed a PPVI bench concept with a faster set-up and better connections. Presented as an M1 project.",
+    "team": "M1 BME, École Polytechnique. Advisor Dr Sébastien Hascoët, Hôpital Marie Lannelongue.",
+    "figures": [
+      {
+        "src": "/media/projects/ppvi/fig-bench-parts.webp",
+        "caption": "The existing bench (CAD): heart and oesophagus holders, plexiglass walls and connectors."
+      },
+      {
+        "src": "/media/projects/ppvi/fig-bench-circuit.webp",
+        "caption": "Hydraulic circuit: flow inlet and outlet, contrast injection and balloon dilation."
+      },
+      {
+        "src": "/media/projects/ppvi/fig-connectors.webp",
+        "caption": "Fixed connectors of various sizes: the source of the long set-up and the leaks."
+      }
+    ],
+    "stats": [
+      {
+        "value": "4-6 min",
+        "label": "set-up of the commercial bench used as benchmark"
+      }
+    ],
+    "state": "done",
+    "archive": true
+  },
+  {
+    "id": "ladhyx",
+    "name": "Soft particles for drug delivery",
+    "kind": "Microfluidics",
+    "years": "2022",
+    "status": "Finished",
+    "context": "Research internship · LadHyX, École Polytechnique",
+    "eli5": "Watch tiny soft gel beads squeeze through channels to learn how drug carriers might move in blood.",
+    "summary": "Experiments on soft gels and particle suspensions as model drug-delivery systems, with Gabriel Amselem and Charles Paul Moore.",
+    "more": {
+      "problem": "Drug carriers deform and interact as they flow; soft-gel particles are a controllable model to study that.",
+      "approach": [
+        "Microfluidic experiments with soft gels and particle suspensions",
+        "Automated pipeline to track and analyse particles in image sequences, speeding up result synthesis"
+      ],
+      "outcome": [
+        "Faster, reproducible analysis of experimental videos"
+      ]
+    },
+    "stack": [
+      "Microfluidics",
+      "Python",
+      "Image tracking"
+    ],
+    "headline": "Flow experiments on soft gel particles as stand-ins for deformable drug carriers, with an automated pipeline that tracks particles across the recorded image sequences.",
+    "brief": {
+      "problem": "Drug carriers deform and interact as they flow. A soft hydrogel microparticle pushed through a constriction is a controllable model, but each test produces long image sequences at several flow rates that are slow to measure by hand.",
+      "built": "MATLAB tools for the experiments. Image sequences are cleaned with a median image, and circle detection finds the microgels. A line ROI on thresholded images tracks interface displacement, with the frame rate as input. For each microgel tested at several flow rates in the same gap, elongation is measured semi-automatically, PIV gives the flow and hydrodynamic resistance, pressure follows, and the elastic modulus is estimated iteratively as the combined modulus of the microgel and the trap walls.",
+      "result": "Faster, reproducible analysis of the experimental videos, which sped up the synthesis of results."
+    },
+    "tools": [
+      "MATLAB",
+      "Python"
+    ],
+    "knowMore": false,
+    "domain": "fluids",
+    "cover": "/media/projects/cover-ladhyx.svg",
+    "role": "Wrote MATLAB analysis scripts (the gel-detection and interface-displacement scripts carry his author header): image pre-processing, microgel detection, semi-automated length and interface measurements. The elasticity and resistance script builds on PIVlab.",
+    "team": "Research internship, LadHyX, École Polytechnique (2022).",
+    "state": "done",
+    "archive": true
   },
   {
     "id": "rbc",
@@ -735,7 +758,8 @@
         "caption": "Why red blood cells as carriers: surface area, circulation time, availability, natural carriers."
       }
     ],
-    "state": "done"
+    "state": "done",
+    "archive": true
   },
   {
     "id": "carotid",
@@ -788,6 +812,7 @@
         "caption": "Pressure field with the bubble, and cross-sections."
       }
     ],
-    "state": "done"
+    "state": "done",
+    "archive": true
   }
 ]
