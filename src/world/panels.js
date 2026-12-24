@@ -96,7 +96,7 @@ export const PANELS = {
     title: 'AI Builds',
     kicker: builder.headline,
     html: () => `
-      <p class="p-lede">AI agent systems I designed and run: Kage's multi-agent development crew, VeriTomiX Office, and ANIMUS Jobs.</p>
+      <p class="p-lede">AI agent systems I designed and run: Kage's multi-agent development crew, VeriTomiX Office, ANIMUS Career and Tenglish-LM.</p>
       <div class="p-feature">
         <span class="p-feature-kicker">Case study</span>
         <b>Kage: the samurai game</b>

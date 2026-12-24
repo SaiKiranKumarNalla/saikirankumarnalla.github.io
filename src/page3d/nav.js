@@ -17,6 +17,9 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark');
 } catch (e) { /* storage blocked: keep whatever the page set */ }
 
+// VeriTomiX is its own site, so it opens beside the portfolio.
+export const vtxLink = '<a class="w-out" href="/veritomix/" target="_blank" rel="noopener" title="Opens the VeriTomiX site">VeriTomiX <span aria-hidden="true">↗</span></a>';
+
 // The dropdown markup; `active` is the current page id (highlights the matching item).
 export function thesisDropdown(active) {
   const on = THESES.some(([id]) => id === active);
@@ -62,6 +65,7 @@ export function renderNav(active) {
     <a class="w-brand" href="/">NALLA<span>.</span></a>
     <nav class="w-menu" id="menu" aria-label="Sections">
       ${SECTIONS.map(([id, name]) => (id === 'thesis' ? thesisDropdown(active)
+        : id === 'veritomix' ? vtxLink
         : `<a href="/sections/${id}.html"${id === active ? ' class="active" aria-current="page"' : ''}>${name}</a>`)).join('')}
     </nav>
     <div class="w-nav-right">

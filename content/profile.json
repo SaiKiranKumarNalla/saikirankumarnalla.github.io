@@ -4,16 +4,14 @@
   "nickname": "SenSai",
   "headline": "Medical imaging scientist × AI builder",
   "tagline": "I build virtual PET scanners, 3D-printed ground truth, and the AI agents that run the research.",
-  "now": "Independent researcher and founder of the VeriTomiX project, an independent research entity, not a registered company. Building TheraTrace, hemoflow-bench and a sandboxed AI-agent harness. Also an AI STEM expert at micro1.",
+  "now": "Independent researcher and founder of VeriTomiX, an independent research entity, not a registered company. Building the CASSOULET imaging platform and PSADecide, with TheraTrace now out as a preprint. Also an AI STEM expert at micro1.",
   "location": "Toulouse, France",
   "openTo": ["Paris", "London", "Amsterdam", "Berlin", "Remote"],
   "email": "sainalla82@gmail.com",
   "links": {
     "github": "https://github.com/SaiKiranKumarNalla",
     "linkedin": "https://www.linkedin.com/in/sai-kiran-kumar-nalla",
-    "itch": "https://itch.io",
-    "youtube": "https://youtube.com",
-    "cv": "Assets/Sai_Nalla_CV.pdf"
+    "cv": "/Assets/Sai_Nalla_CV.pdf"
   },
   "education": [
     {"degree": "PhD, Medical Imaging & Radiophysics", "school": "Université de Toulouse · IUCT Oncopole", "years": "2023-2026", "note": "Defended September 2026", "start": "2023-10", "city": "toulouse", "logo": "/media/logos/orgs/universite-de-toulouse.svg", "logoAlt": "Université de Toulouse"},
@@ -21,7 +19,7 @@
     {"degree": "BTech, Mechanical Engineering", "school": "Mahindra École Centrale (Mahindra University)", "years": "2016-2020", "note": "Excellence scholarship", "start": "2016-08", "city": "hyderabad", "logo": "/media/logos/orgs/mahindra-university.webp", "logoAlt": "Mahindra University"}
   ],
   "experience": [
-    {"role": "Independent researcher, founder of the VeriTomiX project", "org": "VeriTomiX (independent research entity, not a registered company)", "years": "2026 to present", "points": ["Sandboxed AI-agent harness that benchmarks Mistral, DeepSeek, Claude Code and Codex with traceable logs", "hemoflow-bench and TheraTrace research projects"], "start": "2026-10", "city": "now", "logo": ""},
+    {"role": "Independent researcher, founder of the VeriTomiX project", "org": "VeriTomiX (independent research entity, not a registered company)", "years": "2026 to present", "points": ["CASSOULET imaging platform: phantom design, scan rooms, eight scanner models and quality control in one web app", "TheraTrace preprint, hemoflow-bench and PSADecide research projects", "Sandboxed AI-agent harness that benchmarks Mistral, DeepSeek, Claude Code and Codex with traceable logs"], "start": "2026-10", "city": "now", "logo": ""},
     {"role": "AI STEM Expert", "org": "micro1", "years": "Nov 2026 to present", "points": [], "start": "2026-11", "city": "now", "logo": ""},
     {"role": "AI Model Benchmark Tester", "org": "Outlier (Scale AI)", "years": "Jun 2024 to Jul 2025", "points": [], "start": "2024-06", "city": "toulouse", "logo": ""},
     {"role": "Doctoral Researcher", "org": "IUCT Oncopole", "years": "2023-2026", "points": ["Built CASSOULET PET/CT simulator and research digital twins (MATLAB, Python, PyTomography, parallelproj) with agentic LLM workflows", "Dynamic total-body PET lesion insertion", "3D-printed PET/CT phantoms and wall-less lesions", "Dual-centre phantom studies for harmonised quantification", "Collaborations with GE HealthCare, eMotion Tech, Rambam, Mahindra University"], "start": "2023-10", "city": "toulouse", "logo": "/media/logos/orgs/iuct-oncopole.webp", "logoAlt": "IUCT Oncopole", "partners": [ {"name": "Rambam Health Care Campus", "note": "PhD co-supervision, Haifa", "logo": "/media/logos/orgs/rambam.webp"}, {"name": "GE HealthCare", "note": "Simulation software", "logo": "/media/logos/orgs/ge-healthcare.svg"}, {"name": "eMotion Tech", "note": "3D printing", "logo": "/media/logos/orgs/emotion-tech.svg"} ]},

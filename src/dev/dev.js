@@ -343,7 +343,7 @@ const commands = {
   },
   open(args) {
     const s = (args[0] || '').toLowerCase();
-    const target = OPEN_EXTRA[s] || (s === 'veritomix' || SECTIONS.includes(s) ? `/sections/${s}.html` : '');
+    const target = OPEN_EXTRA[s] || (s === 'veritomix' ? '/veritomix/' : SECTIONS.includes(s) ? `/sections/${s}.html` : '');
     if (!target) return printAll([s ? `open: unknown page '${s.slice(0, 30)}'` : 'usage: open <page>', M([...SECTIONS, ...Object.keys(OPEN_EXTRA)].join('  '))]);
     print(M(`Navigating to ${target} ...`));
     window.location.href = target;

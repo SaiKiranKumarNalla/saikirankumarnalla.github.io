@@ -43,12 +43,12 @@
     "status": "active",
     "year": 2026,
     "eli5": "A flight simulator, but for PET scanners.",
-    "summary": "Compositional Anthropomorphic Spatial Synthesizer for ground-truth Lesion Export. GPU PET/CT simulator with scanner models of GE DMI 5R, GE OMNI and Siemens Quadra: DOI, TOF single-scatter, BSREM/OSEM, CT simulation, DICOM export.",
+    "summary": "Physics-based imaging simulator and the engine of VeriTomiX: a web platform with phantom and lesion design, scan rooms, eight research scanner models and quality control. Its PET core is open source.",
     "facts": [
-      "3 scanner digital twins",
+      "8 research scanner models",
+      "39 worked examples",
       "Over 150 dated studies in Oct 2026",
-      "Colab A100/T4 orchestration",
-      "Open source (Apache 2.0)"
+      "PET core open source (Apache 2.0)"
     ],
     "stack": [
       "Python",
@@ -77,8 +77,8 @@
         "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
       },
       {
-        "label": "VeriTomiX page",
-        "href": "/sections/veritomix.html#opensource"
+        "label": "VeriTomiX site",
+        "href": "/veritomix/"
       }
     ]
   },
@@ -86,10 +86,10 @@
     "id": "veritomix",
     "name": "VeriTomiX",
     "kind": "venture",
-    "status": "concept",
+    "status": "active",
     "year": 2026,
     "eli5": "A driving test for medical-imaging AI before it meets real patients.",
-    "summary": "Benchmarking-as-a-service for imaging devices and AI, built on CASSOULET and 3D-printed phantom evidence.",
+    "summary": "A research simulator for medical imaging, built on CASSOULET and 3D-printed phantom evidence. It tests imaging software and AI where the right answer is known.",
     "public": false,
     "more": {
       "problem": "Imaging AI and scanners are rarely tested against a ground truth before they reach patients.",
@@ -98,9 +98,16 @@
         "Shared phantom designs and virtual testbenches give every site and vendor the same reference"
       ],
       "status": [
-        "Concept and evidence stage: strategy, grant and evidence decks prepared"
+        "Web platform running, shown through demos",
+        "PET core released as open source"
       ]
-    }
+    },
+    "links": [
+      {
+        "label": "VeriTomiX site",
+        "href": "/veritomix/"
+      }
+    ]
   },
   {
     "id": "veritomix-office",

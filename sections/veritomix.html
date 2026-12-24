@@ -1,23 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="vx">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VeriTomiX | Independent research entity</title>
-<meta name="description" content="VeriTomiX: a physics-based test bench for medical imaging and AI, with the CASSOULET PET/CT simulation engine inside. Independent research entity of Sai Kiran Kumar Nalla and Olivier Caselles.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Noto+Serif+JP:wght@400;700&family=Space+Mono&family=DM+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/src/page3d/page3d.css">
-<script>try { const t = localStorage.getItem('sai-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeriTomiX has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://saikirankumarnalla.github.io/veritomix/">
+<script>
+  // VeriTomiX has its own site now. Old deep links land on the page that took over their section.
+  var to = { opensource: 'developers.html', cassoulet: 'science.html#cassoulet', scanners: 'science.html#scanners', phantoms: 'science.html#phantoms', pipeline: 'science.html#pipeline', cases: 'science.html#cases', simulation: 'science.html#simulation', timeline: 'science.html#timeline', team: '#team' };
+  location.replace('/veritomix/' + (to[location.hash.slice(1)] || ''));
+</script>
+<meta http-equiv="refresh" content="1;url=/veritomix/">
 </head>
-<body>
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="s-labels" id="labels" aria-hidden="true"></div>
-  <header id="nav" aria-hidden="true"></header>
-  <header class="vx-head" id="vxHead"></header>
-  <main class="vx-main" id="main"></main>
-  <nav class="s-dots" id="dots" hidden></nav>
-  <footer class="vx-foot"><span>VeriTomiX, independent research entity · Sai Kiran Kumar Nalla &amp; Olivier Caselles</span><a href="/">← Sai's portfolio</a></footer>
-  <script type="module" src="/src/page3d/veritomix.js"></script>
-</body>
+<body><p>VeriTomiX has its own site now: <a href="/veritomix/">open VeriTomiX</a>.</p></body>
 </html>

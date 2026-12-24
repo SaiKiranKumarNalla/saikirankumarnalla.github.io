@@ -5,6 +5,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import pubs from '../../content/publications.json';
+import repos from '../../content/repos.json';
 import { BUILDINGS, MENU } from './buildings.js';
 import { PANELS } from './panels.js';
 import { makeBuilding, makeTreeInstances, makeLanterns } from './props.js';
@@ -16,7 +18,7 @@ import { makeKage } from './kageModel.js';
 import { makeSky, makeMoon, makeStars, makeMountains, makeFireflies, makePond, makeBamboo, makeBanner, makeRocks } from './atmosphere.js';
 import { makeSpeech } from './companion.js';
 import { makeEntranceMarkers, MARKER_RADIUS } from './markers.js';
-import { thesisDropdown, wireDropdown } from '../page3d/nav.js';
+import { thesisDropdown, vtxLink, wireDropdown } from '../page3d/nav.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('world');
@@ -274,7 +276,7 @@ MENU.forEach((id) => {
   }
   // Sections without a village panel (Skills) link straight to their page.
   if (!PANELS[id]) {
-    menuEl.insertAdjacentHTML('beforeend', `<a href="/sections/${id}.html">${{ skills: 'Skills', veritomix: 'VeriTomiX' }[id] || id}</a>`);
+    menuEl.insertAdjacentHTML('beforeend', id === 'veritomix' ? vtxLink : `<a href="/sections/${id}.html">${{ skills: 'Skills' }[id] || id}</a>`);
     return;
   }
   const a = document.createElement('a');
@@ -372,6 +374,10 @@ function hideHero() { heroEl.classList.add('gone'); document.body.classList.add(
 let greeted = false;
 $('wViewWork').addEventListener('click', () => { hideHero(); greeted = true; speech.say("Welcome to the village. Click any building, or pick a section from the menu.", clock.elapsedTime, 5000); });
 $('wHome').addEventListener('click', (e) => { e.preventDefault(); closePanel(); heroEl.classList.remove('gone'); document.body.classList.remove('exploring'); });
+// Hero numbers come from the same content files as the pages they link to.
+$('wStatPubs').textContent = pubs.filter((p) => p.status !== 'in-preparation').length;
+$('wStatProj').textContent = repos.length;
+$('wStatActive').textContent = repos.filter((r) => r.state === 'active').length;
 const GREETINGS = [['ようこそ', 'ja'], ['Welcome', 'en'], ['నమస్కారం', 'te'], ['नमस्ते', 'hi'], ['Bonjour', 'fr']];
 let greetIdx = 0;
 // "I am a …": each role fades out and the next one fades in.

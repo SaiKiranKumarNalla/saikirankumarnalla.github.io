@@ -35,7 +35,7 @@ const STOPS = [
     link: { href: '/sections/research.html', label: 'The research, explained →' } },
   { city: 'now', when: '2026 to now', place: 'Toulouse, France', title: 'Independent research and AI work',
     text: 'Founder of the VeriTomiX project, an independent research entity, not a registered company. Alongside it, AI STEM expert work at micro1.',
-    link: { href: '/sections/veritomix.html', label: 'The VeriTomiX project →' } },
+    link: { href: '/veritomix/', label: 'Visit the VeriTomiX site ↗' } },
 ];
 const path = `<ol class="lk-tl ab-path lk-rv-g">${STOPS.map((s) => `<li class="ab-stop"><span class="lk-tl-dot" aria-hidden="true"></span>
   <time>${esc(s.when)} · ${esc(s.place)}</time><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>

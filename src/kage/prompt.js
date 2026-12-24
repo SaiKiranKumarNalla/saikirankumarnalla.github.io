@@ -12,7 +12,7 @@ export const PAGES = {
   masters: ['/sections/masters.html', "Master's thesis"], bachelors: ['/sections/auv.html', "Bachelor's: Black Pearl AUV"],
   projects: ['/sections/projects.html', 'Projects'], publications: ['/sections/publications.html', 'Publications'],
   agentic: ['/sections/builder.html', 'AI Builds'], contact: ['/sections/contact.html', 'Contact'],
-  skills: ['/sections/skills.html', 'Skills & Tools'], veritomix: ['/sections/veritomix.html', 'VeriTomiX'],
+  skills: ['/sections/skills.html', 'Skills & Tools'], veritomix: ['/veritomix/', 'VeriTomiX'],
   game: ['/sections/game.html', 'Kage: the game'], life: ['/sections/life.html', 'Off the Clock'], cv: ['/Assets/Sai_Nalla_CV.pdf', 'CV (PDF)'],
 };
 

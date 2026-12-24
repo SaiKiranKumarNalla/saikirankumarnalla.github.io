@@ -1,20 +1,133 @@
 [
   {
+    "id": "cassoulet",
+    "name": "CASSOULET and VeriTomiX",
+    "kind": "Medical imaging simulator",
+    "years": "2024-2026",
+    "status": "Active, PET core open source",
+    "context": "Started in the PhD at IUCT Oncopole, now the engine of VeriTomiX",
+    "eli5": "A flight simulator for medical scanners: put in a virtual patient, get the image a real scanner would make.",
+    "summary": "CASSOULET is a physics-based imaging simulator that began in the PhD and is now the engine of VeriTomiX. The web platform covers phantom design, lesion design, a hot lab, PET/CT, PET/MR, gamma camera, MRI and CT rooms, eight research scanner models, quality control and AI agents. Its PET core is open source.",
+    "more": {
+      "problem": "Vendor simulators are closed and couldn't insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners used in the thesis.",
+      "approach": [
+        "Core architecture follows PETSTEP; noise-factor count calibration and crystal normalisation inspired by SMART-PET",
+        "Insertion uses the same fractional-mask logic as GE DUETTO; CT simulated in the image domain",
+        "Scanner models of GE Discovery MI 5-ring, GE OMNI Legend 32 cm and Siemens Biograph Vision Quadra, from published NEMA and open data",
+        "Physics v2 adds depth-of-interaction sub-LORs, TOF single-scatter simulation, BSREM/OSEM and DICOM export, running on GPUs"
+      ],
+      "outcome": [
+        "Reproduced heterogeneous-insert trends against physical experiments in the PhD",
+        "More than 150 dated studies in October 2026; multicentre manuscripts in preparation"
+      ]
+    },
+    "stack": [
+      "parallelproj",
+      "PyTomography",
+      "CUDA",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PyTorch"
+    ],
+    "links": [
+      {
+        "label": "Visit the VeriTomiX site",
+        "href": "/veritomix/"
+      },
+      {
+        "label": "GitHub: open-source PET core",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+      },
+      {
+        "label": "Legacy MATLAB version",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim/tree/main/legacy/matlab"
+      }
+    ],
+    "figures": [
+      {
+        "src": "/media/veritomix/product/scanners.webp",
+        "caption": "Scanner models in a 3D room, December 2026 build."
+      },
+      {
+        "src": "/media/veritomix/product/detect.webp",
+        "caption": "Which lesions would a reader find at this dose?"
+      },
+      {
+        "src": "/media/projects/cassoulet-pipeline.webp",
+        "caption": "Simulation pipeline: background and lesion are projected, noise is added, data are mixed and reconstructed."
+      },
+      {
+        "src": "/media/projects/cassoulet-sinograms.webp",
+        "caption": "Simulated sinograms."
+      },
+      {
+        "src": "/media/projects/cassoulet-phantom-slice.webp",
+        "caption": "A simulated slice of the heterogeneous-insert phantom."
+      },
+      {
+        "src": "/media/thesis/s4-phantom-vs-sim.webp",
+        "caption": "The same inserts: physical phantom versus CASSOULET simulation (thesis, chapter 4)."
+      },
+      {
+        "src": "/media/thesis/s4-gini.webp",
+        "caption": "Gini index of heterogeneity: theory, FDG and Ga-68 follow the same trend."
+      }
+    ],
+    "headline": "A web platform where you design the body and the disease, run the scan, and check the image against a known truth.",
+    "brief": {
+      "problem": "Vendor simulators are closed and could not insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners in use.",
+      "built": "A browser platform with a phantom modeller, a lesion designer, scan rooms, analysis and quality control, all sharing one study map. Behind it, a GPU engine models attenuation, scatter, randoms, positron range, depth of interaction and time of flight, then reconstructs with OSEM or BSREM. Studies can be clicked, scripted in Python or asked for in plain words.",
+      "result": "Against a 3D-printed phantom scanned in Toulouse and Haifa, recovery bias was -2.2 to -2.9 %, and 377 of 576 comparisons were statistically equivalent within 10 %. Organ recovery in a CT-derived abdomen was 0.95 to 1.01. The simulator is analytic, not Monte Carlo, and its scanner models are not vendor models."
+    },
+    "stats": [
+      {
+        "value": "8",
+        "label": "research scanner models"
+      },
+      {
+        "value": "39",
+        "label": "worked examples"
+      },
+      {
+        "value": "150+",
+        "label": "dated studies by Oct 2026"
+      }
+    ],
+    "tools": [
+      "MATLAB",
+      "Python",
+      "CUDA",
+      "PyTomography",
+      "parallelproj"
+    ],
+    "domain": "imaging",
+    "cover": "/media/veritomix/product/petct.webp",
+    "cardStat": {
+      "value": "8",
+      "label": "scanner models"
+    },
+    "role": "Designed and wrote the simulator and the platform, then ran the thesis studies with it: cross-validation against 3D-printed porous phantoms on the GE Discovery MI and Omni Legend, and a feasibility study on eight patient-derived lesion geometries.",
+    "team": "PhD at IUCT Oncopole, Université de Toulouse. Related papers with Q. Maronnier, J. A. Kennedy and O. Caselles.",
+    "state": "active",
+    "main": true
+  },
+  {
     "id": "theratrace",
     "name": "TheraTrace",
     "kind": "PET/CT AI evaluation",
     "years": "2026",
-    "status": "Active, benchmark done, reporting in progress",
-    "context": "VeriTomiX project · private repository",
+    "status": "Finished, preprint 2026",
+    "context": "VeriTomiX project · public repository",
     "domain": "imaging",
     "cover": "/media/projects/cover-theratrace.svg",
     "eli5": "Does an AI that outlines tumours on PET scans lead to the same treatment decision as a human expert?",
-    "headline": "A zero-shot test of the autoPET III winner on paired PSMA and FDG PET/CT: do segmentation errors change the treatment decision?",
-    "summary": "Tests a public lesion-segmentation model, without retraining, on 100 men with prostate cancer from an external centre, and checks whether published LuPSMA eligibility criteria (TheraP, VISION, FDG screen) give the same answer on the model's outlines as on the expert's. A rule-grounded, fact-checked report layer is in progress.",
+    "headline": "The autoPET III winner outlines tumours well, but in 34 of 100 patients at least one treatment criterion still changed.",
+    "summary": "Tests a public lesion-segmentation model, without retraining, on 100 men with prostate cancer from an external centre, and checks whether published LuPSMA eligibility criteria (TheraP, VISION, FDG screen) give the same answer on the model's outlines as on the expert's. Even with well-matched outlines, 34 of 100 patients had a changed criterion, and a second AI (MedGemma) did not find those patients better than chance.",
     "brief": {
       "problem": "Segmentation models are judged by Dice, but clinicians care about the decision a scan supports: whether a man with advanced prostate cancer is eligible for LuPSMA therapy.",
-      "built": "A pipeline that runs LesionTracer, the autoPET III winner, with unchanged weights on 100 DEEP-PSMA patients with one PSMA and one FDG PET/CT each. It harmonises lesion borders with the dataset's own SUV rule, finds FDG-positive, PSMA-negative disease, and applies TheraP, VISION and FDG-screen criteria in code. Execution was delegated to Mistral Vibe and reviewed by Claude.",
-      "result": "After harmonisation, Dice rose from 0.75 to 0.94 on FDG and from 0.61 to 0.96 on PSMA, so most of the gap was border convention. Decision agreement with the expert labels was 85 of 100 for VISION, 82 of 100 for TheraP and 76 of 100 for the FDG screen (kappa 0.69, 0.52 and 0.49). Whether the disagreements are clinically wrong still needs review by nuclear medicine physicians."
+      "built": "A pipeline that runs LesionTracer, the autoPET III winner, with unchanged weights on 100 DEEP-PSMA patients with one PSMA and one FDG PET/CT each. It harmonises lesion borders with the dataset's own SUV rule, finds FDG-positive, PSMA-negative disease, and applies TheraP, VISION and FDG-screen criteria in code. A vision-language model, MedGemma, then reviews each case and writes a report. Execution was delegated to Mistral Vibe and reviewed by Claude.",
+      "result": "After harmonisation, median Dice rose from 0.75 to 0.94 on FDG and from 0.61 to 0.96 on PSMA. Even so, 34 of 100 patients had at least one criterion that changed. Agreement with the expert outlines was 85 of 100 for the VISION-like rule, 82 for the TheraP-like rule and 74 for the FDG screen. MedGemma found the changed patients no better than chance, though all 300 criterion results were restated correctly in its reports. The preprint is not peer-reviewed yet."
     },
     "stats": [
       {
@@ -26,13 +139,13 @@
         "label": "PSMA Dice, before and after harmonisation"
       },
       {
-        "value": "85 / 100",
-        "label": "VISION decisions matching the expert"
+        "value": "34 / 100",
+        "label": "patients with a changed criterion"
       }
     ],
     "cardStat": {
-      "value": "100",
-      "label": "patients, external centre"
+      "value": "34 / 100",
+      "label": "patients with a changed criterion"
     },
     "tools": [
       "Python"
@@ -42,10 +155,22 @@
       "nnU-Net",
       "TotalSegmentator",
       "Mistral Vibe",
-      "MedGemma (in progress)"
+      "MedGemma"
     ],
-    "role": "Designed the study, the harmonisation step and the eligibility rules engine. Data are CC BY-NC; the repository is private and no patient images or masks are shown here.",
-    "team": "Sai Kiran Kumar Nalla"
+    "role": "Designed the study, the harmonisation step and the eligibility rules engine, and wrote the preprint. Data are CC BY-NC, so no patient images or masks are shown here.",
+    "team": "Sai Kiran Kumar Nalla",
+    "state": "done",
+    "links": [
+      {
+        "label": "GitHub: TheraTrace",
+        "href": "https://github.com/SaiKiranKumarNalla/TheraTrace"
+      },
+      {
+        "label": "Preprint (PDF)",
+        "href": "https://github.com/SaiKiranKumarNalla/TheraTrace/blob/main/docs/TheraTrace_preprint.pdf"
+      }
+    ],
+    "main": true
   },
   {
     "id": "hemoflow-bench",
@@ -55,7 +180,7 @@
     "status": "Active, corpus complete",
     "context": "VeriTomiX project · open source (MIT)",
     "domain": "fluids",
-    "cover": "/media/projects/cover-hemoflow-bench.svg",
+    "cover": "/media/projects/hemoflow-cover.webp",
     "eli5": "A big library of blood-flow simulations in tiny channels, run on cloud computers.",
     "headline": "A 1,139-run CFD campaign of red-blood-cell suspensions in 13 microfluidic channel shapes, with OpenFOAM and FEniCSx solvers.",
     "summary": "hemoflow simulates 2D red-blood-cell suspensions in microfluidic channels with Newtonian, Bird-Carreau and two-phase Euler-Euler models, plug-in geometries, closures and solver backends.",
@@ -104,7 +229,98 @@
         "label": "Interactive explorer",
         "href": "https://saikirankumarnalla.github.io/hemoflow-bench/"
       }
-    ]
+    ],
+    "state": "active",
+    "figures": [
+      {
+        "src": "/media/projects/hemoflow-velocity.webp",
+        "caption": "Velocity in seven of the channel shapes, Newtonian runs at the median Reynolds number of each family."
+      }
+    ],
+    "main": true
+  },
+  {
+    "id": "psadecide",
+    "name": "PSADecide",
+    "kind": "Prostate MRI and AI",
+    "years": "2026",
+    "status": "Active, manuscript in progress",
+    "state": "active",
+    "context": "VeriTomiX project · private repository",
+    "domain": "imaging",
+    "cover": "/media/projects/cover-psadecide.svg",
+    "eli5": "Does the way we measure the prostate change who gets a biopsy?",
+    "headline": "A few millilitres of volume error can move a man across the biopsy threshold, so the model also says when it is unsure.",
+    "summary": "Compares four segmentation models for prostate volume on MRI and follows the error into PSA density, the number guidelines use when the MRI is unclear. The output is biopsy, no biopsy or uncertain, with a calibrated interval.",
+    "brief": {
+      "problem": "PSA density is the PSA level divided by prostate volume, and 0.15 ng/mL/cc is a common biopsy threshold. Volume is usually estimated by hand with an ellipsoid formula, so a small error can change the decision.",
+      "built": "A training and evaluation pipeline for U-Net, SegResNet, SwinUNETR and nnU-Net on the public PI-CAI data, with an external check on Prostate158, conformal intervals for PSA density and a decision audit per patient.",
+      "result": "On 150 PI-CAI test cases, Dice was 0.93 to 0.95 and the absolute volume error about 2 mL. The decision audit is being written up and is not published yet."
+    },
+    "stats": [
+      {
+        "value": "4",
+        "label": "segmentation models compared"
+      },
+      {
+        "value": "0.93 to 0.95",
+        "label": "Dice, 150 test cases"
+      },
+      {
+        "value": "~2 mL",
+        "label": "absolute volume error"
+      }
+    ],
+    "cardStat": {
+      "value": "~2 mL",
+      "label": "volume error"
+    },
+    "tools": [
+      "Python"
+    ],
+    "stack": [
+      "PyTorch",
+      "MONAI",
+      "nnU-Net",
+      "Conformal prediction"
+    ],
+    "role": "Designed the study and the pipeline. Research use only, not a medical device.",
+    "team": "Sai Kiran Kumar Nalla",
+    "main": true
+  },
+  {
+    "id": "agent-harness",
+    "name": "Sandboxed AI-agent harness",
+    "kind": "AI evaluation",
+    "years": "2026",
+    "status": "Active, benchmarking in progress",
+    "context": "VeriTomiX project",
+    "domain": "ai",
+    "cover": "/media/projects/cover-agent-harness.svg",
+    "eli5": "A safe testing room where different AI models and coding agents do the same job, and every step is logged.",
+    "headline": "AI agents run complete imaging studies in a sandbox, and are checked against answers they never see.",
+    "summary": "A harness that runs AI models and coding agents in a sandbox, so their work can be compared and reviewed, with traceable logs of every step.",
+    "brief": {
+      "problem": "AI models and coding agents are hard to compare fairly when each one runs in a different setup and leaves no record.",
+      "built": "A sandboxed harness that benchmarks and orchestrates Mistral, DeepSeek, Claude Code and Codex, with human review and traceable logs. It sits in the VeriTomiX project next to hemoflow-bench and TheraTrace.",
+      "result": "Three agents (Mistral Large, Claude Sonnet and DeepSeek Flash) reproduced the identical phantom scan. Repeated runs with pass rates are in progress, so no ranking is published."
+    },
+    "stack": [
+      "Mistral",
+      "DeepSeek",
+      "Claude Code",
+      "Codex",
+      "Sandbox"
+    ],
+    "role": "Built and runs the harness as part of the VeriTomiX project.",
+    "team": "Sai Kiran Kumar Nalla",
+    "links": [
+      {
+        "label": "Harness on GitHub (cassoulet-sim)",
+        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+      }
+    ],
+    "state": "active"
   },
   {
     "id": "auv-hull-surrogate",
@@ -114,7 +330,7 @@
     "status": "Active, personal project",
     "context": "Personal project",
     "domain": "fluids",
-    "cover": "/media/projects/cover-auv-hull-surrogate.svg",
+    "cover": "/media/projects/auv-cover.webp",
     "eli5": "Can an AI model replace slow flow simulations when designing the hull of an underwater robot?",
     "headline": "An automated OpenFOAM pipeline, 6-DOF vehicle dynamics and a fair benchmark of physics-AI models on the data it produces.",
     "summary": "An automated OpenFOAM CFD pipeline with gates at every stage, a Fossen 6-DOF simulator validated on REMUS 100, and a benchmark of neural-network surrogates. PINN surrogates: tried, not complete (in progress).",
@@ -158,6 +374,13 @@
       {
         "label": "GitHub: auv-hull-surrogate",
         "href": "https://github.com/SaiKiranKumarNalla/auv-hull-surrogate"
+      }
+    ],
+    "state": "active",
+    "figures": [
+      {
+        "src": "/media/projects/auv-hulls.webp",
+        "caption": "Eight of the hull designs, from torpedo shapes to fish-like bodies."
       }
     ]
   },
@@ -204,136 +427,8 @@
       "DINOv3"
     ],
     "role": "Built the ladder, the training loop and the evaluation scripts. Built with Mistral Vibe. No public repository.",
-    "team": "Sai Kiran Kumar Nalla"
-  },
-  {
-    "id": "agent-harness",
-    "name": "Sandboxed AI-agent harness",
-    "kind": "AI evaluation",
-    "years": "2026",
-    "status": "Active",
-    "context": "VeriTomiX project",
-    "domain": "ai",
-    "cover": "/media/projects/cover-agent-harness.svg",
-    "eli5": "A safe testing room where different AI models and coding agents do the same job, and every step is logged.",
-    "headline": "Benchmarks and orchestrates Mistral, DeepSeek, Claude Code and Codex in a sandbox, with review and traceable logs.",
-    "summary": "A harness that runs AI models and coding agents in a sandbox, so their work can be compared and reviewed, with traceable logs of every step.",
-    "brief": {
-      "problem": "AI models and coding agents are hard to compare fairly when each one runs in a different setup and leaves no record.",
-      "built": "A sandboxed harness that benchmarks and orchestrates Mistral, DeepSeek, Claude Code and Codex, with human review and traceable logs. It sits in the VeriTomiX project next to hemoflow-bench and TheraTrace.",
-      "result": "No numbers are published for this harness."
-    },
-    "stack": [
-      "Mistral",
-      "DeepSeek",
-      "Claude Code",
-      "Codex",
-      "Sandbox"
-    ],
-    "role": "Built and runs the harness as part of the VeriTomiX project.",
-    "team": "Sai Kiran Kumar Nalla"
-  },
-  {
-    "id": "cassoulet",
-    "name": "CASSOULET PET Suite",
-    "kind": "PET/CT simulator",
-    "years": "2024-2026",
-    "status": "Active, open source",
-    "context": "PhD · IUCT Oncopole",
-    "eli5": "A flight simulator for PET scanners: put in a virtual patient, get the image a real scanner would make.",
-    "summary": "Compositional Anthropomorphic Spatial Synthesizer for ground-truth Lesion Export: an analytical PET/CT simulator that inserts uniform, heterogeneous and patient-shaped lesions into phantom or patient data on modern scanners.",
-    "more": {
-      "problem": "Vendor simulators are closed and couldn't insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners used in the thesis.",
-      "approach": [
-        "Core architecture follows PETSTEP; noise-factor count calibration and crystal normalisation inspired by SMART-PET",
-        "Insertion uses the same fractional-mask logic as GE DUETTO; CT simulated in the image domain",
-        "Scanner models of GE Discovery MI 5-ring, GE OMNI Legend 32 cm and Siemens Biograph Vision Quadra, from published NEMA and open data",
-        "Physics v2 adds depth-of-interaction sub-LORs, TOF single-scatter simulation, BSREM/OSEM and DICOM export, running on GPUs"
-      ],
-      "outcome": [
-        "Reproduced heterogeneous-insert trends against physical experiments in the PhD",
-        "More than 150 dated studies in October 2026; multicentre manuscripts in preparation"
-      ]
-    },
-    "stack": [
-      "MATLAB",
-      "Python",
-      "parallelproj",
-      "PyTomography",
-      "CUDA"
-    ],
-    "links": [
-      {
-        "label": "Full story: VeriTomiX validation",
-        "href": "/sections/veritomix.html"
-      },
-      {
-        "label": "Open-source Python package on GitHub",
-        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
-      },
-      {
-        "label": "CASSOULET website",
-        "status": "soon"
-      },
-      {
-        "label": "Legacy MATLAB version on GitHub",
-        "status": "soon",
-        "href": "https://github.com/SaiKiranKumarNalla/cassoulet-sim/tree/main/legacy/matlab"
-      }
-    ],
-    "figures": [
-      {
-        "src": "/media/projects/cassoulet-pipeline.webp",
-        "caption": "Simulation pipeline: background and lesion are projected, noise is added, data are mixed and reconstructed."
-      },
-      {
-        "src": "/media/projects/cassoulet-sinograms.webp",
-        "caption": "Simulated sinograms."
-      },
-      {
-        "src": "/media/projects/cassoulet-phantom-slice.webp",
-        "caption": "A simulated slice of the heterogeneous-insert phantom."
-      },
-      {
-        "src": "/media/thesis/s4-phantom-vs-sim.webp",
-        "caption": "The same inserts: physical phantom versus CASSOULET simulation (thesis, chapter 4)."
-      },
-      {
-        "src": "/media/thesis/s4-gini.webp",
-        "caption": "Gini index of heterogeneity: theory, FDG and Ga-68 follow the same trend."
-      }
-    ],
-    "headline": "An analytical PET/CT simulator that inserts uniform, heterogeneous and patient-shaped lesions into phantom or patient data, modelled on three current clinical scanners.",
-    "brief": {
-      "problem": "Vendor simulators are closed and could not insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners in use.",
-      "built": "Two connected modules. A design module builds the lesion truth object (draw or import a mask, upsample it to sub-voxels, split rim, core and hotspots, assign uptake or time-activity curves, export to simulation or an STL for printing). A GPU simulator projects background and lesion separately, adds calibrated noise, mixes the data and reconstructs it (BSREM/OSEM) with DICOM export, for the GE Discovery MI, GE OMNI Legend and Siemens Biograph Vision Quadra.",
-      "result": "Reproduced the heterogeneous-insert trends measured in physical experiments, with similar CoV and Gini-index trends across nine configurations. On eight patient-derived lesion geometries the simulated and printed-phantom results were broadly similar, with one outlier. More than 150 dated studies by October 2026; multicentre manuscripts in preparation."
-    },
-    "stats": [
-      {
-        "value": "3",
-        "label": "scanner models"
-      },
-      {
-        "value": "150+",
-        "label": "dated studies, Oct 2026"
-      }
-    ],
-    "tools": [
-      "MATLAB",
-      "Python",
-      "CUDA",
-      "PyTomography",
-      "parallelproj"
-    ],
-    "domain": "imaging",
-    "cover": "/media/projects/cassoulet-phantom-slice.webp",
-    "cardStat": {
-      "value": "150+",
-      "label": "dated studies"
-    },
-    "role": "Designed and wrote the simulator, then ran the thesis studies with it: cross-validation against 3D-printed porous phantoms on the GE Discovery MI and OMNI Legend, and a feasibility study on eight patient-derived lesion geometries.",
-    "team": "PhD at IUCT Oncopole, Université de Toulouse. Related papers with Q. Maronnier, J. A. Kennedy and O. Caselles."
+    "team": "Sai Kiran Kumar Nalla",
+    "state": "active"
   },
   {
     "id": "mupet",
@@ -353,10 +448,6 @@
       {
         "label": "Preprint on medRxiv",
         "href": "https://www.medrxiv.org/content/10.1101/2025.07.31.25332512v2"
-      },
-      {
-        "label": "GitHub release",
-        "status": "soon"
       }
     ],
     "headline": "Synthetic PET images with a known ground truth, generated from tracer-transport physics in about 15 minutes and checked against real scanner acquisitions.",
@@ -400,7 +491,8 @@
       }
     ],
     "role": "First and corresponding author. The preprint compares MuPET images with experimental PET acquisitions of a 3D-printed phantom and with a conventional synthetic lesion insertion pipeline.",
-    "team": "Nalla, Maronnier, Kennedy, Uppapalli, Caselles. IUCT and Oncopole Toulouse, Rambam Health Care Campus and Technion (Haifa), Mahindra University, Tachyons SAS."
+    "team": "Nalla, Maronnier, Kennedy, Uppapalli, Caselles. IUCT and Oncopole Toulouse, Rambam Health Care Campus and Technion (Haifa), Mahindra University, Tachyons SAS.",
+    "state": "done"
   },
   {
     "id": "ppvi",
@@ -461,7 +553,8 @@
         "value": "4-6 min",
         "label": "set-up of the commercial bench used as benchmark"
       }
-    ]
+    ],
+    "state": "done"
   },
   {
     "id": "ladhyx",
@@ -501,7 +594,8 @@
     "domain": "fluids",
     "cover": "/media/projects/cover-ladhyx.svg",
     "role": "Wrote MATLAB analysis scripts (the gel-detection and interface-displacement scripts carry his author header): image pre-processing, microgel detection, semi-automated length and interface measurements. The elasticity and resistance script builds on PIVlab.",
-    "team": "Research internship, LadHyX, École Polytechnique (2022)."
+    "team": "Research internship, LadHyX, École Polytechnique (2022).",
+    "state": "done"
   },
   {
     "id": "electrodes",
@@ -572,7 +666,8 @@
         "src": "/media/projects/electrodes/fig-composite.webp",
         "caption": "Composite electrodes: PDMS with PEDOT:PSS or silver ink."
       }
-    ]
+    ],
+    "state": "done"
   },
   {
     "id": "rbc",
@@ -639,7 +734,8 @@
         "src": "/media/projects/rbc/fig-why-rbc.webp",
         "caption": "Why red blood cells as carriers: surface area, circulation time, availability, natural carriers."
       }
-    ]
+    ],
+    "state": "done"
   },
   {
     "id": "carotid",
@@ -691,6 +787,7 @@
         "src": "/media/projects/carotid/fig-pressure-bubble.webp",
         "caption": "Pressure field with the bubble, and cross-sections."
       }
-    ]
+    ],
+    "state": "done"
   }
 ]

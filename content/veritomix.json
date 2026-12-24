@@ -40,24 +40,6 @@
     "expansion": "Compositional Anthropomorphic Spatial Synthesizer for ground-truth Lesion Export and Tomography",
     "motto": "Design known PET lesion truth. Simulate digitally. Validate physically.",
     "lede": "CASSOULET is the simulation engine inside VeriTomiX. It creates lesions with known geometry, activity, heterogeneity and time behaviour, and the same truth object can be tested digitally in simulated PET or physically as a 3D-printed phantom insert.",
-    "modules": [
-      {
-        "name": "Designer",
-        "text": "Lesion masks, heterogeneity maps and reusable STL truth objects."
-      },
-      {
-        "name": "Modeller",
-        "text": "Printable inserts and geometry, plus the MuPET multiphysics route."
-      },
-      {
-        "name": "Simulator",
-        "text": "3D PET experiments: projection, noise and reconstruction, static or dynamic."
-      },
-      {
-        "name": "Analyser",
-        "text": "Measures every output against the truth it came from."
-      }
-    ],
     "physics": [
       "DICOM in: a CT gives the anatomy and the 511 keV attenuation map; PET headers give dose, timing, prompts and delays",
       "Depth of interaction (3 × 3 sub-LORs), F-18 positron range, 0.5° photon non-collinearity and residual detector blur",
@@ -87,25 +69,6 @@
       "Mixed response",
       "Printable"
     ],
-    "session": "One session map links the four modules, so every result keeps its lineage: which truth, which settings, which outputs.",
-    "app": [
-      {
-        "src": "/media/veritomix/py-startup.webp",
-        "caption": "Desktop app start screen: new or recent CASSOULET sessions."
-      },
-      {
-        "src": "/media/veritomix/py-session-map.webp",
-        "caption": "Session map: Design, Modeller, Simulation and Analysis sessions linked into one experiment."
-      },
-      {
-        "src": "/media/veritomix/app-modeller-gyroid.webp",
-        "caption": "Modeller: a sphere lesion filled with a gyroid lattice (6 mm pores, 1 mm struts) for 3D printing."
-      },
-      {
-        "src": "/media/veritomix/lesions-in-liver.webp",
-        "caption": "Lesion models of different contrasts placed in a liver geometry."
-      }
-    ],
     "mupet": {
       "text": "MuPET (Multiphysics PET) combines computational mass-transport physics with image-domain PET noise modelling. It gives CASSOULET a fast image-level route for phantom and lesion studies, next to the projection-domain simulator.",
       "figs": [
@@ -119,61 +82,7 @@
         }
       ]
     },
-    "ai": "Built with AI-assisted coding for interface work and migration, with core algorithms, scientific assumptions and data handling checked by hand and through tests. The original MATLAB version was written manually.",
-    "whatsNew": {
-      "title": "What's new in the desktop app",
-      "lede": "The Python rebuild now runs the whole digital test inside one Simulator workbench, with an editing toolkit for masks and a CAD workbench for printable inserts. Status: work in progress, July 2026.",
-      "items": [
-        {
-          "kicker": "Simulator",
-          "name": "One workbench, eight linked steps",
-          "text": "Session and images, CT registration, lesion insertion, scanner and protocol, forward projection, dynamic TAC, outputs and QA, all kept in one session.",
-          "fig": {
-            "src": "/media/veritomix/cass-sim-workbench.webp",
-            "caption": "Simulator workbench: the linked steps, the session inputs tree and the lesion-insertion protocol panel (image views left out)."
-          }
-        },
-        {
-          "kicker": "Simulator",
-          "name": "CT registration",
-          "text": "A CT is registered onto the PET reference grid, giving the registered CT and the attenuation (μ-map) input for the projection."
-        },
-        {
-          "kicker": "Simulator",
-          "name": "Hybrid lesion insertion",
-          "text": "Lesions from files, design masks, STL assets, modeller meshes or generated shapes; uniform, textured, speckled or spiculated patterns; activity set by SUV target, contrast or a time-activity curve; placed at the crosshair, several per image."
-        },
-        {
-          "kicker": "Simulator",
-          "name": "Forward projection and noise",
-          "text": "Projection with attenuation, scatter, randoms and normalisation, then Poisson noise with a noise factor and seed; every intermediate sinogram can be inspected, with a bed plan for multi-bed coverage."
-        },
-        {
-          "kicker": "Simulator",
-          "name": "Reconstruction and outputs",
-          "text": "OSEM reconstruction with iterations and subsets, run in the background on the projection bundle; outputs and QA stay attached to the session, static or frame by frame for dynamic studies."
-        },
-        {
-          "kicker": "Designer",
-          "name": "Mask editor toolkit",
-          "text": "Slicer-style editing on the slice views: paint, erase, spline, scissors, flood fill, shape drawing, boolean operations, grow and shrink, smoothing, split labels, crop and resample, with layers, per-layer 3D opacity and maximised views."
-        },
-        {
-          "kicker": "Modeller",
-          "name": "CAD workbench",
-          "text": "Sketch, extrude, fillet, chamfer and boolean steps on a feature timeline, primitives and construction planes, porous lattice infill, several display modes and export to STL, STEP, OBJ or IGES.",
-          "fig": {
-            "src": "/media/veritomix/cass-modeller-cad.webp",
-            "caption": "Modeller test render: a sketch on the XY plane extruded into a body, with the feature timeline below."
-          }
-        },
-        {
-          "kicker": "Analyser",
-          "name": "Analyser workbench",
-          "text": "A first Analyser window: simulation outputs and ground-truth masks as data nodes, compare and metrics tools, and generated reports. Early stage."
-        }
-      ]
-    }
+    "ai": "Built with AI-assisted coding for interface work and migration, with core algorithms, scientific assumptions and data handling checked by hand and through tests. The original MATLAB version was written manually."
   },
   "pipeline": {
     "title": "From phantom to evaluation dataset",
@@ -607,6 +516,16 @@
         }
       },
       {
+        "date": "Dec 2026",
+        "tool": "gpu",
+        "name": "The web platform",
+        "text": "CASSOULET becomes one web platform: Modeller, Designer, hot lab, scan rooms, quality control, eight research scanner models, 39 worked examples and AI agents. The PET core is open source.",
+        "img": {
+          "src": "/media/veritomix/product/scanners.webp",
+          "caption": "Scanners and rooms in the current build, December 2026."
+        }
+      },
+      {
         "date": "Next",
         "tool": "next",
         "name": "A shared library, then digital twins",
@@ -655,15 +574,11 @@
   "nav": [
     [
       "mission",
-      "Mission"
+      "Why"
     ],
     [
       "cassoulet",
-      "CASSOULET"
-    ],
-    [
-      "opensource",
-      "Open source"
+      "Engine"
     ],
     [
       "scanners",
@@ -680,107 +595,96 @@
     [
       "timeline",
       "Timeline"
-    ],
-    [
-      "team",
-      "Team"
     ]
   ],
   "footer": "VeriTomiX, independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
   "openSource": {
-    "kicker": "Open source",
-    "title": "CASSOULET is open source",
-    "lede": "The PET simulation core of CASSOULET is released as a Python package, designed during the PhD at IUCT Oncopole / Université de Toulouse. It is free to use, change and cite under Apache 2.0.",
     "repo": "https://github.com/SaiKiranKumarNalla/cassoulet-sim",
-    "points": [
-      "3D PET physics: depth of interaction, positron range, non-collinearity, TOF, TOF single scatter, randoms and Poisson noise",
-      "2D, 2.5D and 3D acquisitions; OSEM and BSREM reconstruction on any grid (for example 256 or 384)",
-      "Lesion preparation and insertion: analytic, cold-core, crescent and mask-based textured lesions, into phantoms or your own NIfTI data",
-      "Runs on NumPy, CuPy or PyTorch; a GPU is recommended",
-      "Optional CT simulator; the legacy MATLAB version will be published in the same repository",
-      "Reproduces an archived phantom validation scan bit for bit on GPU"
-    ],
-    "tags": [
-      "Python",
-      "GPU",
-      "PyTorch",
-      "CuPy",
-      "Apache 2.0",
-      "NIfTI"
-    ],
     "terminal": [
       {
         "name": "Install",
         "lines": [
           [
             "$",
-            "git clone https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+            "git clone https://github.com/SaiKiranKumarNalla/cassoulet-sim.git"
           ],
           [
             "$",
-            "cd cassoulet-sim && conda env create -f environment-torch.yml"
+            "cd cassoulet-sim"
           ],
+          [
+            "$",
+            "conda env create -f environment.yml"
+          ],
+          [
+            "$",
+            "conda activate cassoulet-pet"
+          ],
+          [
+            "$",
+            "pip install -e ."
+          ]
+        ]
+      },
+      {
+        "name": "First scan",
+        "lines": [
+          [
+            "$",
+            "python examples/00_quickstart.py"
+          ],
+          [
+            "",
+            "sphere  10.0 mm   recovery 0.29"
+          ],
+          [
+            "",
+            "sphere  13.0 mm   recovery 0.36"
+          ],
+          [
+            "",
+            "sphere  17.0 mm   recovery 0.44"
+          ],
+          [
+            "",
+            "sphere  22.0 mm   recovery 0.60"
+          ],
+          [
+            "",
+            "sphere  28.0 mm   recovery 0.73"
+          ],
+          [
+            "",
+            "sphere  37.0 mm   recovery 0.89"
+          ],
+          [
+            "",
+            "done in 135 s on cuda"
+          ]
+        ]
+      },
+      {
+        "name": "Command line",
+        "lines": [
           [
             "$",
             "cassoulet-pet info"
           ],
           [
-            "",
-            "dmi_5r           45 rows x 544 crystals, AFOV 250 mm, TOF yes"
+            "$",
+            "cassoulet-pet simulate --phantom iec --scanner dmi_5r \\"
           ],
           [
             "",
-            "omni_legend_32   72 rows x 528 crystals, AFOV 320 mm, TOF no"
-          ]
-        ]
-      },
-      {
-        "name": "Simulate",
-        "lines": [
+            "    --recon bsrem --beta 20 --device torch"
+          ],
           [
             "$",
-            "cassoulet-pet simulate --phantom iec --scanner omni_legend_32 \\"
+            "cassoulet-pet scan --activity activity.nii.gz --mu mu.nii.gz \\"
           ],
           [
             "",
-            "    --mode 3d --recon bsrem --beta 20 --duration 120 --device torch"
-          ],
-          [
-            "",
-            "omni_legend_32, 3d, 1,000,000 LORs, grid (128, 128, 60), torch-cuda"
-          ],
-          [
-            "",
-            "simulated trues + scatter + randoms, Poisson noise"
-          ],
-          [
-            "",
-            "saved run1/truth.nii.gz  run1/bsrem.nii.gz  run1/report.json"
-          ]
-        ]
-      },
-      {
-        "name": "Python",
-        "lines": [
-          [
-            ">>>",
-            "import cassoulet_pet as cp3"
-          ],
-          [
-            ">>>",
-            "act, mu, origin, spheres = cp3.iec_like()"
-          ],
-          [
-            ">>>",
-            "setup = cp3.build_system(\"dmi_5r\", act.shape, (4, 4, 4), origin, device=\"torch\")"
-          ],
-          [
-            ">>>",
-            "img, scan = cp3.simulate_and_reconstruct(setup, act, mu, cp3.CountBudget(1e8, 2e7, 0.3))"
-          ],
-          [
-            ">>>",
-            "cp3.save_nifti(\"bsrem.nii.gz\", img, origin, (4, 4, 4))"
+            "    --save-scan --out run"
           ]
         ]
       }

@@ -37,13 +37,29 @@ const allTools = (() => {
 })();
 
 // ── Grid view
-const card = (r) => `<a class="pj-card" href="#${esc(r.id)}" data-id="${esc(r.id)}" data-domain="${r.domain}" data-tools="${esc((r.tools || []).join('|'))}">
+const isActive = (r) => r.state === 'active';
+const status = (r) => `<span class="pj-state${isActive(r) ? ' on' : ''}"><i aria-hidden="true"></i>${isActive(r) ? 'Active' : 'Finished'}</span>`;
+const data = (r) => `data-id="${esc(r.id)}" data-domain="${r.domain}" data-tools="${esc((r.tools || []).join('|'))}"`;
+const isExt = (h) => /^https?:/.test(h) || h.startsWith('/veritomix');
+
+// Main projects: wide rows with a large image. The title link covers the row; repo links sit above it.
+const mainRow = (r) => `<article class="pj-item pj-main" ${data(r)}>
+  <div class="pj-main-img"><img src="${esc(r.cover)}" alt="" width="800" height="500"></div>
+  <div class="pj-main-text">
+    <p class="pj-main-top">${status(r)}<span>${esc(r.years)}</span><span class="pj-dom">${icon(r.domain)}${DOMAINS[r.domain].label}</span></p>
+    <h3><a href="#${esc(r.id)}">${esc(r.name)}</a></h3>
+    <p class="pj-main-hl">${esc(r.headline || r.eli5)}</p>
+    <dl class="pj-main-stats">${(r.stats || []).slice(0, 3).map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>
+    <p class="pj-main-links"><span class="pj-open">Problem, build and result <span aria-hidden="true">→</span></span>${(r.links || []).filter((l) => l.href).slice(0, 2).map((l) => `<a href="${esc(l.href)}"${isExt(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('')}</p>
+  </div></article>`;
+
+const card = (r) => `<a class="pj-item pj-card" href="#${esc(r.id)}" ${data(r)}>
   <span class="pj-cover"><img src="${esc(r.cover)}" alt="" width="800" height="500" loading="lazy">
     <span class="pj-badge">${icon(r.domain)}${DOMAINS[r.domain].label}</span>
     ${r.cardStat ? `<span class="pj-key"><b>${esc(r.cardStat.value)}</b><span>${esc(r.cardStat.label)}</span></span>` : ''}
   </span>
   <span class="pj-card-body">
-    <span class="pj-meta">${esc(r.kind)} · ${esc(r.years)}${r.status ? ` · ${esc(r.status)}` : ''}</span>
+    <span class="pj-meta">${status(r)}<span>${esc(r.kind)} · ${esc(r.years)}</span></span>
     <h3>${esc(r.name)}</h3>
     <p>${esc(r.headline || r.eli5)}</p>
     ${toolIcons(r)}
@@ -52,8 +68,9 @@ const card = (r) => `<a class="pj-card" href="#${esc(r.id)}" data-id="${esc(r.id
 
 const foot = '<footer class="pj-foot"><span>© 2026 Sai Kiran Kumar Nalla</span><a href="/">Back to the village</a></footer>';
 const gridHTML = () => `<div class="pj-wrap">
-  <header class="pj-head"><p class="s-kicker">Projects &amp; repos</p><h1>Things I've built</h1>
-  <p class="pj-lede">TheraTrace, hemoflow-bench, an AI-agent harness, PET/CT simulation, cardiovascular CFD, a surgical bench and wearable electrodes. Open one for the problem, what I built and the result.</p></header>
+  <header class="pj-head"><div><p class="s-kicker">Projects &amp; repos</p><h1>Things I've built</h1>
+  <p class="pj-lede">Simulators, AI evaluations, flow solvers and hardware. Open one for the problem, what I built and the result.</p></div>
+  <dl class="pj-sum">${[[repos.length, 'projects'], [repos.filter(isActive).length, 'active now'], [Object.keys(DOMAINS).length, 'disciplines'], [repos.filter((r) => (r.links || []).some((l) => /^https:\/\/github\.com/.test(l.href || ''))).length, 'with public code']].map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></header>
   <div class="pj-filters" role="group" aria-label="Filter projects">
     <div class="pj-chiprow" data-group="domain"><span class="pj-flabel">Domain</span>
       <button class="pj-chip on" data-val="">All</button>${Object.entries(DOMAINS).map(([k, d]) => `<button class="pj-chip" data-val="${k}" data-domain="${k}">${icon(k)}${d.label}</button>`).join('')}</div>
@@ -61,16 +78,18 @@ const gridHTML = () => `<div class="pj-wrap">
       <button class="pj-chip on" data-val="">Any</button>${allTools.map((t) => `<button class="pj-chip" data-val="${esc(t)}"><span class="pj-logo" aria-hidden="true">${toolMark(t)}</span>${esc(t)}</button>`).join('')}</div>
     <p class="pj-count" id="pjCount" aria-live="polite"></p>
   </div>
-  <div class="pj-grid" id="pjGrid">${repos.map(card).join('')}</div>
+  <section class="pj-block"><h2>Main projects</h2><div class="pj-mains">${repos.filter((r) => r.main).map(mainRow).join('')}</div></section>
+  <section class="pj-block"><h2>More projects</h2><div class="pj-grid" id="pjGrid">${repos.filter((r) => !r.main).map(card).join('')}</div></section>
   <p class="pj-empty" id="pjEmpty" hidden>No project matches both filters.</p>
   <p class="pj-note">AI agent systems live on the <a href="/sections/builder.html">AI Builds</a> page.</p>
   ${foot}</div>`;
 
 // ── Detail view
-const fmtLink = (l) => {
+const HAS_3D = new Set(['cassoulet', 'mupet', 'ppvi', 'ladhyx', 'electrodes', 'rbc', 'carotid']);
+const fmtLink = (l, r) => {
   if (!l.href) return `<span class="pj-link soon">${esc(l.label)} · coming soon</span>`;
-  const ext = /^https?:/.test(l.href);
-  return `<a class="pj-link${ext ? '' : ' primary'}" href="${esc(l.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} <span aria-hidden="true">${ext ? '↗' : '→'}</span></a>`;
+  const ext = isExt(l.href);
+  return `<a class="pj-link${l === r.links[0] ? ' primary' : ''}" href="${esc(l.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} <span aria-hidden="true">${ext ? '↗' : '→'}</span></a>`;
 };
 const imagesOf = (r) => [{ src: r.cover, caption: r.name }, ...(r.figures || []).filter((f) => f.src !== r.cover)];
 const para = (t) => String(t).split(/\n\s*\n/).map((x) => `<p>${esc(x.trim())}</p>`).join('');
@@ -95,13 +114,13 @@ function detailHTML(r, mode) {
         <p class="pj-hl">${esc(r.headline || r.eli5)}</p>
         ${r.team ? `<p class="pj-team"><b>Team</b> ${esc(r.team)}</p>` : ''}
         ${r.stats?.length ? `<div class="pj-stats">${r.stats.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>` : ''}
-        ${r.links?.length ? `<div class="pj-links">${r.links.map(fmtLink).join('')}</div>` : ''}
+        ${r.links?.length ? `<div class="pj-links">${r.links.map((l) => fmtLink(l, r)).join('')}</div>` : ''}
       </div>
       <div class="pj-hero-media">
-        <div class="pj-tabs" role="tablist" aria-label="Project visual">
+        ${HAS_3D.has(r.id) ? `<div class="pj-tabs" role="tablist" aria-label="Project visual">
           <button role="tab" data-mode="fig" aria-selected="${mode === 'fig'}">Figure</button>
           <button role="tab" data-mode="3d" aria-selected="${mode === '3d'}">3D explainer</button>
-        </div>
+        </div>` : ''}
         <button class="pj-hero-img" data-lb="0" aria-label="Enlarge image"><img src="${esc(r.cover)}" alt="${esc(r.name)}" width="800" height="500"></button>
         <div class="pj-stage" id="pjStage" role="img" aria-label="Animated 3D explainer of ${esc(r.name)}"></div>
       </div>
@@ -147,11 +166,12 @@ lb.addEventListener('click', (e) => {
 const filt = { domain: '', tool: '' };
 function applyFilters(animate = true) {
   let n = 0;
-  gridView.querySelectorAll('.pj-card').forEach((c) => {
+  gridView.querySelectorAll('.pj-item').forEach((c) => {
     const ok = (!filt.domain || c.dataset.domain === filt.domain) && (!filt.tool || c.dataset.tools.split('|').includes(filt.tool));
     c.hidden = !ok;
     if (ok) { n += 1; if (animate) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } }
   });
+  gridView.querySelectorAll('.pj-block').forEach((b) => { b.hidden = !b.querySelector('.pj-item:not([hidden])'); });
   document.getElementById('pjCount').textContent = `Showing ${n} of ${repos.length} projects`;
   document.getElementById('pjEmpty').hidden = n > 0;
 }
@@ -203,13 +223,15 @@ function route() {
     detailView.classList.remove('is-in');
     swapTimer = setTimeout(() => { detailView.hidden = true; }, quick ? 0 : 260);
     if (quick) detailView.hidden = true;
-    if (view === 'detail' && was) gridView.querySelector(`[data-id="${was}"]`)?.focus({ preventScroll: true });
+    if (view === 'detail' && was) gridView.querySelector(`a[data-id="${was}"],[data-id="${was}"] h3 a`)?.focus({ preventScroll: true });
     view = 'grid';
   }
-  setMode(mode);
+  showMode(startMode());
 }
-function setMode(m) {
-  mode = m;
+// Main projects open on their real figure; the others open on the 3D explainer where there is one.
+const startMode = () => (byId[current]?.main || !HAS_3D.has(current) ? 'fig' : mode);
+function setMode(m) { mode = m; showMode(m); }
+function showMode(m) {
   detailView.dataset.mode = m;
   detailView.querySelectorAll('.pj-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
 }
@@ -380,7 +402,7 @@ runPage({
     Object.values(explainers).forEach((ex) => { ex.base = ex.g.scale.x; });
 
     // The page starts on the 3D explainer where the machine can afford it.
-    if (!lowPower && !reduceMotion && !isNarrow()) { mode = '3d'; if (view === 'detail') setMode('3d'); }
+    if (!lowPower && !reduceMotion && !isNarrow()) { mode = '3d'; if (view === 'detail') showMode(startMode()); }
 
     const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = V(0, 0, 0);
     const DIST = 13;
@@ -395,7 +417,7 @@ runPage({
         if (wantLow !== lowRes) { lowRes = wantLow; renderer.setPixelRatio(wantLow ? 0.25 : baseRatio); }
         camera.position.set(0, 0, DIST); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
         const el = document.getElementById('pjStage');
-        let live = view === 'detail' && mode === '3d' && !isNarrow() && el;
+        let live = view === 'detail' && detailView.dataset.mode === '3d' && !isNarrow() && el;
         if (live) {
           const rc = el.getBoundingClientRect();
           live = rc.width > 40 && rc.height > 40 && rc.bottom > 0 && rc.top < innerHeight;

@@ -24,6 +24,7 @@ import { SCANNERS, buildScanner } from './veritomix-scanners.js';
 import { loadAbdominalPhantom, buildNema } from './veritomix-phantom.js';
 import { initUI } from './veritomix-ui.js';
 import './veritomix.css';
+import '../veritomix/site.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const list = (a, cls = 'vx-list') => `<ul class="${cls}">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -32,12 +33,6 @@ const chips = (a) => `<div class="vx-chips">${a.map((x) => `<span>${esc(x)}</spa
 const zoom = (f, group, cls = '') => `<figure class="vx-f ${cls}"><button type="button" class="vx-zoom" data-src="${esc(f.src)}" data-cap="${esc(f.caption)}" data-group="${esc(group)}" aria-label="Enlarge figure: ${esc(f.caption)}">
     <img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" decoding="async"><span class="vx-zoom-i" aria-hidden="true"></span></button><figcaption>${esc(f.caption)}</figcaption></figure>`;
 const C5 = vtx.cassoulet, SC = vtx.scanners, PHS = vtx.phantoms, TL = vtx.timeline;
-const WN = C5.whatsNew;
-const OS = vtx.openSource;
-const feat = (f) => `<article class="vx-feat${f.fig ? ' vx-feat-im' : ''}">${f.fig ? zoom(f.fig, 'new') : ''}<div class="vx-feat-b"><span>${esc(f.kicker)}</span><b>${esc(f.name)}</b><p>${esc(f.text)}</p></div></article>`;
-const logo = (cls) => `<span class="${cls}" role="img" aria-label="VeriTomiX">
-    <img class="vx-logo-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="" width="960" height="326">
-    <img class="vx-logo-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="" width="960" height="326"></span>`;
 // stage(step, focus, focusPhone): focus = "left top right bottom" fractions of the window where the subject is composed.
 const stage = (step, focus = '0.04 0.06 0.96 0.94', focusM = focus, cls = '') => `<div class="vx-stage ${cls}" data-step="${step}" data-focus="${focus}" data-focus-m="${focusM}" aria-hidden="true"></div>`;
 const head = (kicker, title, lede, cls = '') => `<header class="vx-sh ${cls} vx-rv">
@@ -79,18 +74,10 @@ const tlItem = (t, i) => {
     ${t.more ? `<div class="vx-tl-more">${t.more.map((f) => zoom(f, g, 'vx-thumb')).join('')}</div>` : ''}</li>`;
 };
 
-// ── Standalone organisation header (the shared portfolio nav is hidden on this page).
+// ── Standalone organisation header (the site header comes from src/veritomix/site.js; the portfolio nav is hidden here).
 document.documentElement.classList.add('vx');
 document.getElementById('vxHead').innerHTML = `
-  <a class="vx-brand" href="#mission" aria-label="VeriTomiX, top of page">
-    <img class="vx-logo-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="" width="960" height="326">
-    <img class="vx-logo-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="" width="960" height="326">
-  </a>
-  <nav class="vx-anchors" aria-label="VeriTomiX sections">${vtx.nav.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
-  <div class="vx-head-r">
-    <button class="vx-theme" id="vxTheme" type="button" aria-label="Toggle light and dark"></button>
-    <a class="vx-back" href="/">← Sai's portfolio</a>
-  </div>`;
+  <nav class="vx-anchors" aria-label="On this page">${vtx.nav.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>`;
 
 const VAL = vtx.cases.validation, SIM = vtx.cases.simulation;
 const caseTitle = (k) => esc(vtx.cases[k].title.replace('Case studies: ', '').replace(/^./, (c) => c.toUpperCase()));
@@ -100,13 +87,11 @@ document.getElementById('main').innerHTML = `
     ${stage(0, '0.30 0.10 1 0.80', '0 0.16 1 0.56', 'vx-bleed')}
     <div class="vx-hero-in">
       <div class="vx-hero-l vx-rv">
-        <p class="vx-k">${esc(vtx.status)}</p>
-        <h1 class="vx-h1">${logo('vx-logo')}</h1>
+        <h1 class="vx-h1">The answer is known before the scan</h1>
       </div>
       <div class="vx-hero-r vx-rv">
         <p class="vx-lede">${esc(vtx.mission)}</p>
-        <p class="vx-team-line">${vtx.team.map((t) => esc(t.name)).join(' &amp; ')}</p>
-        <div class="vx-cta"><a class="vx-btn" href="#cassoulet">Inside the test bench</a><a class="vx-btn vx-btn-g" href="#cases">Case studies</a></div>
+        <div class="vx-cta"><a class="vx-btn" href="#cases">Case studies</a><a class="vx-btn vx-btn-g" href="#cassoulet">How the engine works</a></div>
       </div>
     </div>
     <p class="vx-cue" aria-hidden="true">Scroll</p>
@@ -136,15 +121,7 @@ document.getElementById('main').innerHTML = `
     <div class="vx-wrap">
       <div class="vx-tests vx-rv-g">${C5.twoTests.map((t, i) => `<div><span>Test ${i + 1}</span><b>${esc(t.name)}</b><p>${esc(t.steps)}</p></div>`).join('<i aria-hidden="true">+</i>')}</div>
       <p class="vx-note vx-rv">${esc(C5.compare)}</p>
-      <h3 class="vx-h3 vx-rv">Four modules, one session</h3>
-      <div class="vx-modules vx-rv-g">${C5.modules.map((m, i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(m.name)}</b><p>${esc(m.text)}</p></div>`).join('')}</div>
-      <p class="vx-note vx-rv">${esc(C5.session)}</p>
       <div class="vx-lib vx-rv"><h3 class="vx-h3">Lesion library</h3>${chips(C5.library)}</div>
-      <h3 class="vx-h3 vx-rv">Inside the desktop app</h3>
-      <div class="vx-gallery vx-rv-g">${C5.app.map((f) => zoom(f, 'app')).join('')}</div>
-      <div class="vx-new vx-rv"><p class="vx-k">New</p><h3 class="vx-h3">${esc(WN.title)}</h3><p class="vx-note">${esc(WN.lede)}</p></div>
-      <div class="vx-feats vx-feats-top vx-rv-g">${WN.items.filter((f) => f.fig).map(feat).join('')}</div>
-      <div class="vx-feats vx-rv-g">${WN.items.filter((f) => !f.fig).map(feat).join('')}</div>
       <div class="vx-acc vx-rv">
         <details class="vx-d"><summary>Physics in the data model<span>what is simulated</span></summary>${list(C5.physics)}</details>
         <details class="vx-d"><summary>MuPET<span>the multiphysics route</span></summary><p>${esc(C5.mupet.text)}</p>
@@ -152,23 +129,6 @@ document.getElementById('main').innerHTML = `
           <a class="vx-more" href="/sections/publications.html">MuPET preprint on the Publications page →</a></details>
         <details class="vx-d"><summary>Name and method<span>why "cassoulet"</span></summary><p>${esc(C5.name)}</p><p>${esc(C5.ai)}</p></details>
       </div>
-    </div>
-  </section>
-
-  <section class="vx-sec vx-split vx-os" id="opensource" data-nav="opensource">
-    <div class="vx-split-t vx-rv">
-      <p class="vx-k">${esc(OS.kicker)}</p>
-      <h2>${esc(OS.title)}</h2>
-      <p class="vx-lede">${esc(OS.lede)}</p>
-      ${list(OS.points)}
-      ${chips(OS.tags)}
-      <p class="vx-os-cta"><a class="vx-os-btn" href="${OS.repo}" target="_blank" rel="noopener">View on GitHub</a></p>
-    </div>
-    <div class="vx-term vx-rv" role="region" aria-label="CASSOULET terminal examples">
-      <div class="vx-term-bar"><i></i><i></i><i></i>
-        <div class="vx-term-tabs" role="tablist">${OS.terminal.map((t, i) => `<button type="button" role="tab" data-term="${i}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join('')}</div>
-      </div>
-      ${OS.terminal.map((t, i) => `<pre class="vx-term-body"${i ? ' hidden' : ''} data-term-body="${i}">${t.lines.map(([p, l]) => (p ? `<span class="vx-term-p">${esc(p)}</span> ` : '') + `<span class="${p ? 'vx-term-c' : 'vx-term-o'}">${esc(l)}</span>`).join('\n')}</pre>`).join('')}
     </div>
   </section>
 
@@ -233,42 +193,31 @@ document.getElementById('main').innerHTML = `
     </div>
   </section>
 
-  <section class="vx-sec vx-goals-sec" id="goals" data-nav="team">
+  <section class="vx-sec vx-goals-sec" id="goals" data-nav="timeline">
     ${head('What it is for', 'Three goals', '', 'vx-c')}
     <div class="vx-wide vx-wide-g">${stage(9, '0.1 0.04 0.9 0.74', '0.04 0.04 0.96 0.96')}</div>
     <div class="vx-goals vx-rv-g">${vtx.goals.map((g) => `<div><span>${esc(g.kicker)}</span><b>${esc(g.name)}</b><p>${esc(g.text)}</p></div>`).join('')}</div>
   </section>
 
-  <section class="vx-sec vx-close" id="team" data-nav="team">
+  <section class="vx-sec vx-close" id="team" data-nav="timeline">
     <div class="vx-band vx-band-c">
       ${stage(10, '0.36 0.06 0.98 0.94', '0 0.04 1 0.96')}
       <div class="vx-over vx-over-c vx-rv">
-        <p class="vx-k">Team &amp; status</p><h2>Who is behind it</h2>
-        <p class="vx-status"><span></span>${esc(vtx.status)}</p>
-        <p class="vx-cap vx-cap-l">The future goal: a physics-informed digital twin of the scanner and the phantom.</p>
+        <p class="vx-k">Next</p><h2>Where this is going</h2>
+        <p>A physics-informed digital twin of the scanner and the phantom, fast enough to use every day.</p>
       </div>
     </div>
     <div class="vx-closing vx-rv-g">
-      <ul class="vx-team">${vtx.team.map((t) => `<li><b>${esc(t.name)}</b><span>${esc(t.role)}</span></li>`).join('')}</ul>
       <p>${esc(vtx.closing)}</p>
       <div class="vx-links">
-        <a href="/sections/projects.html#cassoulet">CASSOULET on Projects</a>
-        <a href="/sections/research.html">PhD thesis</a>
-        <a href="/sections/builder.html">VeriTomiX Office (AI Builds)</a>
-        <a href="/sections/contact.html">Contact</a>
+        <a href="/veritomix/product.html">Product tour</a>
+        <a href="/veritomix/developers.html">Open-source core</a>
+        <a href="/sections/research.html">The PhD thesis behind it</a>
       </div>
     </div>
   </section>`;
 
 initUI({ cases: CASES, esc, zoom, list, chips });
-
-// Theme toggle in the VeriTomiX header drives the engine's (hidden) portfolio toggle.
-{
-  const btn = document.getElementById('vxTheme');
-  const sync = () => { btn.textContent = document.documentElement.dataset.theme === 'light' ? '☀' : '☾'; };
-  btn.addEventListener('click', () => { document.getElementById('themeBtn')?.click(); sync(); });
-  sync();
-}
 
 const NSTEPS = 11;
 const ST = { hero: 0, why: 1, cass: 2, scan: 3, phant: 4, pipe: 5, valid: 6, sim: 7, tl: 8, goals: 9, team: 10 };
@@ -779,7 +728,7 @@ runPage({
     function focusRect(s) {
       const r = s.r, [l, t, rr, b] = narrow.matches ? s.focusM : s.focus;
       let y0 = r.top + r.height * t;
-      if (s.bleed) y0 = Math.max(y0, r.top + (headEl.offsetHeight || 64) + 8);
+      if (s.bleed) y0 = Math.max(y0, r.top + (headEl.getBoundingClientRect().bottom || 64) + 8);
       R.x = r.left + r.width * l; R.w = Math.max(40, r.width * (rr - l));
       R.y = y0; R.h = Math.max(40, r.top + r.height * b - y0);
     }

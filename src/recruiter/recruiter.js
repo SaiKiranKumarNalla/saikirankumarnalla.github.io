@@ -126,7 +126,7 @@ document.getElementById('main').innerHTML = `
     <p class="r-now"><b>Now:</b> ${esc(profile.now)}</p>
     <div class="r-cta">
       <a class="r-btn" href="mailto:${esc(profile.email)}">Email Sai</a>
-      <a class="r-btn r-ghost" href="/${esc(L.cv)}" ${ext}>Download CV</a>
+      <a class="r-btn r-ghost" href="${esc(L.cv)}" ${ext}>Download CV</a>
       <a class="r-btn r-ghost" href="${esc(L.linkedin)}" ${ext}>LinkedIn</a>
       <a class="r-btn r-ghost" href="${esc(L.github)}" ${ext}>GitHub</a>
     </div>
@@ -184,7 +184,7 @@ document.getElementById('main').innerHTML = `
       <h2 class="r-title" id="h-vx">${esc(veritomix.tagline)}</h2>
       <p class="r-lede">${esc(veritomix.mission)}</p>
       <p class="r-meta">${veritomix.team.map((t) => esc(t.name)).join(' &amp; ')}</p>
-      <a class="r-more" href="/sections/veritomix.html">About VeriTomiX</a>
+      <a class="r-more" href="/veritomix/">About VeriTomiX</a>
     </div>
     <div class="r-vxengine">
       <img src="/media/cassoulet-logo.webp" alt="CASSOULET" width="320" height="84" loading="lazy" decoding="async">
@@ -233,7 +233,7 @@ document.getElementById('main').innerHTML = `
     <div class="r-actions">
       <a class="r-glass" href="#cases"><b>Case studies</b><span>work evidence</span></a>
       <a class="r-glass" href="#proof"><b>Publications</b><span>research proof</span></a>
-      <a class="r-glass" href="/${esc(L.cv)}" ${ext}><b>CV</b><span>download PDF</span></a>
+      <a class="r-glass" href="${esc(L.cv)}" ${ext}><b>CV</b><span>download PDF</span></a>
       <a class="r-glass" href="${esc(L.github)}" ${ext}><b>GitHub</b><span>code and work</span></a>
       <a class="r-glass" href="mailto:${esc(profile.email)}"><b>Contact</b><span>email Sai</span></a>
     </div>
@@ -271,7 +271,7 @@ document.getElementById('main').innerHTML = `
     <p>Open to roles in ${esc(profile.openTo.join(', '))}. ${esc(profile.location)}.</p>
     <div class="r-cta r-center">
       <a class="r-btn" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
-      <a class="r-btn r-ghost" href="/${esc(L.cv)}" ${ext}>Download CV</a>
+      <a class="r-btn r-ghost" href="${esc(L.cv)}" ${ext}>Download CV</a>
       <a class="r-btn r-ghost" href="${esc(L.linkedin)}" ${ext}>LinkedIn</a>
       <a class="r-btn r-ghost" href="/sections/contact.html">Contact page</a>
     </div>

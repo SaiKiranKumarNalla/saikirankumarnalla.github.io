@@ -33,7 +33,7 @@ const html = [
   cta({
     kicker: 'Prefer a quicker answer?', title: 'Ask Kage, my AI assistant',
     text: 'Kage knows my research, projects and background and can answer or point you to the right page.',
-    links: [{ href: '?ask=kage', label: 'Ask Kage →' }, { href: `/${L.cv}`, label: 'Download my CV (PDF)', ghost: true, ext: true }],
+    links: [{ href: '?ask=kage', label: 'Ask Kage →' }, { href: L.cv, label: 'Download my CV (PDF)', ghost: true, ext: true }],
   }),
 ].join('');
 

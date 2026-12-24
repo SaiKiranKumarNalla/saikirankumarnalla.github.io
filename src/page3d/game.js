@@ -34,7 +34,7 @@ const heroHtml = `<p class="lk-k">The Shadow Guide · Sensei Sai's Digital Guard
   ${callout(`<p>"He carries a katana not to cut men, but to cut through confusion. Wherever Sensei Sai walks across feudal history and dystopian cyberspace, I walk beside him."</p>`, 'gm-quote')}
   ${chips(['Ghost of Tsushima Inspired', "Sensei Sai's Shadow", 'Ronin Mascot', '3D Interactive Companion'])}
   <div class="lk-btns"><button type="button" class="lk-btn" data-ask>Ask Kage</button>
-    ${btn({ href: 'https://github.com/SaiKiranKumarNalla', label: 'GitHub Repo ↗', ghost: true, ext: true })}${btn({ href: 'https://itch.io', label: 'Itch.io ↗', ghost: true, ext: true })}${btn({ href: 'https://youtube.com', label: 'YouTube ↗', ghost: true, ext: true })}</div>`;
+    ${btn({ href: '/sections/builder.html', label: 'How the AI crew builds it →', ghost: true })}</div>`;
 
 const story = split({
   flip: true,

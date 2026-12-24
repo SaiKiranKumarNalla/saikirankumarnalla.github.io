@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Developers | VeriTomiX</title>
+<meta name="description" content="CASSOULET, the open-source PET simulation core of VeriTomiX: install it, run a first scan, and see what is modelled. Apache 2.0.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="Developers | VeriTomiX">
+<meta property="og:description" content="CASSOULET, the open-source PET simulation core of VeriTomiX: install it, run a first scan, and see what is modelled. Apache 2.0.">
+<meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/product/og.jpg">
+<link rel="icon" href="/media/veritomix/product/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/veritomix/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="phead"><div class="wrap split">
+      <div><h1>The PET core is open source</h1><p class="lede">CASSOULET simulates realistic PET scans with a known right answer, in minutes on one GPU. Free to use, change and cite under Apache 2.0.</p>
+      <div class="btns"><a class="btn" href="https://github.com/SaiKiranKumarNalla/cassoulet-sim" target="_blank" rel="noopener">View on GitHub</a><a class="btn ghost" href="#limits">What it does not do</a></div></div>
+      <div class="term" id="term"></div>
+    </div></section>
+    <section class="sec alt"><div class="wrap split top">
+      <div><h2>What is modelled</h2><ul class="list"><li><b>Physics:</b> positron range, non-collinearity, depth of interaction, attenuation, scatter, randoms and Poisson noise</li><li><b>Acquisition:</b> 2D, 2.5D and 3D, with time of flight where the scanner has it</li><li><b>Reconstruction:</b> OSEM and BSREM on any grid</li><li><b>Lesions:</b> analytic, cold-core, crescent and textured, into phantoms or your own NIfTI data</li><li><b>CT:</b> an optional 120 kVp fan-beam simulator for the attenuation map</li></ul></div>
+      <div><h2>What to expect</h2><ul class="list"><li><b>63 s</b> to simulate and 4 min to reconstruct a full scan on one NVIDIA T4</li><li><b>135 s</b> for the quickstart</li><li><b>24,480 crystals</b> in the Discovery MI 5-ring model, 38,016 in Omni Legend 32</li><li><b>Identical counts</b> when an archived validation scan is run again</li><li><b>NumPy, CuPy or PyTorch,</b> with a GPU recommended</li></ul></div>
+    </div></section>
+    <section class="sec"><div class="wrap split wide-l">
+      <div class="first"><figure class="shot"><button type="button" aria-label="Enlarge: Terminal window: a Python script, the reconstructed phantom beside the known answer, and the variables"><img src="/media/veritomix/product/terminal.webp" srcset="/media/veritomix/product/terminal-s.webp 800w, /media/veritomix/product/terminal.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="900" alt="Terminal window: a Python script, the reconstructed phantom beside the known answer, and the variables" loading="lazy" decoding="async"></button></figure></div>
+      <div><h2>The platform speaks Python too</h2><p>Inside VeriTomiX, 39 worked examples open as scripts you can edit and run, from a first PET scan to cardiac blood flow.</p><a class="more" href="/veritomix/product.html#agents">Script and ask</a></div>
+    </div></section>
+    <section class="sec alt" id="limits"><div class="wrap split top">
+      <div><h2>What it does not do</h2><p>Knowing the limits is part of using a simulator well.</p></div>
+      <ul class="list" style="margin:0"><li><b>It is analytic, not Monte Carlo.</b> It trades some detail for speed, so check critical results with a Monte Carlo code.</li><li><b>Scanner models are not vendor models.</b> They come from published specifications, and assumptions are labelled.</li><li><b>The Quadra model is provisional.</b> It was compared with one volunteer scan, and its count level is not matched yet.</li><li><b>It is not a medical device.</b> Research use only.</li></ul>
+    </div></section>
+
+    <section class="close"><div class="wrap">
+      <h2>Built something with it, or stuck?</h2><p>Open an issue on GitHub, or write to us about a study.</p>
+      <div class="btns"><a class="btn" data-demo href="#">Request a demo</a><a class="btn ghost" href="https://github.com/SaiKiranKumarNalla/cassoulet-sim/issues" target="_blank" rel="noopener">Open an issue</a></div>
+    </div></section>
+  </main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/veritomix/developers.js"></script>
+</body>
+</html>

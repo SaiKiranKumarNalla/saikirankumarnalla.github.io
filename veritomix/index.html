@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VeriTomiX | A research simulator for medical imaging</title>
+<meta name="description" content="Design the body and the disease, run a simulated PET/CT scan, and check the image against a known truth. Powered by the CASSOULET engine. For research use only.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="VeriTomiX | A research simulator for medical imaging">
+<meta property="og:description" content="Design the body and the disease, run a simulated PET/CT scan, and check the image against a known truth. Powered by the CASSOULET engine. For research use only.">
+<meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/product/og.jpg">
+<link rel="icon" href="/media/veritomix/product/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/veritomix/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="hero"><div class="wrap hero-in">
+      <div>
+        <h1>What if you could scan a patient who doesn't exist yet?</h1>
+        <p class="lede">VeriTomiX is a research simulator for medical imaging. Design the body and the disease, run the scan, then check the image against an answer you already know.</p>
+        <div class="btns"><a class="btn" data-demo href="#">Request a demo</a><a class="btn ghost" href="#film">Watch the film, 45 s</a></div>
+        <p class="small">Powered by the CASSOULET engine. For research use only.</p>
+      </div>
+      <div class="rig" id="rig">
+        <div class="cmp">
+          <img id="scanImg" src="/media/veritomix/product/demo-dmi-180.webp" width="960" height="750" alt="Simulated PET image of the NEMA IEC body phantom">
+          <img class="t" src="/media/veritomix/product/demo-truth.webp" width="960" height="750" alt="The known truth: six hot spheres in a uniform body">
+          <span class="bar"></span><span class="tag l">Known truth</span><span class="tag r">Simulated scan</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Slide between the known truth and the simulated scan">
+        </div>
+        <div class="rig-c">
+          <fieldset class="seg"><legend>Scanner model</legend><div><button type="button" data-k="scanner" data-v="dmi" aria-pressed="true">DMI-like</button><button type="button" data-k="scanner" data-v="omni" aria-pressed="false">OMNI-like</button><button type="button" data-k="scanner" data-v="vision" aria-pressed="false">Vision-like</button></div></fieldset>
+          <fieldset class="seg"><legend>Scan time</legend><div><button type="button" data-k="time" data-v="15" aria-pressed="false">15 s</button><button type="button" data-k="time" data-v="60" aria-pressed="false">1 min</button><button type="button" data-k="time" data-v="180" aria-pressed="true">3 min</button><button type="button" data-k="time" data-v="600" aria-pressed="false">10 min</button></div></fieldset>
+          <div class="rec"><p id="say" aria-live="polite"></p><div class="bars" id="bars" role="img"></div></div>
+          <p class="small" style="grid-column:1/-1">Bars: measured activity for spheres of 10 to 37 mm. Dashed line: the truth. Real engine output, NEMA IEC body phantom, 2D model.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="sec alt" id="workflow"><div class="wrap">
+      <div class="sh"><h2>One study, from an empty page to a measured answer</h2><p>Six windows share one session, so nothing is exported by hand and every number can be traced back to its cause.</p></div>
+      <div class="flow"><div class="flow-tabs" role="tablist" aria-label="Steps of a study"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Build the body</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Place the disease</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Draw the dose</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Choose the scanner</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Scan and reconstruct</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Check against the truth</button></div>
+        <div class="flow-p" role="tabpanel" id="p0" aria-labelledby="t0"><div><h3>Modeller</h3><p>A CAD workbench for phantoms and simplified patients. Every body carries a material and an activity, so the fill plan comes with the geometry.</p><ul><li>Sketch, extrude, booleans, lattices</li><li>Ready phantoms, NEMA IEC included</li><li>Export to STL for 3D printing</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: Modeller window: a simplified adult from head to thigh, with its table of bodies, materials and activities"><img src="/media/veritomix/product/modeller.webp" srcset="/media/veritomix/product/modeller-s.webp 800w, /media/veritomix/product/modeller.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="900" alt="Modeller window: a simplified adult from head to thigh, with its table of bodies, materials and activities" loading="lazy" decoding="async"></button></figure></div>
+        <div class="flow-p" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div><h3>Designer</h3><p>Draw a lesion or take one from the library, give each part its uptake, then place it in the image.</p><ul><li>Solid, necrotic and textured lesions</li><li>Slice views and 3D side by side</li><li>Volume and sphericity shown live</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: Designer window: a 20 mm sphere lesion in three slice views and 3D"><img src="/media/veritomix/product/designer.webp" srcset="/media/veritomix/product/designer-s.webp 800w, /media/veritomix/product/designer.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="900" alt="Designer window: a 20 mm sphere lesion in three slice views and 3D" loading="lazy" decoding="async"></button></figure></div>
+        <div class="flow-p" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div><h3>Hot lab</h3><p>Measure a vial, draw a syringe and let it decay until injection, as a technologist would.</p><ul><li>Twelve radionuclides, F-18 to Co-57</li><li>Fixed or weight-based activity</li><li>Decay corrected to injection time</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: Hot lab window: a dose calibrator reading a drawn F-18 syringe"><img src="/media/veritomix/product/hotlab.webp" srcset="/media/veritomix/product/hotlab-s.webp 800w, /media/veritomix/product/hotlab.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="900" alt="Hot lab window: a dose calibrator reading a drawn F-18 syringe" loading="lazy" decoding="async"></button></figure></div>
+        <div class="flow-p" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><h3>Scanners and rooms</h3><p>Eight research scanner models in a 3D room. Change a crystal, the ring or the timing, and keep your own copy.</p><ul><li>PET/CT and PET/MR models</li><li>Editable detector geometry</li><li>Built from published specifications</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: Scanner window: a PET/CT model in a 3D room with its detector settings"><img src="/media/veritomix/product/scanners.webp" srcset="/media/veritomix/product/scanners-s.webp 800w, /media/veritomix/product/scanners.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Scanner window: a PET/CT model in a 3D room with its detector settings" loading="lazy" decoding="async"></button></figure></div>
+        <div class="flow-p" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><h3>Simulator</h3><p>Change dose, lesion size or contrast and compare two reconstructions across one line.</p><ul><li>OSEM, BSREM and Krylov-Prox</li><li>Static, dynamic and whole body</li><li>Recovery, noise and contrast to noise</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: PET/CT window: a low-dose liver lesion reconstructed two ways, split by a line"><img src="/media/veritomix/product/petct.webp" srcset="/media/veritomix/product/petct-s.webp 800w, /media/veritomix/product/petct.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="PET/CT window: a low-dose liver lesion reconstructed two ways, split by a line" loading="lazy" decoding="async"></button></figure></div>
+        <div class="flow-p" role="tabpanel" id="p5" aria-labelledby="t5" hidden><div><h3>Analyser</h3><p>Every result keeps its chain: the object, the scanner, the raw data, the image, and how far the reading is from the truth.</p><ul><li>One map per study</li><li>Batch runs across scanners</li><li>Tables, figures and scripts to export</li></ul></div><figure class="shot"><button type="button" aria-label="Enlarge: Study window: one abdomen phantom followed through four scanners to the measured over true activity"><img src="/media/veritomix/product/study.webp" srcset="/media/veritomix/product/study-s.webp 800w, /media/veritomix/product/study.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Study window: one abdomen phantom followed through four scanners to the measured over true activity" loading="lazy" decoding="async"></button></figure></div>
+      </div>
+      <p class="small" style="margin-top:18px">Screenshots from the current build. Study map: Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al., <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">doi:10.5281/zenodo.17407158</a>, CC BY 4.0.</p>
+    </div></section>
+
+    <section class="sec" id="questions"><div class="wrap">
+      <div class="sh"><h2>Ask what patients cannot tell you</h2><p>In a patient scan nobody knows the true size or uptake of a lesion. Here you set it, so these questions have a right answer.</p></div>
+      <div class="qs">
+        <article class="q big"><figure class="shot"><button type="button" aria-label="Enlarge: Detectability window: lesions from 4 to 17 mm marked missed or found at half dose"><img src="/media/veritomix/product/detect.webp" srcset="/media/veritomix/product/detect-s.webp 800w, /media/veritomix/product/detect.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Detectability window: lesions from 4 to 17 mm marked missed or found at half dose" loading="lazy" decoding="async"></button></figure><div><h3>What is the smallest lesion you would find?</h3><p>Change dose, bed time, patient size and filter, and see where a model reader starts to miss.</p></div></article>
+        <article class="q"><figure class="shot"><button type="button" aria-label="Enlarge: Harmonisation window: the same phantom on two scanners with the EARL limits"><img src="/media/veritomix/product/harmonise.webp" srcset="/media/veritomix/product/harmonise-s.webp 800w, /media/veritomix/product/harmonise.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Harmonisation window: the same phantom on two scanners with the EARL limits" loading="lazy" decoding="async"></button></figure><h3>Do two scanners read the same lesion alike?</h3><p>Match filters to the EARL limits before you pool data from several centres.</p></article>
+        <article class="q"><figure class="shot"><button type="button" aria-label="Enlarge: Dynamic PET window: heart muscle blood flow with a weak wall, measured against the known flow"><img src="/media/veritomix/product/kinetics.webp" srcset="/media/veritomix/product/kinetics-s.webp 800w, /media/veritomix/product/kinetics.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Dynamic PET window: heart muscle blood flow with a weak wall, measured against the known flow" loading="lazy" decoding="async"></button></figure><h3>How much blood reaches each wall of the heart?</h3><p>Dynamic PET with known flow, for the heart, the brain and tumours.</p></article>
+        <article class="q"><figure class="shot"><button type="button" aria-label="Enlarge: Whole-body dynamic window on a long axial field of view scanner model"><img src="/media/veritomix/product/wholebody.webp" srcset="/media/veritomix/product/wholebody-s.webp 800w, /media/veritomix/product/wholebody.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="Whole-body dynamic window on a long axial field of view scanner model" loading="lazy" decoding="async"></button></figure><h3>What does a one-metre scanner change?</h3><p>Follow a lesion for an hour on a long axial field of view and compare the uptake rate with the truth.</p></article>
+        <article class="q"><figure class="shot"><button type="button" aria-label="Enlarge: CT bench window: an abdomen slice with measured and true CT numbers per organ"><img src="/media/veritomix/product/ct.webp" srcset="/media/veritomix/product/ct-s.webp 800w, /media/veritomix/product/ct.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="1000" alt="CT bench window: an abdomen slice with measured and true CT numbers per organ" loading="lazy" decoding="async"></button></figure><h3>How low can the CT dose go?</h3><p>Move tube voltage and current and read each organ against its true value.</p></article>
+      </div>
+      <p class="small" style="margin-top:28px">CT bench: Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al., <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">doi:10.5281/zenodo.17407158</a>, CC BY 4.0.</p>
+    </div></section>
+
+    <section class="sec alt" id="film"><div class="wrap film">
+      <div class="sh"><h2>See it in 45 seconds</h2></div>
+      <video controls playsinline preload="none" poster="/media/veritomix/product/film-poster.webp" width="1280" height="720"><source src="/media/veritomix/product/film.mp4" type="video/mp4"></video>
+    </div></section>
+
+    <section class="sec" id="ways"><div class="wrap">
+      <div class="sh"><h2>Click it, script it or ask for it</h2><p>The same engine answers all three, so a study started by hand can be finished in Python.</p></div>
+      <div class="ways">
+        <div class="way"><figure class="shot"><video data-loop muted loop playsinline preload="none" poster="/media/veritomix/product/petct-s.webp" width="1280" height="720" aria-label="Moving the dose slider in the PET/CT window"><source src="/media/veritomix/product/clip-petct.mp4" type="video/mp4"></video></figure><h3>Click</h3><p>Every setting has a control, and the image answers in place.</p></div>
+        <div class="way"><figure class="shot"><video data-loop muted loop playsinline preload="none" poster="/media/veritomix/product/terminal-s.webp" width="1280" height="720" aria-label="Running a Python script in the terminal window"><source src="/media/veritomix/product/clip-terminal.mp4" type="video/mp4"></video></figure><h3>Script</h3><p>Every window can hand you the Python that made its result.</p></div>
+        <div class="way"><figure class="shot"><button type="button" aria-label="Enlarge: Prompt window asking: Can a 10 mm liver metastasis still be detected at half dose?"><img src="/media/veritomix/product/ask.webp" srcset="/media/veritomix/product/ask-s.webp 800w, /media/veritomix/product/ask.webp 1600w" sizes="(max-width:1060px) 92vw, 760px" width="1600" height="496" alt="Prompt window asking: Can a 10 mm liver metastasis still be detected at half dose?" loading="lazy" decoding="async"></button></figure><h3>Ask</h3><p>Describe the study. An agent proposes a design, and builds it once you approve.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec alt" id="evidence"><div class="wrap">
+      <div class="sh"><h2>Checked against real scanners</h2><p>A simulator is only useful if you know where it is right and where it is not. These are the published checks of the open-source core.</p></div>
+      <table class="ev"><tbody>
+        <tr><th scope="row">Printed phantom, two hospitals</th><td>&minus;2.2 to &minus;2.9 % bias</td><td>36 inserts in a 3D-printed phantom, 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend.</td></tr>
+        <tr><th scope="row">Statistical equivalence</th><td>377 of 576</td><td>Comparisons equivalent to the measurement within &plusmn;10 %. The others are reported too.</td></tr>
+        <tr><th scope="row">Organs in a CT-derived abdomen</th><td>0.95 to 1.01</td><td>Recovered activity against the assigned truth, with 11 lesions inserted.</td></tr>
+        <tr><th scope="row">Second reconstruction program</th><td>8 scanner models</td><td>The same simulated data reconstructed by CASSOULET and by PyTomography, side by side in the Validation window.</td></tr>
+      </tbody></table>
+      <p class="ev-n">The engine is analytic, not Monte Carlo, and it does not replace clinical validation. <a class="more" href="/veritomix/science.html">Read the science</a></p>
+    </div></section>
+
+    <section class="sec" id="who"><div class="wrap">
+      <div class="sh"><h2>Who it is for</h2></div>
+      <div class="who">
+        <div><h3>Imaging AI teams</h3><p>Score segmentation, detection and quantification tools where the answer is known, and map the conditions where they fail.</p></div>
+        <div><h3>Medical physicists</h3><p>Try a protocol, a filter or a scanner before booking time on the real one.</p></div>
+        <div><h3>Teachers and students</h3><p>Start from 39 worked examples, from a first PET scan to cardiac blood flow, each with its code.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec alt" id="team"><div class="wrap split top">
+      <div><h2>The people behind it</h2><p>VeriTomiX grew out of PhD research at IUCT Oncopole and Université de Toulouse. It is an independent research entity, not a registered company.</p></div>
+      <ul class="team"><li><b>Sai Kiran Kumar Nalla, PhD</b>Medical imaging, creator of CASSOULET. <a href="/">Portfolio</a></li><li><b>Olivier Caselles, PhD</b>PhD supervisor, Université de Toulouse</li></ul>
+    </div></section>
+
+    <section class="close"><div class="wrap">
+      <h2>Bring a question. We will run it with you.</h2><p>Tell us the scanner, the lesion and what you want to know. A demo runs your question on phantoms and simulated data.</p>
+      <div class="btns"><a class="btn" data-demo href="#">Request a demo</a><a class="btn ghost" href="/veritomix/product.html">Tour the product</a></div>
+    </div></section>
+  </main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/veritomix/home.js"></script>
+</body>
+</html>
