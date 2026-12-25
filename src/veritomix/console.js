@@ -30,13 +30,17 @@ function understand(text) {
 
 export function mountConsole(host) {
   host.className = 'cn';
-  host.innerHTML = `<div class="cn-l">
-      <div class="cn-top"><img src="/media/veritomix/ai/positron.webp" alt="" width="34" height="34"><b>Positron</b><span>the chat in CASSOULET Engine</span><button type="button" class="cn-skip" hidden>Show all</button></div>
-      <button type="button" class="cn-ai" data-go="ai"><span>Connect your AI</span>${['Claude Code', 'Codex', 'Gemini CLI', 'OpenCode', 'Mistral Vibe', 'Antigravity', 'Ollama'].map((n) => `<span class="cn-lg" title="${n}">${logo(n)}</span>`).join('')}</button>
+  host.innerHTML = `<div class="cn-r"><div class="cn-bar"><i></i><i></i><i></i><span class="cn-crumb"></span></div><div class="cn-v"></div><ol class="cn-track" aria-hidden="true"></ol><p class="cn-cap"></p></div>
+    <div class="cn-l">
+      <div class="cn-top"><img src="/media/veritomix/ai/positron.webp" alt="" width="38" height="38"><div><b>Positron</b><span>Your assistant in CASSOULET Engine</span></div><button type="button" class="cn-skip" hidden>Show all</button></div>
+      <div class="cn-ai"><button type="button" data-go="ai" class="cn-pick"></button><span class="cn-lgs" aria-hidden="true">${['Codex', 'Gemini CLI', 'OpenCode', 'Mistral Vibe', 'Antigravity', 'Ollama'].map((n) => logo(n)).join('')}</span><button type="button" class="cn-new">New</button></div>
       <div class="cn-log" role="log" aria-label="A saved conversation in Positron between a user and their own AI" tabindex="0"></div>
-      <form class="cn-f"><label class="cn-sr" for="cn-q">Ask for a study</label><input id="cn-q" type="text" maxlength="160" autocomplete="off" placeholder="Ask Positron, or say what to build"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+      <form class="cn-f"><label class="cn-sr" for="cn-q">Ask for a study</label><input id="cn-q" type="text" maxlength="160" autocomplete="off" placeholder="Ask Positron, or say what to build"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <p class="cn-own">The AI behind Positron is your own: we do not make it. This page replays real saved runs, shortened.</p>
-    </div><div class="cn-r"><div class="cn-v"></div><p class="cn-cap"></p></div>`;
+    </div>`;
+  const pick = host.querySelector('.cn-pick'), crumb = host.querySelector('.cn-crumb'), track = host.querySelector('.cn-track');
+  const who = (n) => { pick.innerHTML = `${logo(n)}<b>${n}</b>`; pick.setAttribute('aria-label', `${n} did this run. See which AI you can connect`); };
+  who('Claude Code');
   const log = host.querySelector('.cn-log'), form = host.querySelector('form'), input = host.querySelector('input'), view = host.querySelector('.cn-v'), cap = host.querySelector('.cn-cap'), skip = host.querySelector('.cn-skip');
   const views = {};
   let run = 0, fast = reduce, vars = {}, bodyApi = null;
@@ -62,13 +66,14 @@ export function mountConsole(host) {
     },
     flow(el) { el.innerHTML = '<canvas width="1200" height="1000" role="img" aria-label="Flow in a pipe: fast in the middle, still at the wall"></canvas>'; pipeFlow(el.firstChild); },
     spin() {},
+    shot() {},
 images() {},
     ring(el) { el.innerHTML = '<canvas width="1200" height="1000" role="img" aria-label="Photon pairs leaving the phantom and hitting the scanner ring"></canvas>'; photonRing(el.firstChild)(0); },
     rods(el) {
       const at = (i) => [Math.sin(i * Math.PI / 4) * 65, -Math.cos(i * Math.PI / 4) * 65], r = data.rods;
-      const ink = (v) => `rgb(${[233, 238, 246].map((c, k) => Math.round(c + ([9, 26, 58][k] - c) * Math.min(1, v / 8) ** 0.62)).join()})`;
-      el.innerHTML = `<svg viewBox="-112 -112 224 224" role="img" aria-label="The phantom from above: eight rods around a lung rod and a bone rod"><circle r="103" fill="#8aa2c4"/><circle r="100" fill="${ink(1)}"/>${r.map(([t, m], i) => { const [x, y] = at(i); return `<g class="rod" style="--i:${i}"><circle cx="${x}" cy="${y}" r="13.5" fill="#8aa2c4"/><circle cx="${x}" cy="${y}" r="12.5" fill="${ink(t)}"/><text x="${x}" y="${y + 3}" fill="${t > 2.5 ? '#fff' : '#0a1626'}"><tspan class="t">${t}:1</tspan><tspan class="m" x="${x}">${m.toFixed(2)}</tspan></text></g>`; }).join('')}
-        <circle r="12.5" fill="#fff" stroke="#8aa2c4"/><text y="3" fill="#0a1626">lung</text><circle cy="32.5" r="12.5" fill="#fff" stroke="#8aa2c4"/><text y="35.5" fill="#0a1626">bone</text></svg>`;
+      const ink = (v) => { const k = Math.min(1, v / 8) ** 0.62, c = (x) => Math.round(255 * Math.max(0, Math.min(1, x))); return `rgb(${c(k * 2.2)},${c(k * 2.2 - 0.85)},${c(k * 4 - 3)})`; };
+      el.innerHTML = `<svg viewBox="-112 -112 224 224" role="img" aria-label="The phantom from above: eight rods around a lung rod and a bone rod"><circle r="103" fill="#8aa2c4"/><circle r="100" fill="${ink(1)}"/>${r.map(([t, m], i) => { const [x, y] = at(i); return `<g class="rod" style="--i:${i}"><circle cx="${x}" cy="${y}" r="13.5" fill="#8aa2c4"/><circle cx="${x}" cy="${y}" r="12.5" fill="${ink(t)}"/><text x="${x}" y="${y + 3}" fill="${t > 2.5 ? '#0a1626' : '#fff'}"><tspan class="t">${t}:1</tspan><tspan class="m" x="${x}">${m.toFixed(2)}</tspan></text></g>`; }).join('')}
+        <circle r="12.5" fill="#0b1524" stroke="#8aa2c4"/><text y="3" fill="#fff">lung</text><circle cy="32.5" r="12.5" fill="#0b1524" stroke="#8aa2c4"/><text y="35.5" fill="#fff">bone</text></svg>`;
     },
   };
   let want = {};
@@ -83,15 +88,24 @@ images() {},
     body: () => `Left of the line: the anatomy. Right: the simulated PET, ${SCANNER[want.scanner || 'quadra']}.`,
     flow: () => 'Drawn from the exact pipe-flow solution.',
     images: (o) => o.cap,
+    shot: (o) => o.cap,
     ring: () => 'Photon pairs hit the scanner ring. One slice, 300 seconds.',
     rods: (o) => (o.build ? 'The phantom, built body by body.' : o.measured ? 'Measured contrast of each rod, on the design.' : 'The design from above, with the true contrast of each rod.'),
-    spin: (o) => (o.id.startsWith('vessel') ? 'A real carotid artery. Drag to turn it.' : 'The printed phantom from the library. Drag to turn it.'),
+    spin: (o) => (o.cap ? o.cap : o.id.startsWith('vessel') ? 'A real carotid artery. Drag to turn it.' : 'The printed phantom from the library. Drag to turn it.'),
   };
+  const HOME = { body: 'Patients &amp; Phantoms / <b>Designer</b>', flow: 'Simulator / <b>Physics</b>', ring: 'Simulator / <b>PET scan</b>', rods: 'Patients &amp; Phantoms / <b>Modeller</b>', images: 'Reading / <b>Analyser</b>', spin: 'Patients &amp; Phantoms / <b>Library</b>', shot: '' };
+  // Pictures come early, so a step never opens on an empty window.
+  const ahead = (flow) => data.flows[flow].forEach(([k, , o]) => { if (k === 'view') (o?.pics || (o?.src ? [[o.src]] : [])).forEach(([f]) => { new Image().src = `/media/veritomix/run/${f}.webp`; }); });
+  let steps_ = [];
+  const progress = (list, at) => { steps_ = list; track.hidden = !list.length; track.innerHTML = list.map((t, i) => `<li class="${i < at ? 'done' : i === at ? 'at' : ''}">${t}</li>`).join(''); };
   function show(name, o = {}) {
     let el = views[name];
     if (!el) { el = views[name] = document.createElement('div'); el.className = `cn-i cn-${name}`; view.append(el); make[name](el); }
     Object.values(views).forEach((v) => v.classList.toggle('on', v === el));
     if (name === 'body') { want = { ...want, focus: '', ...o }; apply(); }
+    crumb.innerHTML = o.at ? o.at.replace(/([^/]+)$/, '<b>$1</b>') : HOME[name];
+    if ('step' in o) progress(steps_, o.step);
+    if (name === 'shot') el.innerHTML = `<img src="/media/veritomix/run/${o.src}.webp" alt="${esc(o.alt)}">`;
     if (name === 'images') { el.className = `cn-i cn-images n${o.pics.length} on`; el.innerHTML = o.pics.map(([f, t]) => `<figure><img src="/media/veritomix/run/${f}.webp" alt="${t}" width="672" height="672"><figcaption>${t}</figcaption></figure>`).join(''); }
     if (name === 'spin') el.replaceChildren(spinner(o.id, { auto: true, label: o.id }));
     if (name === 'rods') { el.classList.toggle('measured', !!o.measured); el.classList.toggle('build', !!o.build); }
@@ -111,10 +125,10 @@ images() {},
     async note([text]) { add('cn-note', esc(text), 'p'); await wait(420); },
     async view([name, o]) { show(name, JSON.parse(fill(JSON.stringify(o)))); await wait(500); },
     async tool([mod, text]) { const el = add('cn-tool', `<i></i><b>${mod}</b><span>${esc(fill(text))}</span>`); await wait(760); el.classList.add('ok'); await wait(160); },
-    async scan([id, name, time], n) {
-      show('body', { scanner: id, split: 0.4 });
+    async scan([id, name, time, step], n) {
+      show('shot', { src: `room-${id}`, at: `Simulator / ${name}`, step, cap: 'The real scan room in the software, with the patient on the table.', alt: `Scan room: ${name} with the patient on the table` });
       const el = add('cn-tool cn-scan', `<i></i><b>Simulator</b><span>${name}</span><em>0.0 s</em><u></u>`), end = parseFloat(time);
-      for (let k = 1; k <= 24 && run === n; k++) { el.querySelector('em').textContent = `${(end * k / 24).toFixed(1)} s`; el.style.setProperty('--p', k / 24); if (!fast) await wait(58); }
+      for (let k = 1; k <= 24 && run === n; k++) { el.querySelector('em').textContent = `${(end * k / 24).toFixed(1)} s`; el.style.setProperty('--p', k / 24); if (!fast) await wait(70); }
       el.classList.add('ok'); await wait(320);
     },
     async facts([rows]) { add('cn-card', dl(rows)); await wait(600); },
@@ -162,11 +176,13 @@ images() {},
     log.setAttribute('aria-busy', 'true'); skip.hidden = reduce;
     await wait(500);
     if (run !== id) return;
+    who(data.by[flow] || 'Claude Code'); progress(data.track[flow] || [], 0); ahead(flow);
     add('cn-by', data.by[flow] ? `${logo(data.by[flow])}<b>${data.by[flow]}</b> through Positron` : 'About CASSOULET', 'p');
     await play(flow, id);
     if (run === id) { log.setAttribute('aria-busy', 'false'); skip.hidden = true; }
   }
   skip.addEventListener('click', () => { hurry(); skip.hidden = true; log.focus({ preventScroll: true }); });
+  host.querySelector('.cn-new').addEventListener('click', () => { run++; [...wake].forEach((f) => f()); log.replaceChildren(); skip.hidden = true; add('cn-say', 'What do you want to build or test?', 'p'); ask(data.chips.map((c) => c[0])); });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const t = input.value.trim();

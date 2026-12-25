@@ -1,7 +1,11 @@
 {
  "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Step kinds: say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link, example.",
- "start": "phantom",
+ "start": "detect",
  "chips": [
+  [
+   "detect",
+   "Place small lesions in the abdomen and test four PET scanners"
+  ],
   [
    "phantom",
    "Design a multi-contrast PET phantom"
@@ -15,17 +19,12 @@
    "Build a pipe for a blood flow study"
   ],
   [
-   "detect",
-   "Which small lesions can four PET scanners find?"
-  ],
-  [
    "lesion",
    "Insert a 10 mm lesion in the liver"
   ]
  ],
  "by": {
   "detect": "Claude Code",
-  "run": "Claude Code",
   "lesion": "Claude Code",
   "phantom": "Claude Code",
   "cubes": "Claude Code",
@@ -35,33 +34,26 @@
   "detect": [
    [
     "view",
-    "body",
+    "spin",
     {
-     "split": 1,
-     "show": [
-      "liver",
-      "lung",
-      "node"
-     ]
+     "id": "abdominal-ct",
+     "step": 0,
+     "cap": "The abdomen phantom, built from a real CT. Drag to turn it."
     }
+   ],
+   [
+    "say",
+    "I will take the abdomen phantom from the library, hide small lesions in it, and scan the same body on four PET scanners."
    ],
    [
     "tool",
     "Phantom library",
-    "Pulled the abdomen from CT"
-   ],
-   [
-    "say",
-    "I can test that. The abdomen comes from a real CT, so I will place lesions of known size in it, scan it on four scanner models and let a model reader look for them. Here is the design."
+    "Pulled the abdomen, built from a real CT"
    ],
    [
     "design",
     "Study design",
     [
-     [
-      "Object",
-      "Abdomen from CT"
-     ],
      [
       "Lesions",
       "8, 10 and 12 mm in the liver, a lung and a lymph node"
@@ -72,40 +64,33 @@
      ],
      [
       "Scan",
-      "F-18, 2 minutes per position"
+      "F-18, 2 minutes per position, the same for all"
      ],
      [
       "Reconstruction",
       "OSEM, 3 iterations, 12 subsets"
      ],
      [
-      "Reader",
-      "200 scans with and 200 without each lesion"
-     ],
-     [
-      "Result",
-      "The contrast needed to be right 85 times in 100"
+      "Question",
+      "How bright must a lesion be to be found?"
      ]
     ]
    ],
    [
-    "approve",
-    "run"
-   ]
-  ],
-  "run": [
-   [
-    "view",
-    "body",
-    {
-     "split": 0.5,
-     "show": []
-    }
+    "tool",
+    "You",
+    "Approved the design"
    ],
    [
-    "tool",
-    "Studies",
-    "Created the study with four scanners"
+    "view",
+    "shot",
+    {
+     "src": "abd-designer",
+     "at": "Patients & Phantoms / Designer",
+     "step": 1,
+     "cap": "The Designer: CT and activity of the same body in three planes and 3D.",
+     "alt": "Designer window: the abdomen in three planes and 3D, activity in red over the CT"
+    }
    ],
    [
     "tool",
@@ -113,33 +98,84 @@
     "Placed the lesions and saved their true uptake"
    ],
    [
+    "tool",
+    "Studies",
+    "Created the study with four scanners"
+   ],
+   [
     "scan",
     "dmi",
     "DMI-like 5-ring",
-    "37.7 s"
+    "37.7 s",
+    2
    ],
    [
     "scan",
     "omni",
     "OMNI-like 32",
-    "36.1 s"
+    "36.1 s",
+    2
    ],
    [
     "scan",
     "vision600",
     "Vision 600-like",
-    "32.7 s"
+    "32.7 s",
+    2
    ],
    [
     "scan",
     "quadra",
     "Quadra-like",
-    "34.4 s"
+    "34.4 s",
+    2
+   ],
+   [
+    "view",
+    "shot",
+    {
+     "src": "abd-analyser",
+     "at": "Reading / Analyser",
+     "step": 3,
+     "cap": "The Analyser with the Quadra-like image of this run.",
+     "alt": "Analyser window: the simulated PET in three planes and as a projection"
+    }
    ],
    [
     "tool",
     "Analyser",
-    "Read the noise repeats with and without each lesion"
+    "Opened each image beside its truth"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 4,
+     "cap": "The four images of this run, same grey scale. The circles mark the liver and lymph node lesions, 10 mm each.",
+     "pics": [
+      [
+       "abd-dmi",
+       "DMI-like 5-ring"
+      ],
+      [
+       "abd-omni",
+       "OMNI-like 32"
+      ],
+      [
+       "abd-v600",
+       "Vision 600-like"
+      ],
+      [
+       "abd-quadra",
+       "Quadra-like"
+      ]
+     ]
+    }
+   ],
+   [
+    "say",
+    "Same body, same scan time. Both lesions stand out on the Quadra-like scanner. On the others they are hard to tell from the noise. To be sure, I let a model reader look at 400 scans per lesion."
    ],
    [
     "bars",
@@ -159,16 +195,28 @@
     "This run has no time of flight, which would help the DMI-like and Vision-like models. Uptake is assigned per organ, not measured."
    ],
    [
+    "view",
+    "shot",
+    {
+     "src": "abd-study",
+     "at": "Studies / Lesion detectability, four scanners",
+     "step": 5,
+     "cap": "The finished study: object, scanner, raw data, image and result.",
+     "alt": "Study window: one abdomen, four scanners, their raw data, images and the result curve"
+    }
+   ],
+   [
     "gui",
-    "The abdomen, the four scans and the detectability curve are open as one study.",
-    "map"
+    "The abdomen, the four scans and the result are open as one study.",
+    "study"
    ],
    [
     "ask",
     [
-     "pipe",
-     "phantom",
-     "lesion"
+     "lesion",
+     "cubes",
+     "gpu",
+     "pipe"
     ]
    ]
   ],
@@ -414,7 +462,7 @@
     "view",
     "images",
     {
-     "cap": "The simulated PET image of this run. Darker means more activity.",
+     "cap": "The simulated PET image of this run. Brighter means more activity.",
      "pics": [
       [
        "rods-image",
@@ -542,7 +590,7 @@
     "view",
     "images",
     {
-     "cap": "One slice through nine cubes, from this run. Darker means more activity.",
+     "cap": "One slice through nine cubes, from this run. Brighter means more activity.",
      "pics": [
       [
        "cubes-truth",
@@ -1010,5 +1058,15 @@
    8,
    8.6
   ]
- ]
+ ],
+ "track": {
+  "detect": [
+   "Phantom",
+   "Lesions",
+   "Scan",
+   "Image",
+   "Compare",
+   "Check"
+  ]
+ }
 }
