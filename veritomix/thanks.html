@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Thank you | VeriTomiX</title>
+<meta name="description" content="The open data, phantom makers and software libraries behind VeriTomiX, with their licences.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="Thank you | VeriTomiX">
+<meta property="og:description" content="The open data, phantom makers and software libraries behind VeriTomiX, with their licences.">
+<meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/app/og.jpg">
+<link rel="icon" href="/media/veritomix/app/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/veritomix/site.css">
+<link rel="stylesheet" href="/src/veritomix/thanks.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="phead"><div class="wrap"><h1>Thank you</h1>
+      <p class="lede">VeriTomiX stands on open data and open software made by other people. This page names them, says what they do for us and gives their licence.</p>
+      <nav class="ty-n" id="ty-nav" aria-label="On this page"></nav></div></section>
+    <div class="wrap" id="ty"></div>
+  </main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/veritomix/thanks.js"></script>
+</body>
+</html>

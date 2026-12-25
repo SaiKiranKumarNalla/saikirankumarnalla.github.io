@@ -710,7 +710,7 @@
       "text": "Modeller, simulators, Physics and Analyser on one map, with the run time of each scan and its score against the truth.",
       "alt": "Study window: modules joined by wires, an agent run marked done and four scored reconstructions",
       "src": "/media/veritomix/app/map.webp",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -736,7 +736,7 @@
       "text": "Pick a lesion, click where it belongs, and the image, the mask and the true uptake are saved together.",
       "alt": "Designer window: an abdomen from CT in three planes with its activity in red",
       "src": "/media/veritomix/app/designer.webp",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -756,7 +756,7 @@
       "text": "Fused planes, lesion tools, curves, voxel maps and phantom tests, on simulated or real series.",
       "alt": "Analyser window: axial, coronal and sagittal PET planes with a projection view",
       "src": "/media/veritomix/app/analyser.webp",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -790,7 +790,7 @@
       "text": "Move the tube voltage and current, then read each organ against its true CT number.",
       "alt": "CT bench window: an abdominal CT slice with the measured and true CT number of each organ",
       "src": "/media/veritomix/app/ct.webp",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -808,7 +808,7 @@
       "text": "One abdomen followed through four scanners: object, raw data, image and the measured over true activity.",
       "alt": "Study window: a CT-derived abdomen followed through four scanner models to a recovery curve",
       "src": "/media/veritomix/app/study.webp",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -878,8 +878,8 @@
         "Relative FDG uptake for every material"
       ],
       "use": "Lesions in realistic surroundings",
-      "note": "Outlined with TotalSegmentator. The skin is an assumed 2 mm shell. It is not a validated digital twin.",
-      "credit": "Anatomy from the public Colon Vascular CT dataset, Hrubovcak J. et al.,",
+      "note": "The skin is an assumed 2 mm shell. It is not a validated digital twin.",
+      "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
     },
     {
@@ -892,7 +892,8 @@
         "Six hot spheres: 10, 13, 17, 22, 28 and 37 mm"
       ],
       "use": "Image quality and recovery",
-      "note": ""
+      "note": "",
+      "owner": "Drawn by us from the published dimensions. “NEMA IEC PET Body Phantom” is a trademark of Data Spectrum Corporation. NEMA and IEC own their standards. We are not connected to either."
     },
     {
       "id": "nema-iec-body-cold",
@@ -904,7 +905,8 @@
         "Four hot spheres, with the 28 and 37 mm spheres cold"
       ],
       "use": "Hot and cold contrast",
-      "note": ""
+      "note": "",
+      "owner": "Drawn by us from the published dimensions. “NEMA IEC PET Body Phantom” is a trademark of Data Spectrum Corporation. NEMA and IEC own their standards. We are not connected to either."
     },
     {
       "id": "nema-iec-micro-spheres",
@@ -916,7 +918,8 @@
         "Spheres from 3.95 to 12.43 mm"
       ],
       "use": "The smallest lesion a scanner can show",
-      "note": ""
+      "note": "",
+      "owner": "Drawn by us from the published dimensions. “NEMA IEC PET Body Phantom” is a trademark of Data Spectrum Corporation. NEMA and IEC own their standards. We are not connected to either."
     },
     {
       "id": "nema-nu2-scatter",
@@ -928,7 +931,8 @@
         "Line source 45 mm off the axis"
       ],
       "use": "Scatter fraction and count losses",
-      "note": ""
+      "note": "",
+      "owner": "Drawn by us from the published dimensions. NEMA NU 2 is a standard of the National Electrical Manufacturers Association (NEMA). We are not connected to them."
     },
     {
       "id": "nema-nu2-sensitivity",
@@ -940,7 +944,8 @@
         "Line source tube inside"
       ],
       "use": "Scanner sensitivity",
-      "note": "The test removes the sleeves one at a time."
+      "note": "The test removes the sleeves one at a time.",
+      "owner": "Drawn by us from the published dimensions. NEMA NU 2 is a standard of the National Electrical Manufacturers Association (NEMA). We are not connected to them."
     },
     {
       "id": "nema-nu4-iq",
@@ -952,7 +957,8 @@
         "Five rods, 1 to 5 mm, and two cold chambers"
       ],
       "use": "Preclinical PET",
-      "note": ""
+      "note": "",
+      "owner": "Drawn by us from the published dimensions. NEMA NU 4 is a standard of the National Electrical Manufacturers Association (NEMA). We are not connected to them."
     },
     {
       "id": "jaszczak-deluxe",
@@ -964,7 +970,8 @@
         "Six cold spheres, 9.5 to 31.8 mm"
       ],
       "use": "Resolution tests",
-      "note": "Sphere heights are approximate."
+      "note": "Sphere heights are approximate.",
+      "owner": "Drawn by us from the published dimensions. The Jaszczak phantom is a product of Data Spectrum Corporation, whose name and design belong to them. We are not connected to them."
     },
     {
       "id": "uniform-cylinder",
@@ -976,7 +983,8 @@
         "5 kBq/mL everywhere"
       ],
       "use": "Uniformity and calibration",
-      "note": ""
+      "note": "",
+      "owner": "A plain cylinder, drawn by us."
     },
     {
       "id": "abs36-insert-4600",
@@ -990,7 +998,8 @@
       ],
       "use": "The simulations compared with real scans in Toulouse and Haifa",
       "note": "Two corners of each cube are open here, to show the target inside.",
-      "paper": "10.1101/2025.04.01.25325022"
+      "paper": "10.1101/2025.04.01.25325022",
+      "owner": "Our own design."
     },
     {
       "id": "abs36-insert",
@@ -1003,7 +1012,8 @@
       ],
       "use": "Repeating earlier results",
       "note": "Two corners of each cube are open here, to show the target inside.",
-      "paper": "10.1101/2025.04.01.25325022"
+      "paper": "10.1101/2025.04.01.25325022",
+      "owner": "Our own design."
     }
   ],
   "agentRun": {

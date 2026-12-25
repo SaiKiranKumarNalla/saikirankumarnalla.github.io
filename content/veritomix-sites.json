@@ -459,5 +459,65 @@
     "ctdi": 1.75
    }
   }
+ },
+ "brain": {
+  "about": "One saved run of 25 December 2026 with the MRI bench of CASSOULET at 3 T, on the brain of Luesebrink et al. (OpenNeuro ds003563, CC0). An 8 mm lesion (T1 1650 ms, T2 150 ms) in white matter. noise and cnr are measured in the white matter around it.",
+  "site": "brain",
+  "name": "Left frontal white matter",
+  "organ": "white matter",
+  "size": 8,
+  "shape": "lesion",
+  "rows": [
+   [
+    "Location",
+    "Left frontal white matter"
+   ],
+   [
+    "T1 and T2",
+    "1650 and 150 ms"
+   ],
+   [
+    "Around it",
+    "1084 and 69 ms"
+   ]
+  ],
+  "ax": [
+   62.24,
+   33.16,
+   3.16
+  ],
+  "co": [
+   62.24,
+   41.05,
+   3.16
+  ],
+  "sa": [
+   33.16,
+   41.05,
+   4.21
+  ],
+  "data": {
+   "t1": {
+    "lesion": 0.1435185968875885,
+    "wm": 0.22626978158950806,
+    "noise": 0.022032059729099274,
+    "cnr": 3.755944013595581,
+    "contrast": -0.36571913957595825
+   },
+   "t2": {
+    "lesion": 0.42739230394363403,
+    "wm": 0.19841119647026062,
+    "noise": 0.02628413587808609,
+    "cnr": 8.711760520935059,
+    "contrast": 1.1540734767913818
+   },
+   "flair": {
+    "lesion": 0.24561280012130737,
+    "wm": 0.1348918080329895,
+    "noise": 0.008661721833050251,
+    "cnr": 12.782792091369629,
+    "contrast": 0.8208132982254028
+   }
+  }
  }
 }

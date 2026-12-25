@@ -17,7 +17,7 @@ const QUESTION = { ...Object.fromEntries(data.chips), vessels: 'Do you have real
 const SITES = sites.sites;
 // A question is a flow, or a flow with a clinical location: "insert:duo".
 const question = (id) => { const [f, k] = id.split(':'); return k ? `Insert a synthetic lesion at this clinical location: ${SITES[k].name}` : QUESTION[f]; };
-const flowVars = (flow, k) => (k ? { ...SITES[k], site: k } : flow === 'dose' ? sites.dose : {});
+const flowVars = (flow, k) => (k ? { ...SITES[k], site: k } : sites[flow] || {});
 const WORDS = (s) => new Set((s.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => !['with', 'that', 'this', 'what', 'which', 'does', 'have', 'from', 'show', 'scan', 'make', 'where', 'want', 'could', 'would', 'about', 'your'].includes(w)));
 
 // Which saved run answers this text?
@@ -43,6 +43,7 @@ export function mountConsole(host, onFlow = () => {}) {
       <div class="cn-log" role="log" aria-label="A saved conversation in Positron between a user and their own AI" tabindex="0"></div>
       <form class="cn-f"><label class="cn-sr" for="cn-q">Ask for a study</label><input id="cn-q" type="text" maxlength="160" autocomplete="off" placeholder="Ask Positron, or say what to build"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <p class="cn-own">The AI behind Positron is your own: we do not make it. This page replays real saved runs, shortened.</p>
+      <p class="cn-own cn-cr">Abdomen images: segmentation by TotalSegmentator, CT from ColonVessels 2026, Hrubovcak et al., CC BY 4.0. Brain: Lüsebrink et al., OpenNeuro, CC0. <a href="/veritomix/thanks.html">Credits</a></p>
     </div>`;
   const pick = host.querySelector('.cn-pick'), crumb = host.querySelector('.cn-crumb'), track = host.querySelector('.cn-track');
   const who = (n) => { pick.innerHTML = `${logo(n)}<b>${n}</b>`; pick.setAttribute('aria-label', `${n} did this run. See which AI you can connect`); };
@@ -198,7 +199,7 @@ export function mountConsole(host, onFlow = () => {}) {
   });
   host.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { go(b.dataset.go, question(b.dataset.go)); log.focus({ preventScroll: true }); } });
   // The first run starts by itself when the screen is in view.
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); if (!run) go(data.start, question(data.start)); } }, { threshold: 0.35 });
+  const io = new IntersectionObserver((seenList) => { const e = seenList.at(-1); if (e.isIntersecting) { io.disconnect(); if (!run) go(data.start, question(data.start)); } }, { threshold: 0.35 });
   io.observe(host);
   // An example button starts a new conversation.
   return (id) => { run++; [...wake].forEach((f) => f()); log.replaceChildren(); return go(id, question(id)); };

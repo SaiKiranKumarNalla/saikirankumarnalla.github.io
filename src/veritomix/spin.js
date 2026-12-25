@@ -77,7 +77,7 @@ export function spinner(id, { auto = false, drag = true, label = '' } = {}) {
   still.onload = () => { if (!model) x.drawImage(still, 0, 0, W, H); };
   c.play = () => { if (reduce) return; s.goal = SPEED; if (model) wake(s); };
   c.pause = () => { s.goal = 0; };
-  new IntersectionObserver(([e]) => {
+  new IntersectionObserver((seenList) => { const e = seenList.at(-1);
     if (e.isIntersecting && !seen) {
       seen = true;
       still.src = `/media/veritomix/library/${id}.webp`;

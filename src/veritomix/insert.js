@@ -22,7 +22,7 @@ export function insertViews({ wait, vars, live, isFast }) {
         return `<figure class="pl-${k}"><svg data-p="${k}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} plane through the ${s.organ}"><image href="${SRC}${s.site}-${k}.webp" width="${w}" height="${h}"/>
           <line class="h" x2="${w}"/><line class="v" y2="${h}"/><g class="pl-les"><circle class="rip" cx="${cx}" cy="${cy}" r="${r * 2.6}"/><circle class="hot" cx="${cx}" cy="${cy}" r="${r}"/></g></svg><figcaption>${name}</figcaption></figure>`;
       }).join('')}
-        <div class="pl-box"><b>Lesion</b><span class="pl-chip"><i></i>${s.size} mm sphere</span><dl>${(s.rows || [['Location', s.name], ['True uptake', `${s.hot} kBq/mL`], ['Around it', `${s.bg.toFixed(1)} kBq/mL`]]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+        <div class="pl-box"><b>Lesion</b><span class="pl-chip"><i></i>${s.size} mm ${s.shape || 'sphere'}</span><dl>${(s.rows || [['Location', s.name], ['True uptake', `${s.hot} kBq/mL`], ['Around it', `${s.bg.toFixed(1)} kBq/mL`]]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
         <span class="pl-cur">${CURSOR}<i></i></span>`;
       cross(el, { ax: [50, 50], co: [50, 50], sa: [50, 50] });
       // the pictures of the next step and of the map, fetched while the cursor moves

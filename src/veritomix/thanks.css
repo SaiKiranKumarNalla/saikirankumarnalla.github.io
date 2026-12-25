@@ -1,0 +1,8 @@
+/* Thank you page (thanks.js). */
+.ty-n{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.ty-n a{padding:12px 20px;border-radius:999px;background:var(--line);color:var(--text);font-weight:600;font-size:.98rem;line-height:1.2;text-decoration:none}.ty-n a:hover{background:var(--btn);color:#fff}
+.ty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(24px,5vw,80px);padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.ty h2{font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.12;letter-spacing:-.03em}.ty h2+p{margin-top:14px;color:var(--muted)}
+.ty ul{margin:0;padding:0;list-style:none}.ty li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr);gap:8px 26px;padding:18px 0;border-bottom:1px solid var(--line)}.ty li:first-child{padding-top:4px}.ty li:last-child{border:0}
+.ty h3{font-size:1.06rem;line-height:1.35;letter-spacing:0}.ty h3 a{color:var(--text);text-decoration:underline;text-decoration-color:var(--btn);text-underline-offset:4px}.ty li p{color:var(--muted)}.ty li b{color:var(--text);font-weight:600;font-size:.95rem}
+.ty-e{max-width:72ch;padding:30px 0 clamp(60px,8vw,110px);border-top:1px solid var(--line);color:var(--muted)}
+@media (max-width:860px){.ty,.ty li{grid-template-columns:minmax(0,1fr)}.ty li{gap:5px}}

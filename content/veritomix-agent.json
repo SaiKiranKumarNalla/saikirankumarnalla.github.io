@@ -11,6 +11,10 @@
    "How low can the CT dose go before a liver lesion is lost?"
   ],
   [
+   "brain",
+   "Which MRI scan shows a small brain lesion best?"
+  ],
+  [
    "detect",
    "How small a lesion can each scanner find?"
   ],
@@ -33,7 +37,8 @@
   "cubes": "Claude Code",
   "pipe": "Antigravity",
   "insert": "Claude Code",
-  "dose": "Claude Code"
+  "dose": "Claude Code",
+  "brain": "Claude Code"
  },
  "flows": {
   "detect": [
@@ -1012,9 +1017,170 @@
      "cubes"
     ]
    ]
+  ],
+  "brain": [
+   [
+    "say",
+    "I will open the real brain, place a small lesion in the white matter and scan it three ways."
+   ],
+   [
+    "tool",
+    "Phantom library",
+    "Opened the human brain, from a 7 tesla scan"
+   ],
+   [
+    "place",
+    {
+     "step": 0,
+     "cap": "The Designer. The lesion goes into the left frontal white matter."
+    }
+   ],
+   [
+    "tool",
+    "Designer",
+    "Placed an 8 mm lesion"
+   ],
+   [
+    "tool",
+    "MRI",
+    "T1: inversion recovery, TR 2300, TI 1020 ms"
+   ],
+   [
+    "tool",
+    "MRI",
+    "T2: spin echo, TR 4000, TE 90 ms"
+   ],
+   [
+    "tool",
+    "MRI",
+    "FLAIR: TR 9000, TE 100, TI 2470 ms"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Simulator / MRI",
+     "step": 1,
+     "cap": "One slice at 3 tesla. The ring marks the lesion.",
+     "pics": [
+      [
+       "brain-t1",
+       "T1"
+      ],
+      [
+       "brain-t2",
+       "T2"
+      ],
+      [
+       "brain-flair",
+       "FLAIR"
+      ]
+     ]
+    }
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 2,
+     "cap": "The same spot, enlarged. Dark on T1, brighter on T2 and brightest on FLAIR.",
+     "pics": [
+      [
+       "brain-t1-z",
+       "T1"
+      ],
+      [
+       "brain-t2-z",
+       "T2"
+      ],
+      [
+       "brain-flair-z",
+       "FLAIR"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Measured the lesion against the white matter around it"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 3,
+     "cap": "Contrast to noise: how far the lesion stands out from the noise.",
+     "pics": [
+      [
+       "brain-t1-z",
+       "T1: 3.8"
+      ],
+      [
+       "brain-t2-z",
+       "T2: 8.7"
+      ],
+      [
+       "brain-flair-z",
+       "FLAIR: 12.8"
+      ]
+     ]
+    }
+   ],
+   [
+    "table",
+    [
+     "Scan",
+     "Lesion against white matter",
+     "Contrast to noise"
+    ],
+    [
+     [
+      "T1",
+      "37 % darker",
+      "3.8"
+     ],
+     [
+      "T2",
+      "115 % brighter",
+      "8.7"
+     ],
+     [
+      "FLAIR",
+      "82 % brighter",
+      "12.8"
+     ]
+    ]
+   ],
+   [
+    "say",
+    "FLAIR shows this lesion best, with a contrast to noise of 12.8, against 8.7 on T2 and 3.8 on T1. FLAIR also removes the bright fluid, so nothing beside the lesion competes with it."
+   ],
+   [
+    "note",
+    "One simulated scan each. The noise level was chosen for each scan, so the numbers compare these settings, not every MRI scanner. Tissue values are typical ones from the literature."
+   ],
+   [
+    "gui",
+    "The brain, the lesion and the three scans stay open as one study."
+   ],
+   [
+    "ask",
+    [
+     "dose",
+     "insert:duo",
+     "detect"
+    ]
+   ]
   ]
  },
  "match": [
+  [
+   "brain",
+   "\\bbrain\\b|white matter|flair|\\bhead (mri|scan)|cortex|\\bmri\\b|t1 and t2"
+  ],
   [
    "dose",
    "\\bdose|\\bmas\\b|\\bct scan|low.?dose|tube current|radiation"
@@ -1188,6 +1354,12 @@
    "Compare",
    "Analyse",
    "Improve"
+  ],
+  "brain": [
+   "Place",
+   "Scan",
+   "Look closer",
+   "Analyse"
   ]
  },
  "examples": [
@@ -1200,6 +1372,11 @@
    "dose",
    "CT dose",
    "Below is an example of a CT dose simulation: the same slice is scanned at four dose levels, to see when a faint liver lesion is lost."
+  ],
+  [
+   "brain",
+   "Brain MRI",
+   "Below is an example of a brain MRI simulation: a small lesion is placed in a real brain and scanned with T1, T2 and FLAIR, to see which one shows it best."
   ],
   [
    "detect",

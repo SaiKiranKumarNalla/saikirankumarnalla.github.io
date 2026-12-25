@@ -1,0 +1,53 @@
+{
+  "groups": [
+    { "id": "data", "title": "People and open data", "text": "Real anatomy on this site exists because these teams, and the people they scanned, shared it.", "rows": [
+      ["ColonVessels 2026", "The CT and vessels behind our abdomen phantom. Hrubovcak, Strakos, Kubicek and colleagues. We added tissues, activity and an assumed skin.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.17407158"],
+      ["Carotid bifurcation models", "143 real carotid arteries. Eulzer, Richter, Probst, Hundertmark and Lawonn. We added the colours.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.23593571"],
+      ["Human brain phantom, 7 tesla", "The real brain behind our simulated brain MRI. Lüsebrink, Mattern, Yakupov, Acosta-Cabronero, Ashtarayeh, Oeltze-Jafra and Speck.", "CC0", "https://doi.org/10.18112/openneuro.ds003563.v1.0.1"],
+      ["DEPICT-RH, Multimodal-HC", "Whole-body dynamic FDG PET, CT and MRI used in our case studies. Hinge and colleagues.", "CC BY 4.0", ""]
+    ] },
+    { "id": "owners", "title": "Phantom makers and standards", "text": "We drew these phantoms from published dimensions. The names and designs belong to their owners, and we are not connected to them.", "rows": [
+      ["NEMA IEC PET Body Phantom", "The body phantom with hot and cold spheres.", "Trademark of Data Spectrum Corporation", "https://spect.com/our-products/nema-iec-pet-body-phantom"],
+      ["Jaszczak phantom", "Cold rods and spheres for resolution tests.", "Product of Data Spectrum Corporation", "https://spect.com/"],
+      ["NEMA NU 2 and NU 4", "Test methods for PET scanners.", "Standards of NEMA", "https://www.nema.org/"],
+      ["IEC 61675-1", "Test methods for PET scanners.", "Standard of the IEC", "https://www.iec.ch/"]
+    ] },
+    { "id": "imaging", "title": "Imaging and simulation", "text": "The software that CASSOULET Engine uses or can connect to. Items marked optional are installed separately.", "rows": [
+      ["TotalSegmentator", "Outlined the organs of the abdomen phantom. Wasserthal et al., Radiology: AI 2023.", "Apache 2.0", "https://github.com/wasserth/TotalSegmentator"],
+      ["FreeSurfer", "Made the brain surfaces that came with the brain data.", "FreeSurfer licence", "https://surfer.nmr.mgh.harvard.edu/"],
+      ["parallelproj", "PET projector with time of flight. Schramm and Thielemans.", "Apache 2.0", "https://github.com/KUL-recon-lab/libparallelproj"],
+      ["PyTomography", "Image reconstruction, optional. Polson et al., SoftwareX 2024.", "MIT", "https://github.com/PyTomography/PyTomography"],
+      ["DeepInverse", "Learned image reconstruction.", "BSD 3-Clause", "https://github.com/deepinv/deepinv"],
+      ["PETSIRD", "Open format for PET raw data.", "Apache 2.0", "https://github.com/ETSInitiative/PETSIRD"],
+      ["SpekPy", "X-ray spectra for CT.", "MIT", "https://bitbucket.org/spekpy/spekpy_release"],
+      ["SimpleITK and elastix", "Image registration. Lowekamp et al. 2013, Klein et al. 2010.", "Apache 2.0", "https://simpleitk.org/"],
+      ["PyRadiomics", "Radiomics features. Van Griethuysen et al., Cancer Research 2017.", "BSD 3-Clause", "https://github.com/AIM-Harvard/pyradiomics"],
+      ["NiBabel and pydicom", "Read and write NIfTI and DICOM.", "MIT", "https://nipy.org/nibabel/"]
+    ] },
+    { "id": "physics", "title": "Drawing, meshing and flow", "text": "", "rows": [
+      ["Open CASCADE Technology", "The CAD kernel of the Modeller. This product uses Open CASCADE Technology.", "LGPL 2.1 with the Open CASCADE exception", "https://dev.opencascade.org/"],
+      ["cadquery-ocp", "Connects Python to Open CASCADE.", "Apache 2.0", "https://github.com/CadQuery/OCP"],
+      ["scikit-fem", "The built-in flow and transport solver. Gustafsson and McBain, JOSS 2020.", "BSD 3-Clause", "https://github.com/kinnala/scikit-fem"],
+      ["Gmsh", "Makes the meshes, as a separate program. Geuzaine and Remacle 2009.", "GPL 2.0 or later", "https://gmsh.info/"],
+      ["meshio and trimesh", "Read and repair meshes.", "MIT", "https://github.com/nschloe/meshio"],
+      ["VTK", "3D views and cuts.", "BSD 3-Clause", "https://vtk.org/"],
+      ["FEniCSx", "Another flow solver, optional.", "LGPL 3.0 or later", "https://fenicsproject.org/"],
+      ["OpenFOAM", "Another flow solver, optional.", "GPL 3.0 or later", "https://openfoam.org/"]
+    ] },
+    { "id": "base", "title": "Foundations", "text": "", "rows": [
+      ["NumPy, SciPy, scikit-image and Numba", "Numbers, images and speed.", "BSD", "https://numpy.org/"],
+      ["PyTorch", "Reconstruction on the graphics card.", "BSD 3-Clause", "https://pytorch.org/"],
+      ["Matplotlib", "Figures.", "Matplotlib licence, based on PSF", "https://matplotlib.org/"],
+      ["FastAPI and Pydantic", "The local server.", "MIT", "https://fastapi.tiangolo.com/"],
+      ["Uvicorn and Starlette", "The local server.", "BSD 3-Clause", "https://www.uvicorn.org/"],
+      ["Model Context Protocol SDK", "Connects your own AI.", "MIT", "https://modelcontextprotocol.io/"],
+      ["React, CodeMirror and xterm.js", "The windows, editor and terminal.", "MIT", "https://react.dev/"]
+    ] },
+    { "id": "site", "title": "This website", "text": "", "rows": [
+      ["three.js", "Every 3D view on these pages.", "MIT", "https://threejs.org/"],
+      ["Vite", "Builds the pages.", "MIT", "https://vite.dev/"],
+      ["Hanken Grotesk and JetBrains Mono", "The typefaces.", "SIL Open Font License 1.1", "https://fonts.google.com/specimen/Hanken+Grotesk"]
+    ] }
+  ],
+  "note": "Licences checked in December 2026. Each project's own licence text is the one that counts. Product names and logos, including those of the AI tools, belong to their owners. If we missed you or got something wrong, please write to us."
+}

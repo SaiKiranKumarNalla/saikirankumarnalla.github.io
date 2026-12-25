@@ -37,6 +37,7 @@
 .cn .cn-you:first-child{margin-top:0}
 .cn .cn-say{color:#eaf1fa;font-size:1.05rem;line-height:1.55;max-width:58ch}
 .cn .cn-by{margin-bottom:-8px;color:var(--c-mut);font-size:.9rem}.cn-by b{color:#eaf1fa;font-weight:600}
+.cn .cn-cr{margin-top:-8px}.cn .cn-cr a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cn .cn-own{padding:0 24px 16px;color:var(--c-mut);font-size:.88rem;line-height:1.45}
 .cn .cn-note{padding-left:14px;border-left:2px solid #ffb35c;color:var(--c-mut);font-size:.94rem;line-height:1.5}
 .cn-tool{position:relative;display:flex;align-items:baseline;gap:10px;font-size:.98rem;color:var(--c-mut)}
@@ -93,7 +94,7 @@
 .cn-rods .m{fill-opacity:0}.cn-rods .t,.cn-rods .m{transition:fill-opacity .5s calc(var(--i)*.09s)}
 .cn-rods.measured .m{fill-opacity:1}.cn-rods.measured .t{fill-opacity:0}
 @media (max-width:1000px){
-  .cn{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46fr) minmax(0,54fr);height:min(960px,96svh);min-height:720px;border-radius:24px}
+  .cn{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46fr) minmax(0,54fr);height:min(1010px,104svh);min-height:780px;border-radius:24px}
   .cn-r{border-right:0;border-bottom:1px solid var(--c-line)}.cn .cn-cap{padding:9px 18px;font-size:.86rem}
 }
 @media (max-width:640px){

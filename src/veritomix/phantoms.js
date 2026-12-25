@@ -10,7 +10,7 @@ const open = (p, from) => {
   const w = document.createElement('div');
   w.className = 'lq sheet';
   w.innerHTML = `<button type="button" class="lq-x" aria-label="Close">×</button><div class="sheet-in"><div></div><div><h2>${p.name}</h2><p>${p.standard}</p>
-    <ul>${p.facts.map((f) => `<li>${f}</li>`).join('')}</ul><p><b>Good for:</b> ${p.use}.</p>${p.note ? `<small>${p.note}</small>` : ''}${credit(p)}</div></div>`;
+    <ul>${p.facts.map((f) => `<li>${f}</li>`).join('')}</ul><p><b>Good for:</b> ${p.use}.</p>${p.note ? `<small>${p.note}</small>` : ''}${p.owner ? `<small>${p.owner}</small>` : ''}${credit(p)}</div></div>`;
   w.querySelector('.sheet-in > div').append(spinner(p.id, { auto: true, label: `${p.name}, turning. Drag to rotate.` }));
   popup(w, p.name, from);
   w.querySelector('.lq-x').focus({ preventScroll: true });

@@ -13,7 +13,7 @@ import { phantomCategory } from '../page3d/veritomix-phantom.js';
 const CENTRE = [-13, 197, -788]; // the body surface, in the CT's own millimetres
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The coronal slices: millimetres of one cell, its middle (x, z) and the depth (y) of the first and last slice.
-const CORONAL = { size: [437.76, 528.96], mid: [-4, -788.4], y: [132, 237], n: 16, cell: [384, 464] };
+const CORONAL = { size: [437.76, 528.96], mid: [-4, -788.4], y: [132, 237], n: 16, cols: 4, cell: [384, 464] };
 const depth = (t) => CORONAL.y[0] + t * (CORONAL.y[1] - CORONAL.y[0]); // t: 0 at the back, 1 at the front
 
 let glb;
@@ -21,7 +21,7 @@ const anatomy = () => (glb ||= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder
 const sheets = {};
 export const sheet = (id) => (sheets[id] ||= (async () => {
   const im = new Image();
-  im.src = `/media/veritomix/scan/${id}.webp`;
+  im.src = `/media/veritomix/${id}.webp`;
   await im.decode();
   return im;
 })().catch((e) => { delete sheets[id]; throw e; }));
@@ -130,7 +130,7 @@ export async function createBody(host, { fit = 0.9, wide = 0.47, drop = 0, split
   const loop = (t) => { draw(t); st.raf = st.on && !reduce ? requestAnimationFrame(loop) : 0; };
   const kick = () => { if (!st.raf) { st.last = performance.now(); if (reduce) { draw(st.last); } else if (st.on) st.raf = requestAnimationFrame(loop); } };
   new ResizeObserver(() => { size2(); draw(performance.now()); }).observe(host);
-  new IntersectionObserver(([e]) => { st.on = e.isIntersecting; if (!st.on) { cancelAnimationFrame(st.raf); st.raf = 0; } else kick(); }).observe(host);
+  new IntersectionObserver((seenList) => { const e = seenList.at(-1); st.on = e.isIntersecting; if (!st.on) { cancelAnimationFrame(st.raf); st.raf = 0; } else kick(); }).observe(host);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(st.raf); st.raf = 0; } else kick(); });
 
   const api = {
@@ -140,7 +140,7 @@ export async function createBody(host, { fit = 0.9, wide = 0.47, drop = 0, split
     // 'pet', 'ct' or 'mri'. The picture is fetched the first time it is asked for; the last one asked for wins.
     async setView(id) {
       st.want = id;
-      const u = layers[id].material.uniforms, im = await sheet(id);
+      const u = layers[id].material.uniforms, im = await sheet(`scan/${id}`);
       if (!u.map.value) u.map.value = tex(im);
       if (st.want === id) { st.view = id; kick(); }
     },
@@ -198,11 +198,11 @@ export async function createCut(host) {
 }
 
 // One image of the sheet on a canvas, at depth t. Neighbouring slices fade into each other.
-export function paintSlice(canvas, im, t) {
-  const g = canvas.getContext('2d'), [w, h] = CORONAL.cell, k = t * (CORONAL.n - 1), a = Math.floor(k), f = Math.min(1, Math.max(0, (k - a - 0.25) * 2));
-  const put = (n, alpha) => { g.globalAlpha = alpha; g.drawImage(im, (n % 4) * w, Math.floor(n / 4) * h, w, h, 0, 0, w, h); };
+export function paintSlice(canvas, im, t, S = CORONAL) {
+  const g = canvas.getContext('2d'), [w, h] = S.cell, m = S.cols, k = t * (S.n - 1), a = Math.floor(k), f = Math.min(1, Math.max(0, (k - a - 0.25) * 2));
+  const put = (n, alpha) => { g.globalAlpha = alpha; g.drawImage(im, (n % m) * w, Math.floor(n / m) * h, w, h, 0, 0, w, h); };
   g.clearRect(0, 0, w, h); put(a, 1);
-  if (f > 0 && a < CORONAL.n - 1) put(a + 1, f);
+  if (f > 0 && a < S.n - 1) put(a + 1, f);
 }
 
 // The line between the two views: drag it, tap anywhere on the picture, or use the arrow keys.

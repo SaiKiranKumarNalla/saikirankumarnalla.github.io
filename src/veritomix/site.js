@@ -44,14 +44,18 @@ themeBtn.addEventListener('click', () => {
 });
 sync();
 
+// The credit that goes with every picture of the abdomen phantom: <p data-src="abdomen"></p>.
+export const ABDOMEN = 'Abdomen phantom: segmentation performed with <a href="https://github.com/wasserth/TotalSegmentator" target="_blank" rel="noopener">TotalSegmentator</a> (Apache 2.0). CT from <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">ColonVessels 2026</a>, Hrubovcak et al., Zenodo, CC BY 4.0, changed by us. The scans are simulated.';
+document.querySelectorAll('[data-src="abdomen"]').forEach((p) => { p.innerHTML = ABDOMEN; });
+
 const foot = document.getElementById('foot');
 foot.className = 'foot';
 foot.innerHTML = `<div class="wrap"><div class="foot-in">
   <div>${logo()}<p>Two research products for medical imaging:<br>CASSOULET Engine and VeriTomiX AI Bench.</p></div>
   <div><h2>Site</h2><ul>${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
-  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/ai-bench.html#theratrace">TheraTrace preprint</a></li><li><a href="/veritomix/#software">Software screens</a></li></ul></div>
+  <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/ai-bench.html#theratrace">TheraTrace preprint</a></li><li><a href="/veritomix/#software">Software screens</a></li><li><a href="/veritomix/thanks.html">Thank you and licences</a></li></ul></div>
   <div><h2>Contact</h2><ul><li><a href="${DEMO}">Request a demo</a></li><li><a href="/veritomix/#team">Team</a></li><li><a href="${PORTFOLIO}">Sai Nalla's portfolio</a></li></ul></div></div>
-  <p class="foot-b">VeriTomiX is an independent research entity, not a registered company. The software is for research use only. It is not a medical device and must not be used for diagnosis. Scanner models are built from published specifications, not vendor system models. Scanner names belong to their owners.</p></div>`;
+  <p class="foot-b">VeriTomiX is an independent research entity, not a registered company. The software is for research use only. It is not a medical device and must not be used for diagnosis. Scanner models are built from published specifications, not vendor system models. Scanner and phantom names belong to their owners. <a href="/veritomix/thanks.html">Credits and licences</a></p></div>`;
 // One setting moves every GitHub link (content/veritomix-site.json).
 document.querySelectorAll('a[href^="https://github.com/SaiKiranKumarNalla/"]').forEach((a) => { a.href = a.href.replace('https://github.com/SaiKiranKumarNalla', site.github); });
 mail();

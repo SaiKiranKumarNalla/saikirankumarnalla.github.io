@@ -59,7 +59,7 @@ export function mountAgent(host) {
   });
   show(0);
   new ResizeObserver(wires).observe(body);
-  new IntersectionObserver(([e]) => {
+  new IntersectionObserver((seenList) => { const e = seenList.at(-1);
     clearInterval(timer);
     host.classList.toggle('auto', auto && e.isIntersecting);
     if (auto && e.isIntersecting) timer = setInterval(() => show(cur + 1), 4200);

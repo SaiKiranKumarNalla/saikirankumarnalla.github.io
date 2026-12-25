@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const loop = (c, draw) => {
   let raf = 0;
   const x = c.getContext('2d'), go = (t) => { draw(x, c.width, c.height, t / 1000); if (!reduce) raf = requestAnimationFrame(go); };
-  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(go); }).observe(c);
+  new IntersectionObserver((seenList) => { const e = seenList.at(-1); cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(go); }).observe(c);
 };
 const heat = (v) => `hsl(${216 - 26 * v} 95% ${32 + 48 * v}%)`;
 // Exact pipe flow: speed = 1 - r² across the tube.

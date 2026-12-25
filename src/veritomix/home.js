@@ -59,22 +59,27 @@ const play = mountConsole($('console'), (flow) => {
 });
 exs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) play(b.dataset.x); });
 
-// ── One slice, three scans: the phantom and its CT, PET and MRI move together. Loads when it comes near the screen.
-const cuts = $('slices');
-new IntersectionObserver(async ([e], io) => {
-  if (!e.isIntersecting) return;
-  io.disconnect();
-  const { createCut, paintSlice, sheet } = await import('./body.js'), ids = ['ct', 'pet', 'mri'], at = $('cut-at'), play = $('cut-play');
-  const [set, ...im] = await Promise.all([createCut($('cut')), ...ids.map(sheet)]);
-  let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, raf = 0, last = 0, phase = 0;
-  const show = (t) => { set(t); ids.forEach((id, i) => paintSlice($(`cut-${id}`), im[i], t)); };
-  const loop = (now) => { phase += Math.min(0.05, (now - last) / 1000) * 0.5; last = now; const t = 0.5 + 0.5 * Math.sin(phase); at.value = Math.round(t * 1000); show(t); raf = requestAnimationFrame(loop); };
-  const go = () => { cancelAnimationFrame(raf); raf = 0; if (on && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
-  play.addEventListener('click', () => { on = !on; phase = Math.asin(at.value / 500 - 1); go(); });
-  at.addEventListener('input', () => { on = false; go(); show(at.value / 1000); });
-  new IntersectionObserver(([x]) => { seen = x.isIntersecting; go(); }).observe(cuts);
-  show(0.5); cuts.classList.add('ready');
-}, { rootMargin: '500px' }).observe(cuts);
+// ── Two cut-open bodies, each with three screens that follow the same slice. Each loads when it comes near the screen.
+// id: the section; model(): makes the 3D and returns set(t); pics: its image sheets, one per <canvas data-k>; grid: how a sheet is laid out.
+function reel(id, model, pics) {
+  const cuts = $(id), q = (s) => cuts.querySelector(s);
+  new IntersectionObserver(async (seenList, io) => { const e = seenList.at(-1);
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const { paintSlice, sheet } = await import('./body.js'), at = q('input'), play = q('button'), screens = pics.map((p) => q(`[data-k="${p.split('/')[1]}"]`));
+    const [{ set, grid }, ...im] = await Promise.all([model(q('.cuts-3'), screens), ...pics.map(sheet)]);
+    let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, raf = 0, last = 0, phase = 0;
+    const show = (t) => { screens.forEach((c, i) => paintSlice(c, im[i], t, grid)); set(t); };
+    const loop = (now) => { phase += Math.min(0.05, (now - last) / 1000) * 0.5; last = now; const t = 0.5 + 0.5 * Math.sin(phase); at.value = Math.round(t * 1000); show(t); raf = requestAnimationFrame(loop); };
+    const go = () => { cancelAnimationFrame(raf); raf = 0; if (on && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    play.addEventListener('click', () => { on = !on; phase = Math.asin(at.value / 500 - 1); go(); });
+    at.addEventListener('input', () => { on = false; go(); show(at.value / 1000); });
+    new IntersectionObserver((seenList) => { const x = seenList.at(-1); seen = x.isIntersecting; go(); }).observe(cuts);
+    show(0.5); cuts.classList.add('ready');
+  }, { rootMargin: '500px' }).observe(cuts);
+}
+reel('slices', async (host) => ({ set: await (await import('./body.js')).createCut(host) }), ['scan/ct', 'scan/pet', 'scan/mri']);
+reel('brain', async (host, [t1]) => { const m = await import('./brain.js'); return { set: await m.createBrain(host, t1), grid: m.AXIAL }; }, ['brain/t1', 'brain/t2', 'brain/flair']);
 
 // ── Modules: the list on the left changes the window on the right.
 const MODS = [
