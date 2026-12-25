@@ -1084,7 +1084,7 @@
     {
      "at": "Reading / Analyser",
      "step": 2,
-     "cap": "The same spot, enlarged. Dark on T1, brighter on T2 and brightest on FLAIR.",
+     "cap": "The same spot, enlarged. Dark on T1, bright on T2 and FLAIR.",
      "pics": [
       [
        "brain-t1-z",
@@ -1116,15 +1116,15 @@
      "pics": [
       [
        "brain-t1-z",
-       "T1: 3.8"
+       "T1: 4.9"
       ],
       [
        "brain-t2-z",
-       "T2: 8.7"
+       "T2: 9.5"
       ],
       [
        "brain-flair-z",
-       "FLAIR: 12.8"
+       "FLAIR: 11.5"
       ]
      ]
     }
@@ -1139,28 +1139,28 @@
     [
      [
       "T1",
-      "37 % darker",
-      "3.8"
+      "36 % darker",
+      "4.9"
      ],
      [
       "T2",
-      "115 % brighter",
-      "8.7"
+      "117 % brighter",
+      "9.5"
      ],
      [
       "FLAIR",
       "82 % brighter",
-      "12.8"
+      "11.5"
      ]
     ]
    ],
    [
     "say",
-    "FLAIR shows this lesion best, with a contrast to noise of 12.8, against 8.7 on T2 and 3.8 on T1. FLAIR also removes the bright fluid, so nothing beside the lesion competes with it."
+    "FLAIR shows this lesion best, with a contrast to noise of 11.5, against 9.5 on T2 and 4.9 on T1. FLAIR also removes the bright fluid, so nothing beside the lesion competes with it."
    ],
    [
     "note",
-    "One simulated scan each. The noise level was chosen for each scan, so the numbers compare these settings, not every MRI scanner. Tissue values are typical ones from the literature."
+    "One simulated scan each. The noise level was chosen for each scan, so the numbers compare these settings, not every MRI scanner. Tissue values are typical ones from the literature, and the fine detail comes from the volunteer's real T1."
    ],
    [
     "gui",

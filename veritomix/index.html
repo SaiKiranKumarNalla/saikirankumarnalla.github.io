@@ -58,13 +58,14 @@
     </div></section>
 
     <section class="cuts" id="brain"><div class="wrap">
-      <div class="sh"><h2>A real brain, three MRI scans</h2><p>Every fold comes from a real person's brain. CASSOULET Engine scans it at 3 tesla, and T1, T2 and FLAIR show the same slice.</p></div>
+      <div class="sh"><h2>A real brain, scanned and simulated</h2><p>First the volunteer's real scan, then three scans of the same brain simulated by CASSOULET Engine. All four show the same slice, so you can judge the simulation yourself.</p></div>
       <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Brain</b> drag to turn</figcaption></figure>
-        <figure><canvas data-k="t1" width="352" height="432" role="img" aria-label="Simulated T1 brain MRI, axial slice"></canvas><figcaption><b>T1</b> fluid is dark</figcaption></figure>
-        <figure><canvas data-k="t2" width="352" height="432" role="img" aria-label="Simulated T2 brain MRI, axial slice"></canvas><figcaption><b>T2</b> fluid is bright</figcaption></figure>
-        <figure><canvas data-k="flair" width="352" height="432" role="img" aria-label="Simulated FLAIR brain MRI, axial slice"></canvas><figcaption><b>FLAIR</b> fluid is removed</figcaption></figure></div>
+        <figure class="real"><canvas data-k="real" width="352" height="432" role="img" aria-label="Real T1 brain MRI of the volunteer, axial slice"></canvas><figcaption><b>Real T1</b> 7 tesla</figcaption></figure>
+        <figure><canvas data-k="t1" width="352" height="432" role="img" aria-label="Simulated T1 brain MRI, axial slice"></canvas><figcaption><b>Simulated T1</b> 3 tesla</figcaption></figure>
+        <figure><canvas data-k="t2" width="352" height="432" role="img" aria-label="Simulated T2 brain MRI, axial slice"></canvas><figcaption><b>Simulated T2</b> fluid is bright</figcaption></figure>
+        <figure><canvas data-k="flair" width="352" height="432" role="img" aria-label="Simulated FLAIR brain MRI, axial slice"></canvas><figcaption><b>Simulated FLAIR</b> fluid is dark</figcaption></figure></div>
       <div class="cuts-c"><button type="button" aria-label="Pause">Pause</button><label><span>Low</span><input type="range" min="0" max="1000" value="500" aria-label="Height of the slice, from low to the top of the head"><span>Top</span></label></div>
-      <p class="small cr">Brain: Lüsebrink et al., 7 tesla human phantom, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. The scans are simulated, and the face is not shown.</p>
+      <p class="small cr">Brain: Lüsebrink et al., 7 tesla human phantom, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. The simulation takes the tissue borders, the fine detail and the blood vessels from the real T1 with its noise removed, so these match by design. The T1, T2 and FLAIR contrast is calculated, and the noise is added to the raw data. Grey matter is 54 % as bright as white matter in the real T1 and 49 % in the simulated one. The face is not shown.</p>
     </div></section>
 
     <section class="sec alt" id="software"><div class="wrap">
@@ -78,7 +79,7 @@
       <ul id="qs"></ul>
     </div></section>
 
-    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Eleven phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
+    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Twelve phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
       <div class="strip-r" id="strip"></div></section>
 
     <section class="sec" id="evidence"><div class="wrap">

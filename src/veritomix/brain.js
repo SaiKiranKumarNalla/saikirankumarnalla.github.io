@@ -1,5 +1,6 @@
 // The real brain, cut open at the slice that the three MRI screens show. Data: Luesebrink et al., OpenNeuro ds003563, CC0.
 //   brain/cortex.bin          both hemispheres (FreeSurfer surfaces), cerebellum and brain stem; gzip of 16-bit points, shade and faces.
+//   brain/real.webp           the volunteer's real T1 at 7 T, the same 20 slices.
 //   brain/{t1,t2,flair}.webp  20 axial slices each (5 x 4, from the eyes' upper edge to the top, alpha = the head), simulated by
 //                             CASSOULET Engine at 3 T from tissue maps of that brain. The face is never part of them.
 import * as THREE from 'three';
@@ -24,6 +25,14 @@ const load = () => (parts ||= (async () => {
   }
   return out;
 })().catch((e) => { parts = null; throw e; }));
+
+// The whole brain, uncut, in the pose of the other phantoms: head up, seen from the front.
+export async function brainModel() {
+  const g = new THREE.Group(), skin = new THREE.MeshStandardMaterial({ color: 0xffcdbf, vertexColors: true, roughness: 0.5 });
+  (await load()).forEach((p) => g.add(new THREE.Mesh(p, skin)));
+  g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)));
+  return g;
+}
 
 // host: a positioned element. face: the canvas whose picture lies on the cut. Returns set(t), t from 0 (low) to 1 (top).
 export async function createBrain(host, face) {

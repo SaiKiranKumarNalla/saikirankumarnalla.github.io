@@ -883,6 +883,22 @@
       "doi": "10.5281/zenodo.17407158"
     },
     {
+      "id": "human-brain",
+      "name": "Brain from 7 tesla MRI",
+      "group": "Real anatomy",
+      "standard": "One volunteer, published open data",
+      "facts": [
+        "12 surfaces: cortex and white matter, cerebellum, brain stem, ventricles and deep nuclei",
+        "12 tissues on a 0.5 × 0.5 × 1 mm grid",
+        "Relative FDG uptake for every tissue"
+      ],
+      "use": "Brain MRI and FDG PET",
+      "note": "The skull and scalp are assumed shells of 6 and 5 mm, and the face is not included. It is not a validated digital twin.",
+      "credit": "Brain by Lüsebrink et al., human phantom, OpenNeuro ds003563. Surfaces made with FreeSurfer.",
+      "doi": "10.18112/openneuro.ds003563.v1.0.1",
+      "licence": "CC0"
+    },
+    {
       "id": "nema-iec-body",
       "name": "NEMA IEC body",
       "group": "Standard tests",

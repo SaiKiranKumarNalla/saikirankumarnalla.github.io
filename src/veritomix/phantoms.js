@@ -5,7 +5,7 @@ import { popup } from './liquid.js';
 import { spinner } from './spin.js';
 
 const L = vtx.library, $ = (s) => document.querySelector(s);
-const credit = (p) => (p.credit ? `<small>${p.credit} <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">doi:${p.doi}</a>, CC BY 4.0.</small>` : '') + (p.paper ? `<small>Described in our preprint, <a href="https://doi.org/${p.paper}" target="_blank" rel="noopener">medRxiv ${p.paper}</a>.</small>` : '');
+const credit = (p) => (p.credit ? `<small>${p.credit} <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">doi:${p.doi}</a>, ${p.licence || 'CC BY 4.0'}.</small>` : '') + (p.paper ? `<small>Described in our preprint, <a href="https://doi.org/${p.paper}" target="_blank" rel="noopener">medRxiv ${p.paper}</a>.</small>` : '');
 const open = (p, from) => {
   const w = document.createElement('div');
   w.className = 'lq sheet';
@@ -18,10 +18,10 @@ const open = (p, from) => {
 $('#hero-spin').append(spinner('abdominal-ct', { auto: true, label: 'Abdominal phantom built from CT, turning. Drag to rotate.' }));
 
 const grid = $('#grid');
-L.forEach((p, i) => {
+L.forEach((p) => {
   const b = document.createElement('button');
   b.type = 'button'; b.dataset.group = p.group;
-  if (i === 1 || p.group === 'Porous') b.className = 'big';
+  if (p.group !== 'Standard tests') b.className = 'big'; // four large and eight small ones fill the rows
   const s = spinner(p.id, { drag: false });
   b.append(s);
   b.insertAdjacentHTML('beforeend', `<b>${p.name}</b><span>${p.standard}</span>`);

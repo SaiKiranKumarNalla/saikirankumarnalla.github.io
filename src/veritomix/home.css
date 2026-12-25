@@ -38,7 +38,7 @@
 .cuts figure{display:flex;flex-direction:column;margin:0;min-width:0}.cuts canvas{display:block;width:100%}.cuts-g>figure>canvas{height:auto;border-radius:16px;background:#000;box-shadow:0 0 0 1px #24385a}[data-k="pet"]{background:#fff}
 .cuts-3{position:relative;flex:1;min-height:0}.cuts-3 canvas{position:absolute;inset:0;height:100%}
 .cuts figcaption{margin-top:12px;color:#9fb2cc;font-size:1rem}.cuts figcaption b{margin-right:6px;color:#fff;font-weight:600}
-#brain{padding-top:0}#brain .cuts-3{cursor:grab;touch-action:pan-y}#brain .cuts-3:active{cursor:grabbing}.cuts .cr{margin-top:24px;max-width:90ch;color:#9fb2cc}.cuts .cr a{color:#cfe3ff}#brain .cuts-g>figure>canvas{background:#000}
+#brain{padding-top:0}#brain .cuts-3{cursor:grab;touch-action:pan-y}#brain .cuts-3:active{cursor:grabbing}.cuts .cr{margin-top:24px;max-width:90ch;color:#9fb2cc}.cuts .cr a{color:#cfe3ff}#brain .cuts-g>figure>canvas{background:#000}#brain .cuts-g{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr))}#brain .real canvas{box-shadow:0 0 0 2px #57a5ff}
 .cuts-c{display:flex;align-items:center;gap:24px;margin-top:26px}.cuts-c button{min-width:98px;min-height:46px;border:0;border-radius:999px;background:#1463d6;color:#fff;font:600 1rem/1 var(--font);cursor:pointer}
 .cuts-c label{display:flex;flex:1;align-items:center;gap:14px;color:#b9c9de}.cuts-c input{flex:1;min-width:0;height:44px;accent-color:#4ba6ff;cursor:pointer}
 
@@ -76,4 +76,4 @@
   .mods-l{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.mods-l button{flex:none;width:auto;padding:0;border:0}.mods-l span{display:none !important}
   .mods-l b{padding:12px 17px;border-radius:999px;background:var(--line);color:var(--text);font-size:1rem;letter-spacing:0}.mods-l [aria-selected="true"] b{background:var(--btn);color:#fff;transform:none}
 }
-@media (max-width:900px){.cuts-g{grid-template-columns:repeat(3,minmax(0,1fr))}.cuts-b{grid-column:1/-1}.cuts-3{flex:none;height:330px}.cuts-g>figure>canvas{border-radius:10px}.cuts figcaption{margin-top:8px;font-size:.88rem}.cuts-c{gap:14px}.exs p{min-height:6.2em}.exs .ph-f button{padding:11px 15px}}
+@media (max-width:900px){.cuts-g{grid-template-columns:repeat(3,minmax(0,1fr))}#brain .cuts-g{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts-b{grid-column:1/-1}.cuts-3{flex:none;height:330px}.cuts-g>figure>canvas{border-radius:10px}.cuts figcaption{margin-top:8px;font-size:.88rem}.cuts-c{gap:14px}.exs p{min-height:6.2em}.exs .ph-f button{padding:11px 15px}}

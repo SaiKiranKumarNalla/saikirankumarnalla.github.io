@@ -1,7 +1,8 @@
 // A phantom that turns, drawn live in 3D. One hidden renderer serves every phantom on the page and copies its picture
-// into each one's canvas, so ten phantoms cost one graphics context. Until the model arrives the still picture stays.
+// into each one's canvas, so a dozen phantoms cost one graphics context. Until the model arrives the still picture stays.
 //   Models: public/media/veritomix/library/<id>.bin = header length, header JSON {s: mm per step, parts}, then
 //   int16 positions and uint16 triangles. A part is [kind, colour, ...] with kind g (glass) or s (solid).
+//   The abdomen and the brain have none either: body.js and brain.js hold their models.
 //   The printed cubes have no file: cubes.js draws them from their design.
 import * as THREE from 'three';
 import { cubes } from './cubes.js';
@@ -23,7 +24,7 @@ const glass = (c, k, b) => new THREE.ShaderMaterial({ transparent: true, depthWr
   fragmentShader: 'uniform vec3 c; uniform float k, b; varying vec3 n, v; void main(){ float f = pow(1. - abs(dot(normalize(n), normalize(v))), 2.2); gl_FragColor = vec4(mix(c, vec3(.93, .98, 1.), f * .55), b + f * k); }' });
 
 const models = {};
-const load = (id) => (models[id] ||= (id === 'abdominal-ct' ? import('./body.js').then((m) => m.anatomyModel()) : id.startsWith('abs36') ? Promise.resolve().then(() => { const g = cubes(id, glass); g.rotation.x = -Math.PI / 2; return g; }) : fetch(`/media/veritomix/library/${id}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then((buf) => {
+const load = (id) => (models[id] ||= (id === 'abdominal-ct' ? import('./body.js').then((m) => m.anatomyModel()) : id === 'human-brain' ? import('./brain.js').then((m) => m.brainModel()) : id.startsWith('abs36') ? Promise.resolve().then(() => { const g = cubes(id, glass); g.rotation.x = -Math.PI / 2; return g; }) : fetch(`/media/veritomix/library/${id}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then((buf) => {
   const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), g = new THREE.Group();
   let v = 4 + n, f = v + h.parts.reduce((s, p) => s + p.at(-2) * 6, 0);
   f += (4 - (f % 4)) % 4;
@@ -45,7 +46,7 @@ const load = (id) => (models[id] ||= (id === 'abdominal-ct' ? import('./body.js'
   const outer = new THREE.Group(); outer.add(g); g.position.sub(c); w.add(outer);
   const tilt = id === 'abdominal-ct' ? 0.06 : 0.34, r = Math.hypot(s.x, s.z) / 2 * (id === 'abdominal-ct' ? 0.86 : 0.97), hh = s.y / 2 * Math.cos(tilt) + r * Math.sin(tilt);
   outer.scale.setScalar(1 / Math.max(hh, (r * H) / W));
-  w.userData = { tilt, start: id === 'abdominal-ct' ? 0 : id.startsWith('abs36') ? -0.62 : 0.5 };
+  w.userData = { tilt, start: id === 'abdominal-ct' ? 0 : id.startsWith('abs36') ? -0.62 : id === 'human-brain' ? 0.95 : 0.5 };
   return w;
 }).catch((e) => { delete models[id]; throw e; }));
 

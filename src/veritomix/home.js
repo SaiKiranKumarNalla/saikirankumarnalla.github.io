@@ -79,7 +79,7 @@ function reel(id, model, pics) {
   }, { rootMargin: '500px' }).observe(cuts);
 }
 reel('slices', async (host) => ({ set: await (await import('./body.js')).createCut(host) }), ['scan/ct', 'scan/pet', 'scan/mri']);
-reel('brain', async (host, [t1]) => { const m = await import('./brain.js'); return { set: await m.createBrain(host, t1), grid: m.AXIAL }; }, ['brain/t1', 'brain/t2', 'brain/flair']);
+reel('brain', async (host, [, t1]) => { const m = await import('./brain.js'); return { set: await m.createBrain(host, t1), grid: m.AXIAL }; }, ['brain/real', 'brain/t1', 'brain/t2', 'brain/flair']);
 
 // ── Modules: the list on the left changes the window on the right.
 const MODS = [
