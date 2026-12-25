@@ -57,6 +57,30 @@
       <p class="small cr" data-src="abdomen"></p>
     </div></section>
 
+    <section class="cuts" id="heart"><div class="wrap">
+      <div class="sh"><h2>A heart you can scan</h2><p>Four chambers, valves and the whole aorta inside a real chest. Without contrast agent, CT cannot tell blood from muscle. Add iodine and the chambers appear. MRI shows them without any, with the blood bright or dark.</p></div>
+      <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Heart and aorta</b> drag to turn</figcaption></figure>
+        <figure><canvas data-k="ct" width="500" height="400" role="img" aria-label="Simulated chest CT without contrast agent, axial slice"></canvas><figcaption><b>CT</b> no contrast agent</figcaption></figure>
+        <figure><canvas data-k="contrast" width="500" height="400" role="img" aria-label="Simulated chest CT with contrast agent in the blood, axial slice"></canvas><figcaption><b>CT</b> 10 mg/mL iodine</figcaption></figure>
+        <figure><canvas data-k="mri" width="500" height="400" role="img" aria-label="Simulated heart MRI, balanced SSFP, axial slice"></canvas><figcaption><b>MRI</b> bright blood, 3 tesla</figcaption></figure>
+        <figure><canvas data-k="dark" width="500" height="400" role="img" aria-label="Simulated heart MRI, T2 spin echo, axial slice: moving blood is dark"></canvas><figcaption><b>MRI</b> dark blood, 3 tesla</figcaption></figure></div>
+      <div class="cuts-c"><button type="button" aria-label="Pause">Pause</button><label><span>Liver</span><input type="range" min="0" max="1000" value="500" aria-label="Height of the slice, from the liver to the aortic arch"><span>Arch</span></label></div>
+      <p class="small cr">Heart: Rodero et al., <a href="https://doi.org/10.5281/zenodo.4590294" target="_blank" rel="noopener">Zenodo 4590294</a>, CC BY 4.0, scaled by 1.10 to fit. Chest and aorta: segmentation performed with <a href="https://github.com/wasserth/TotalSegmentator" target="_blank" rel="noopener">TotalSegmentator</a>, CT from <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">ColonVessels 2026</a>, CC BY 4.0. Heart and chest are two different patients, at rest between two beats. The arch, the vessel walls and the top of the chest are constructed. The scans are simulated.</p>
+    </div></section>
+
+    <section class="cuts" id="flow"><div class="wrap">
+      <div class="sh"><h2>4D flow MRI: blood on the move</h2><p>The scan measures how fast blood moves, in three directions, over the whole heartbeat. We know the true flow, so you can see when the scan is right and when it is not.</p></div>
+      <div class="fl"><figure class="fl-3"><div id="fl-3" role="img" aria-label="Heart and aorta in 3D. Streaks of blood follow the velocities that the simulated scan measured."></div>
+          <figcaption><b>Measured velocity</b> <span class="fl-bar"><span>0</span><i></i><span>90 cm/s</span></span></figcaption></figure>
+        <div class="fl-r"><div class="ph-f" role="group" aria-label="Highest velocity the scan can measure" id="fl-v"><button type="button" aria-pressed="true">VENC 150 cm/s</button><button type="button" aria-pressed="false">VENC 60 cm/s, too low</button></div>
+          <p id="fl-say" aria-live="polite"></p>
+          <div class="fl-2"><figure><canvas id="fl-p" width="620" height="440" role="img" aria-label="Phase image of the aorta: white is blood going up, black is blood going down"></canvas><figcaption><b>Phase image</b> white is up, black is down</figcaption></figure>
+            <figure><div id="fl-c"></div><figcaption><b>Flow over one heartbeat</b> mL/s</figcaption></figure></div>
+          <table id="fl-t"><thead><tr><th scope="col">Where</th><th scope="col">Measured</th><th scope="col">True</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="cuts-c"><button type="button" id="fl-b" aria-label="Pause">Pause</button><label><span>Beat</span><input type="range" id="fl-i" min="0" max="1000" value="200" aria-label="Time in the heartbeat"><span>Next beat</span></label></div>
+      <p class="small cr">Blood runs along the aorta of the heart phantom above, with its own bends and width. The scan covers the arch and both sides of it. Voxels of 3 mm, 25 frames, 7 minutes, 3 tesla, contrast agent. The flow has no turbulence, no branches and no swirl behind the valve. Heart: Rodero et al., CC BY 4.0. Aorta: segmentation performed with TotalSegmentator, CT from ColonVessels 2026, CC BY 4.0. The scan is simulated.</p>
+    </div></section>
+
     <section class="cuts" id="brain"><div class="wrap">
       <div class="sh"><h2>A real brain, scanned and simulated</h2><p>First the volunteer's real scan, then three scans of the same brain simulated by CASSOULET Engine. All four show the same slice, so you can judge the simulation yourself.</p></div>
       <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Brain</b> drag to turn</figcaption></figure>
@@ -65,7 +89,7 @@
         <figure><canvas data-k="t2" width="352" height="432" role="img" aria-label="Simulated T2 brain MRI, axial slice"></canvas><figcaption><b>Simulated T2</b> fluid is bright</figcaption></figure>
         <figure><canvas data-k="flair" width="352" height="432" role="img" aria-label="Simulated FLAIR brain MRI, axial slice"></canvas><figcaption><b>Simulated FLAIR</b> fluid is dark</figcaption></figure></div>
       <div class="cuts-c"><button type="button" aria-label="Pause">Pause</button><label><span>Low</span><input type="range" min="0" max="1000" value="500" aria-label="Height of the slice, from low to the top of the head"><span>Top</span></label></div>
-      <p class="small cr">Brain: Lüsebrink et al., 7 tesla human phantom, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. The simulation takes the tissue borders, the fine detail and the blood vessels from the real T1 with its noise removed, so these match by design. The T1, T2 and FLAIR contrast is calculated, and the noise is added to the raw data. Grey matter is 54 % as bright as white matter in the real T1 and 49 % in the simulated one. The face is not shown.</p>
+      <p class="small cr">Brain: Lüsebrink et al., 7 tesla human phantom, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. Our MRI room made the three simulated scans. It takes the tissue borders, the fine detail and the blood vessels from the real T1 with its noise removed, so these match by design. The T1, T2 and FLAIR contrast is calculated, and the noise and a small movement of the head go into the raw data. Grey matter is 54 % as bright as white matter in the real T1 and 56 % in the simulated one. The skull and scalp of the phantom are assumed, so the simulated scans show the brain only. The face is not shown.</p>
     </div></section>
 
     <section class="sec alt" id="software"><div class="wrap">
@@ -79,7 +103,7 @@
       <ul id="qs"></ul>
     </div></section>
 
-    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Twelve phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
+    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Thirteen phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
       <div class="strip-r" id="strip"></div></section>
 
     <section class="sec" id="evidence"><div class="wrap">

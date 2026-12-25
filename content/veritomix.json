@@ -776,6 +776,16 @@
       "src": "/media/veritomix/app/xray.webp"
     },
     {
+      "id": "flow",
+      "name": "4D flow",
+      "title": "4D flow MRI, next to the true flow",
+      "text": "Set the heart rate, the flow and the scan. The measured flow at three places appears beside the flow that was put in.",
+      "alt": "MRI room, 4D flow: measured blood velocity in the aorta with arrows, the phase image, and the flow curve over one heartbeat",
+      "src": "/media/veritomix/app/flow.webp",
+      "credit": "Aorta: segmentation performed with TotalSegmentator (Apache 2.0). CT from ColonVessels 2026, Hrubovcak et al., Zenodo,",
+      "doi": "10.5281/zenodo.17407158"
+    },
+    {
       "id": "petmr",
       "name": "PET/MR",
       "title": "PET/CT and PET/MR",
@@ -881,6 +891,21 @@
       "note": "The skin is an assumed 2 mm shell. It is not a validated digital twin.",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
+    },
+    {
+      "id": "heart-chest",
+      "name": "Heart and aorta from CT",
+      "group": "Real anatomy",
+      "standard": "Four chambers in a real chest",
+      "facts": [
+        "10 surfaces: both ventricles, atria, their blood, aorta, pulmonary artery, lungs, bones and skin",
+        "Tissue grid of 0.9 × 0.9 × 0.7 mm",
+        "The course and width of the aorta, used by the 4D flow scan"
+      ],
+      "use": "Contrast CT, heart MRI and 4D flow",
+      "note": "Heart and chest are two different patients; the heart is scaled by 1.10 and at rest between two beats. The arch has no branches. The arch, the vessel walls and the top of the chest are constructed. It is not a validated digital twin.",
+      "credit": "Heart by Rodero et al., Zenodo 4590294, CC BY 4.0. Chest and aorta: segmentation performed with TotalSegmentator (Apache 2.0), CT from ColonVessels 2026, Hrubovcak et al., Zenodo 17407158, CC BY 4.0. Heart:",
+      "doi": "10.5281/zenodo.4590294"
     },
     {
       "id": "human-brain",

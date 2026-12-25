@@ -35,8 +35,11 @@ export async function brainModel() {
 }
 
 // host: a positioned element. face: the canvas whose picture lies on the cut. Returns set(t), t from 0 (low) to 1 (top).
-export async function createBrain(host, face) {
-  const geo = await load();
+export const createBrain = async (host, face) => createCutView(host, face, { grid: AXIAL, parts: (await load()).map((g) => ({ g })), shift: [0, -18, 5], view: [215, 205] });
+
+// Any anatomy cut open at one axial slice. parts: geometries in mm (x to the patient's right, y to the front, z to the head) with an
+// optional colour; grid: the slices, like AXIAL; shift: moves the model to the middle; view: mm that must fit, width and height.
+export function createCutView(host, face, { grid, parts, shift, view }) {
   const r = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   r.localClippingEnabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
   r.domElement.setAttribute('aria-hidden', 'true');
@@ -46,24 +49,24 @@ export async function createBrain(host, face) {
   [[0xffffff, 2.7, [-0.7, 0.9, 1]], [0x5aa2ff, 1.6, [1, 0.2, -0.3]]].forEach(([c, i, p]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); scene.add(l); });
   const turn = new THREE.Group(), frame = new THREE.Group();
   frame.matrixAutoUpdate = false;
-  frame.matrix.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)).setPosition(0, -18, 5);
+  frame.matrix.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)).setPosition(...shift);
   turn.rotation.set(0.5, -0.6, 0, 'XYZ'); turn.add(frame); scene.add(turn);
   const below = new THREE.Plane(), above = new THREE.Plane();
-  const solid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, clippingPlanes: [below] });
+  const solid = (color) => new THREE.MeshStandardMaterial({ color: color ?? 0xffffff, vertexColors: color == null, roughness: 0.5, side: THREE.DoubleSide, clippingPlanes: [below] });
   const ghost = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, clipping: true, clippingPlanes: [above],
     vertexShader: '#include <clipping_planes_pars_vertex>\nvarying vec3 n; void main(){ n = normalize(normalMatrix * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mvPosition;\n#include <clipping_planes_vertex>\n}',
     fragmentShader: '#include <clipping_planes_pars_fragment>\nvarying vec3 n; void main(){\n#include <clipping_planes_fragment>\nfloat f = pow(1. - abs(normalize(n).z), 2.2); gl_FragColor = vec4(.5, .74, 1., f * .3); }' });
-  geo.forEach((g) => { const a = new THREE.Mesh(g, solid), b = new THREE.Mesh(g, ghost); b.renderOrder = 3; frame.add(a, b); });
+  parts.forEach(({ g, color }) => { const a = new THREE.Mesh(g, solid(color)), b = new THREE.Mesh(g, ghost); b.renderOrder = 3; frame.add(a, b); });
   const tex = new THREE.CanvasTexture(face); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   // u runs from the patient's right to left, v from back to front, as on the screens.
-  const [w, h] = AXIAL.size.map((q) => q / 2), [mx, my] = AXIAL.mid, sheet = new THREE.BufferGeometry();
+  const [w, h] = grid.size.map((q) => q / 2), [mx, my] = grid.mid, sheet = new THREE.BufferGeometry();
   sheet.setAttribute('position', new THREE.BufferAttribute(new Float32Array([mx + w, my - h, 0, mx - w, my - h, 0, mx - w, my + h, 0, mx + w, my + h, 0]), 3));
   sheet.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); sheet.setIndex([0, 1, 2, 0, 2, 3]);
   const page = new THREE.Mesh(sheet, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false }));
   page.renderOrder = 1; frame.add(page);
   let at = 0.5;
   const draw = () => {
-    const z = AXIAL.z[0] + at * (AXIAL.z[1] - AXIAL.z[0]);
+    const z = grid.z[0] + at * (grid.z[1] - grid.z[0]);
     page.position.z = z + 0.15; tex.needsUpdate = true; turn.updateMatrixWorld(true);
     below.set(new THREE.Vector3(0, 0, -1), z).applyMatrix4(frame.matrixWorld); above.set(new THREE.Vector3(0, 0, 1), -z).applyMatrix4(frame.matrixWorld);
     r.render(scene, cam);
@@ -72,7 +75,7 @@ export async function createBrain(host, face) {
     const W = host.clientWidth, H = host.clientHeight;
     if (!W || !H) return;
     r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.setSize(W, H, false);
-    const k = Math.min(H / 205, W / 215), x = W / k / 2, y = H / k / 2;
+    const k = Math.min(H / view[1], W / view[0]), x = W / k / 2, y = H / k / 2;
     Object.assign(cam, { left: -x, right: x, top: y, bottom: -y }); cam.updateProjectionMatrix(); draw();
   };
   new ResizeObserver(size).observe(host); size();

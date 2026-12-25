@@ -67,3 +67,6 @@ filter.addEventListener('click', (e) => {
   filter.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   exs.querySelectorAll('li').forEach((li) => { li.hidden = b.dataset.k !== 'All' && li.dataset.k !== b.dataset.k; });
 });
+
+// Before and after: the line follows the slider that lies on the picture.
+document.querySelectorAll('.ba input').forEach((i) => { const set = () => i.parentElement.style.setProperty('--x', `${i.value}%`); i.addEventListener('input', set); set(); });

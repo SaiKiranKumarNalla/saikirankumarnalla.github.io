@@ -10,6 +10,8 @@ const CHECKS = [
   ['Blood flow with O-15 water', 'The flow given to the tissue', 'K1 off by 2.0 %'],
   ['FDG uptake rate in a liver lesion', 'The true time curve', 'Ki off by 0.4 %'],
   ['Blood curve read from the image', 'The curve in the simulated aorta', 'Area off by 6.7 %'],
+  ['4D flow MRI in the aorta of a patient', 'The flow put in, 5.0 L/min', '4.95 to 5.01 L/min'],
+  ['MRI signals in the accurate mode', 'A separate Bloch solver', 'Within 5 %'],
   ['NEMA IEC phantom, 37 mm sphere', 'The activity filled in', '0.957 of it recovered'],
 ];
 const WAIT = [['Scatter fraction, NEMA line source', 'Monte Carlo runs'], ['The older 12-frame study', 'Its original files']];
@@ -28,7 +30,7 @@ export const scienceTop = () => `
         <p class="cbar-n"><output id="cb-l"></output><span>Activity, % of the picture's scale</span><output id="cb-h"></output></p></div>
       <p class="small">One slice through nine of the 36 porous cubes. Both pictures are lined up on the cubes and cut to the same circle. The simulated container was drawn about 3 % narrower than the real one.</p></div></section>
 
-  <section class="sec" id="checks"><div class="wrap"><div class="sh"><h2>Checked against exact answers</h2><p>Some problems have a known solution. The engine has to get those right first. Twelve checks in December 2026: ten passed, two still wait for reference data.</p></div>
+  <section class="sec" id="checks"><div class="wrap"><div class="sh"><h2>Checked against exact answers</h2><p>Some problems have a known solution. The engine has to get those right first. Fourteen checks in December 2026: twelve passed, two still wait for reference data.</p></div>
       <div class="tw" tabindex="0" role="region" aria-label="Checks and results"><table class="spec"><thead><tr><th scope="col">Check</th><th scope="col">Compared with</th><th scope="col">Result</th></tr></thead><tbody>
         ${CHECKS.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td><b>${c}</b></td></tr>`).join('')}
         ${WAIT.map(([a, b]) => `<tr class="wait"><th scope="row">${a}</th><td>${b}</td><td>Not done yet</td></tr>`).join('')}</tbody></table></div>

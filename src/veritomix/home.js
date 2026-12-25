@@ -81,6 +81,35 @@ function reel(id, model, pics) {
 reel('slices', async (host) => ({ set: await (await import('./body.js')).createCut(host) }), ['scan/ct', 'scan/pet', 'scan/mri']);
 reel('brain', async (host, [, t1]) => { const m = await import('./brain.js'); return { set: await m.createBrain(host, t1), grid: m.AXIAL }; }, ['brain/real', 'brain/t1', 'brain/t2', 'brain/flair']);
 
+reel('heart', async (host, [, con]) => { const m = await import('./heart.js'); return { set: await m.createHeartCut(host, con), grid: m.CHEST }; }, ['heart/ct', 'heart/contrast', 'heart/mri', 'heart/dark']);
+
+// ── 4D flow: the moving blood, the phase image, the curve and the table all follow the same moment of the heartbeat.
+const flowSec = $('flow');
+new IntersectionObserver(async (list, io) => {
+  if (!list.at(-1).isIntersecting) return;
+  io.disconnect();
+  const f = await (await import('./heart.js')).createFlow($('fl-3')), W = 620, H = 440, L = 60, B = 42, T = 14, TOP = 450, COL = ['#3987e5', '#d95926', '#199e70'];
+  const SAY = ['Fast enough for this blood. The flow comes out right everywhere.', 'Blood faster than 60 cm/s wraps around: white turns black. The flow in the arch and below it comes out far too low.'];
+  const x = (i, n) => L + ((i + 0.5) / n) * (W - L - 12), y = (q) => H - B - ((q + 150) / (TOP + 150)) * (H - B - T);
+  let which = 0, drag = false;
+  const table = () => {
+    const s = f.scans[which], n = s.frames, line = (v) => v.map((q, i) => `${i ? 'L' : 'M'}${x(i, n).toFixed(1)} ${y(Math.max(-150, q)).toFixed(1)}`).join('');
+    $('fl-say').textContent = SAY[which];
+    $('fl-t').tBodies[0].innerHTML = s.planes.map((p, i) => `<tr><th scope="row"><i style="--c:${COL[i]}"></i>${p.name}</th><td class="${Math.abs(p.net - 5) > 0.5 ? 'bad' : ''}">${p.net.toFixed(2)} L/min</td><td>5.00 L/min</td></tr>`).join('');
+    $('fl-c').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Measured flow at three places and the true flow over one heartbeat">${[0, 200, 400].map((q) => `<path class="g" d="M${L} ${y(q)}H${W - 12}"/><text x="${L - 9}" y="${y(q) + 8}" text-anchor="end">${q}</text>`).join('')}
+      ${[0, 500, 1000].map((m) => `<text x="${L + (m / 1000) * (W - L - 12)}" y="${H - 8}" text-anchor="${m ? (m > 500 ? 'end' : 'middle') : 'start'}">${m}${m > 500 ? ' ms' : ''}</text>`).join('')}
+      <line class="now" y1="${T}" y2="${H - B}"/>${s.planes.map((p, i) => `<path d="${line(p.flow)}" stroke="${COL[i]}"/>`).join('')}${s.true.map((q, i) => `<circle cx="${x(i, n)}" cy="${y(q)}" r="4"/>`).join('')}
+      <g class="key"><circle cx="${W - 164}" cy="${T + 14}" r="5"/><text x="${W - 146}" y="${T + 22}">True flow</text><path d="M${W - 174} ${T + 46}h20" stroke="#cfe3ff"/><text x="${W - 146}" y="${T + 54}">Measured</text></g></svg>`;
+  };
+  const tick = (t) => { f.paintPhase($('fl-p'), which); const at = L + t * (W - L - 12), n = $('fl-c').querySelector('.now'); n.setAttribute('x1', at); n.setAttribute('x2', at); if (!drag) $('fl-i').value = Math.round(t * 1000); };
+  const label = () => { $('fl-b').textContent = f.on ? 'Pause' : 'Play'; $('fl-b').setAttribute('aria-label', f.on ? 'Pause' : 'Play'); };
+  table(); f.onTick(tick); label();
+  $('fl-v').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; which = [...$('fl-v').children].indexOf(b); [...$('fl-v').children].forEach((q) => q.setAttribute('aria-pressed', String(q === b))); table(); tick(f.t); });
+  $('fl-b').addEventListener('click', () => { f.play(!f.on); label(); });
+  $('fl-i').addEventListener('input', (e) => { drag = true; f.play(false); label(); f.set(e.target.value / 1000 % 1); drag = false; });
+  flowSec.classList.add('ready');
+}, { rootMargin: '500px' }).observe(flowSec);
+
 // ── Modules: the list on the left changes the window on the right.
 const MODS = [
   ['modeller', 'Modeller', 'Draw a phantom, print it, or open a standard one', 'modeller'],
@@ -113,7 +142,7 @@ const KIND = { MR: 'MRI' };
 $('qs').innerHTML = ['Watch the heart fill', 'How much calcium is in the coronaries?', 'Is dopamine missing on one side?', 'MR contrasts of one slice', 'Why rubidium looks blurred', 'Stand behind the shield']
   .map((t) => examples.find((e) => e.title === t)).filter(Boolean).map((e) => `<li><b>${e.title}</b><span>${KIND[e.kind] || e.kind}</span></li>`).join('');
 
-$('strip').append(...['nema-iec-body', 'abs36-insert-4600', 'abdominal-ct', 'jaszczak-deluxe', 'vessel-case_w_003_right'].map((id) => {
+$('strip').append(...['nema-iec-body', 'abs36-insert-4600', 'heart-chest', 'abdominal-ct', 'vessel-case_w_003_right'].map((id) => {
   const it = vtx.library.find((x) => x.id === id), a = document.createElement('a');
   a.href = '/veritomix/phantoms.html';
   a.append(spinner(id, { auto: true, drag: false }), Object.assign(document.createElement('b'), { textContent: it?.name || 'Carotid artery' }));

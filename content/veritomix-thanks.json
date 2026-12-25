@@ -2,6 +2,7 @@
   "groups": [
     { "id": "data", "title": "People and open data", "text": "Real anatomy on this site exists because these teams, and the people they scanned, shared it.", "rows": [
       ["ColonVessels 2026", "The CT and vessels behind our abdomen phantom. Hrubovcak, Strakos, Kubicek and colleagues. We added tissues, activity and an assumed skin.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.17407158"],
+      ["Four-chamber heart models", "The healthy heart in our heart and aorta phantom. Rodero, Strocchi, Marciniak, Longobardi, Whitaker, O'Neill, Gillette, Augustin, Plank, Vigmond, Lamata and Niederer. We scaled it and joined it to another chest.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.4590294"],
       ["Carotid bifurcation models", "143 real carotid arteries. Eulzer, Richter, Probst, Hundertmark and Lawonn. We added the colours.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.23593571"],
       ["Human brain phantom, 7 tesla", "The real brain behind our simulated brain MRI. Lüsebrink, Mattern, Yakupov, Acosta-Cabronero, Ashtarayeh, Oeltze-Jafra and Speck.", "CC0", "https://doi.org/10.18112/openneuro.ds003563.v1.0.1"],
       ["DEPICT-RH, Multimodal-HC", "Whole-body dynamic FDG PET, CT and MRI used in our case studies. Hinge and colleagues.", "CC BY 4.0", ""]
