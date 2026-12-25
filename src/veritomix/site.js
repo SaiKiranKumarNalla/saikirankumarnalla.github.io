@@ -16,12 +16,17 @@ const NAV = [['/veritomix/', 'Overview'], ['/veritomix/product.html', 'Engine'],
 const here = location.pathname.replace(/index\.html$/, '');
 const logo = (w) => `<img class="only-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="VeriTomiX" width="960" height="326"><img class="only-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="VeriTomiX" width="960" height="326">`;
 const root = document.documentElement;
+// The two products each have their own emblem and colour (site.css, .pe and .pb).
+const EMBLEM = { Engine: 'engine', 'AI Bench': 'bench' };
+const emblem = (n) => (EMBLEM[n] ? `<i class="pd-i"><img src="/media/veritomix/app/emblem-${EMBLEM[n]}.webp" alt="" width="320" height="320"></i>` : '');
+if (here.endsWith('product.html')) root.classList.add('pe');
+if (here.endsWith('ai-bench.html')) root.classList.add('pb');
 
 const head = document.getElementById('head');
 head.className = 'head';
 head.innerHTML = `<div class="wrap head-in">
   <a class="brand" href="/veritomix/">${logo()}</a>
-  <nav class="nav" id="nav-menu" aria-label="VeriTomiX">${NAV.map(([h, n]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+  <nav class="nav" id="nav-menu" aria-label="VeriTomiX">${NAV.map(([h, n]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ''}>${emblem(n)}${n}</a>`).join('')}</nav>
   <div class="head-r">
     <button class="ic" type="button" id="themeSwitch" aria-label="Toggle light and dark"></button>
     <a class="btn" href="${DEMO}">Request a demo</a>
@@ -51,7 +56,7 @@ document.querySelectorAll('[data-src="abdomen"]').forEach((p) => { p.innerHTML =
 const foot = document.getElementById('foot');
 foot.className = 'foot';
 foot.innerHTML = `<div class="wrap"><div class="foot-in">
-  <div>${logo()}<p>Two research products for medical imaging:<br>CASSOULET Engine and VeriTomiX AI Bench.</p></div>
+  <div>${logo()}<p class="foot-p"><a href="/veritomix/product.html">${emblem('Engine')}CASSOULET Engine</a><a href="/veritomix/ai-bench.html">${emblem('AI Bench')}VeriTomiX AI Bench</a></p></div>
   <div><h2>Site</h2><ul>${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
   <div><h2>Resources</h2><ul><li><a href="${REPO}" target="_blank" rel="noopener">CASSOULET on GitHub</a></li><li><a href="/veritomix/science.html#cases">Case studies</a></li><li><a href="/veritomix/ai-bench.html#theratrace">TheraTrace preprint</a></li><li><a href="/veritomix/#software">Software screens</a></li><li><a href="/veritomix/thanks.html">Thank you and licences</a></li></ul></div>
   <div><h2>Contact</h2><ul><li><a href="${DEMO}">Request a demo</a></li><li><a href="/veritomix/#team">Team</a></li><li><a href="${PORTFOLIO}">Sai Nalla's portfolio</a></li></ul></div></div>

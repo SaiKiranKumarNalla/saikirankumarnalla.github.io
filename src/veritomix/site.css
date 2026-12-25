@@ -147,3 +147,25 @@ p{margin:0;color:var(--muted);text-wrap:pretty}
 .lg{display:inline-block;flex:none;width:24px;height:24px}
 i.lg:not(.lg-t){background:var(--mc,currentColor);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .lg-t{display:grid;place-items:center;border-radius:7px;background:var(--line);font:600 .82rem/1 var(--font)}
+
+/* The two products. Engine is teal and orange, AI Bench is violet; the emblems keep their dark ground in both themes. */
+:root.pe{--accent:#35dcc5;--btn:#0b776b;--btn-h:#0d8a7c}:root.pe[data-theme="light"]{--accent:#0a7064}
+:root.pb{--accent:#a992ff;--btn:#5a43d6;--btn-h:#6a54e6}:root.pb[data-theme="light"]{--accent:#533bcb}
+.pd-i{display:inline-block;flex:none;width:1.45em;height:1.45em;border-radius:26%;overflow:hidden;background:#070b19}
+.pd-i img{width:100% !important;height:100%;margin:0 !important;object-fit:contain}
+.nav a,.foot-p a{display:inline-flex !important;align-items:center;gap:8px}
+.foot-p{display:grid;justify-items:start;gap:4px}
+.pd-l{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);font-size:1.7rem;letter-spacing:-.022em}
+.pd-l .pd-i{width:76px;height:76px}.pd-l .pd-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:600;line-height:1}
+.pd-l .pd-w{height:1.02em;width:auto;align-self:center}.pd-l b{font-weight:600}
+.pd-l.big{margin-bottom:22px;font-size:clamp(1.8rem,3vw,2.6rem)}.pd-l.big .pd-i{width:clamp(72px,8vw,108px);height:clamp(72px,8vw,108px)}
+.pb .pd-l.big b{color:var(--accent)}
+.pds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.pd{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3.2vw,48px);border-radius:32px;color:#fff}
+.pd-e{--btn:#0b776b;--btn-h:#0d8a7c;background:radial-gradient(70% 55% at 0 0,#0b5f62 0,transparent 75%),radial-gradient(60% 50% at 100% 100%,#8a3c10 0,transparent 75%),#07111d}
+.pd-b{--btn:#6a54e6;--btn-h:#7b66f2;background:radial-gradient(75% 60% at 100% 0,#4a35b8 0,transparent 75%),radial-gradient(60% 50% at 0 100%,#1d3f94 0,transparent 75%),#0a0a1f}
+.pd p,.pd dd{color:#cbd8ea}.pd .pd-s{margin-top:20px;padding:8px 15px;border-radius:999px;background:#ffb35c;color:#1b1003;font-weight:600;font-size:.92rem;line-height:1.2}
+.pd .pd-j{margin:clamp(28px,4vw,56px) 0 12px;color:#fff;font-size:clamp(2rem,3.4vw,3.2rem);font-weight:600;line-height:1.04;letter-spacing:-.036em}
+.pd dl{width:100%;margin:28px 0 32px}.pd dl div{display:grid;grid-template-columns:6.4em minmax(0,1fr);padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
+.pd dt{color:#fff;font-weight:600}.pd dd{margin:0}.pd .btn{margin-top:auto}
+@media (max-width:820px){.pds{grid-template-columns:minmax(0,1fr)}.pd-l .pd-i{width:60px;height:60px}.pd-l{font-size:1.4rem}}
