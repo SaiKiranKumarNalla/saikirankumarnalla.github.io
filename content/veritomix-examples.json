@@ -157,7 +157,7 @@
  },
  {
   "title": "Two scanners, one lesion",
-  "text": "The same phantom on a DMI-like and a Vision-like scanner, and the filter that brings both inside the EARL limits.",
+  "text": "The same phantom on two scanners, and the filter that brings both inside the EARL limits.",
   "kind": "PET",
   "topic": "Protocol"
  },

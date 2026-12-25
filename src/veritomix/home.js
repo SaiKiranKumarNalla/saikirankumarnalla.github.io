@@ -2,6 +2,7 @@
 import './site.js';
 import vtx from '../../content/veritomix.json';
 import examples from '../../content/veritomix-examples.json';
+import agent from '../../content/veritomix-agent.json';
 import { SCREENS } from './liquid.js';
 import { spinner } from './spin.js';
 import { mountConsole } from './console.js';
@@ -25,15 +26,55 @@ function glide(body) {
   setTimeout(() => requestAnimationFrame(step), 700);
 }
 
+// ── PET, CT and MRI of the same body.
+const VIEWS = {
+  pet: 'The same body as a simulated PET. The slice moves from back to front.',
+  ct: 'The same body as a simulated CT at 120 kVp. The slice moves from back to front.',
+  mri: 'The same body as a simulated T2 MRI at 1.5 tesla. The slice moves from back to front.',
+};
+const viewButtons = (body) => $('views').addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  [...$('views').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('view-text').textContent = VIEWS[b.dataset.v];
+  await body.setView(b.dataset.v);
+});
+
 // ── The body. The 3D code loads after the text is on screen.
 const host = $('body');
 import('./body.js').then(async ({ createBody, lineHandle }) => {
   const body = await createBody(host, phone.matches ? { fit: 0.94 } : { fit: 0.83, wide: 0.235, drop: 26 });
   lineHandle(host, body, 'Compare the anatomy with the simulated scan');
+  viewButtons(body);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) glide(body);
 }).catch(() => host.classList.add('flat'));
 
-mountConsole($('console'));
+// The saved examples: a button for each, and one line that says what plays below.
+const exs = $('exs'), say = $('exs-say');
+exs.innerHTML = agent.examples.map(([id, name]) => `<button type="button" data-x="${id}">${name}</button>`).join('');
+const play = mountConsole($('console'), (flow) => {
+  const x = agent.examples.find(([id]) => id.split(':')[0] === flow);
+  [...exs.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.x === x?.[0])));
+  say.textContent = x ? x[2] : 'Below is a saved answer from Positron.';
+});
+exs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) play(b.dataset.x); });
+
+// ── One slice, three scans: the phantom and its CT, PET and MRI move together. Loads when it comes near the screen.
+const cuts = $('slices');
+new IntersectionObserver(async ([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect();
+  const { createCut, paintSlice, sheet } = await import('./body.js'), ids = ['ct', 'pet', 'mri'], at = $('cut-at'), play = $('cut-play');
+  const [set, ...im] = await Promise.all([createCut($('cut')), ...ids.map(sheet)]);
+  let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, raf = 0, last = 0, phase = 0;
+  const show = (t) => { set(t); ids.forEach((id, i) => paintSlice($(`cut-${id}`), im[i], t)); };
+  const loop = (now) => { phase += Math.min(0.05, (now - last) / 1000) * 0.5; last = now; const t = 0.5 + 0.5 * Math.sin(phase); at.value = Math.round(t * 1000); show(t); raf = requestAnimationFrame(loop); };
+  const go = () => { cancelAnimationFrame(raf); raf = 0; if (on && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+  play.addEventListener('click', () => { on = !on; phase = Math.asin(at.value / 500 - 1); go(); });
+  at.addEventListener('input', () => { on = false; go(); show(at.value / 1000); });
+  new IntersectionObserver(([x]) => { seen = x.isIntersecting; go(); }).observe(cuts);
+  show(0.5); cuts.classList.add('ready');
+}, { rootMargin: '500px' }).observe(cuts);
 
 // ── Modules: the list on the left changes the window on the right.
 const MODS = [

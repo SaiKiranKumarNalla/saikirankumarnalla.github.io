@@ -32,17 +32,28 @@
       <h1><span>From anatomy</span> <span>to image.</span></h1>
       <div class="hero-l"><p>VeriTomiX is a virtual imaging department. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against the truth.</p>
         <div class="btns"><a class="btn" data-beta href="#">Ask for early access</a><a class="btn ghost" href="#agent">See an AI run a study</a></div></div>
-      <div class="hero-r"><p>The same body as a simulated PET image. Drag the line to compare.</p></div>
+      <div class="hero-r"><p id="view-text">The same body as a simulated PET. The slice moves from back to front.</p>
+        <div class="views" id="views" role="group" aria-label="Simulated image"><button type="button" data-v="pet" aria-pressed="true">PET</button><button type="button" data-v="ct" aria-pressed="false">CT</button><button type="button" data-v="mri" aria-pressed="false">MRI</button></div></div>
     </section>
     <p class="now"><b>We are currently validating the toolkit.</b> Beta testing of CASSOULET Engine will be released soon.</p>
 
     <section class="sec" id="agent"><div class="wrap">
-      <div class="sh"><h2>Connect your AI to Positron and run your projects</h2><p>Positron is the chat inside CASSOULET Engine. Use the AI subscription you already have, or a local model. Connect it, and let it run. Try a saved run here:</p></div>
+      <div class="sh"><h2>Connect your AI to Positron and run your projects</h2><p>Positron is the chat inside CASSOULET Engine. Use the AI subscription you already have, or a local model. Connect it, and let it run.</p></div>
+      <div class="exs"><b id="exs-h">Examples</b><div class="ph-f" id="exs" role="group" aria-labelledby="exs-h"></div><p id="exs-say" aria-live="polite">Below is an example of lesion insertion.</p></div>
       <div id="console"></div>
       <div class="three"><div><h3>You approve first</h3><p>Your AI writes the study design first. Nothing starts until you say yes.</p></div>
         <div><h3>You check it with your own eyes</h3><p>The finished study stays open in the software: the phantom, the scans, the truth and the results.</p></div>
         <div><h3>Heavy runs go to a GPU</h3><p>Connect Google Colab, Google Cloud, Modal or your own graphics card for big scans. <a href="/veritomix/product.html#ai">See how it connects</a></p></div></div>
       <p class="small">Real runs from December 2026, by Claude Code and Antigravity. Product names belong to their owners. VeriTomiX is not linked to these companies.</p>
+    </div></section>
+
+    <section class="cuts" id="slices"><div class="wrap">
+      <div class="sh"><h2>One slice, three scans</h2><p>Move through the phantom from back to front. CT, PET and MRI follow at the same place.</p></div>
+      <div class="cuts-g"><figure class="cuts-b"><div id="cut"></div><figcaption>Phantom</figcaption></figure>
+        <figure><canvas id="cut-ct" width="384" height="464" role="img" aria-label="Simulated CT, coronal slice"></canvas><figcaption><b>CT</b> 120 kVp</figcaption></figure>
+        <figure><canvas id="cut-pet" width="384" height="464" role="img" aria-label="Simulated PET, coronal slice"></canvas><figcaption><b>PET</b> F-18</figcaption></figure>
+        <figure><canvas id="cut-mri" width="384" height="464" role="img" aria-label="Simulated MRI, coronal slice"></canvas><figcaption><b>MRI</b> T2, 1.5 tesla</figcaption></figure></div>
+      <div class="cuts-c"><button type="button" id="cut-play" aria-label="Pause">Pause</button><label><span>Back</span><input type="range" id="cut-at" min="0" max="1000" value="500" aria-label="Depth of the slice, from back to front"><span>Front</span></label></div>
     </div></section>
 
     <section class="sec alt" id="software"><div class="wrap">

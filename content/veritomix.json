@@ -43,7 +43,7 @@
     "physics": [
       "DICOM in: a CT gives the anatomy and the 511 keV attenuation map; PET headers give dose, timing, prompts and delays",
       "Depth of interaction (3 × 3 sub-LORs), F-18 positron range, 0.5° photon non-collinearity and residual detector blur",
-      "Time of flight (385 ps, 29 bins on the Discovery MI), TOF single-scatter simulation and singles-product randoms",
+      "Time of flight (385 ps, 29 bins on Scanner 1), TOF single-scatter simulation and singles-product randoms",
       "Poisson counting noise, then GPU reconstruction (OSEM, or BSREM with an edge-preserving prior) and DICOM export",
       "Reconstruction never sees the model that made the data: it assumes simpler endpoints and a Gaussian PSF",
       "Numerical checks: gradient and projector adjoint tests agree to about 10⁻⁹"
@@ -135,27 +135,27 @@
     "models": [
       {
         "id": "dmi",
-        "name": "GE Discovery MI 5-ring"
+        "name": "Scanner 1"
       },
       {
         "id": "omni",
-        "name": "GE Omni Legend 32 cm"
+        "name": "Scanner 2"
       }
     ],
     "notes": [
       "Published: module and block counts, crystal sizes, ring diameter, axial field of view, energy window, timing.",
       "Derived: crystal rows and crystals per ring from the published hierarchy.",
-      "Assumed and labelled: polygon packing, some block gaps (no public gap dimensions for the Omni), detector efficiency profile.",
+      "Assumed and labelled: polygon packing, some block gaps (no public gap dimensions for Scanner 2), detector efficiency profile.",
       "The CT section is drawn for context only; attenuation comes from the μ-map."
     ],
     "figures": [
       {
-        "src": "/media/veritomix/ev-dmi-twin-render.webp",
-        "caption": "Rendered Discovery MI 5-ring research model."
+        "src": "/media/veritomix/ev-scanner-render.webp",
+        "caption": "Rendered research model of Scanner 1."
       },
       {
-        "src": "/media/veritomix/abd-on-dmi.webp",
-        "caption": "The abdominal phantom positioned on the Discovery MI model."
+        "src": "/media/veritomix/abd-on-scanner.webp",
+        "caption": "The abdominal phantom positioned on the model of Scanner 1."
       }
     ]
   },
@@ -165,7 +165,7 @@
       "lede": "A simulator is only useful if it is trusted. These studies put CASSOULET next to real scans of physical phantoms on both scanner models.",
       "items": [
         {
-          "kicker": "Multicentre · Discovery MI and Omni Legend",
+          "kicker": "Multicentre · Scanner 1 and Scanner 2",
           "name": "Digital twins against a printed phantom at two centres",
           "chips": [
             "2 centres × 2 scanners",
@@ -180,7 +180,7 @@
           "more": [
             "Physical scans: IUCT Oncopole (Toulouse) and Rambam Health Care Campus (Haifa), from shared print files.",
             "Only 14 of 27 designs stay within ±10 % for TOF TBRmax in every session; one design has a 22 % median error.",
-            "An earlier pooled analysis gave DMI ρc 0.905 (bias +1.8 %) and Omni ρc 0.925 (bias +1.3 %).",
+            "An earlier pooled analysis gave Scanner 1 ρc 0.905 (bias +1.8 %) and Scanner 2 ρc 0.925 (bias +1.3 %).",
             "Status: manuscript in revision (31 Oct 2026)."
           ],
           "figs": [
@@ -201,21 +201,21 @@
         },
         {
           "kicker": "Whole body · public volunteer data",
-          "name": "A Siemens patient scanned again on a virtual Discovery MI",
+          "name": "A real patient scanned again on a virtual Scanner 1",
           "chips": [
             "6 bed positions",
             "organ recovery 0.97-1.04",
-            "vs measured Siemens PET"
+            "vs measured clinical PET"
           ],
           "lede": "",
           "gsr": {
             "goal": "Test whether a real body's anatomy and uptake survive a different, virtual scanner.",
-            "simulated": "A healthy volunteer's total-body CT rebuilt as about 150 structures, organ uptake from the measured PET, 11 synthetic lesions, six DMI beds, OSEM and BSREM.",
-            "results": "Organ recovery against the input 0.97-1.04 (bias −2.6 % to +3.9 %). Simulated organ SUVs within about 6 % of the measured Siemens scan; tissue texture is smoother."
+            "simulated": "A healthy volunteer's total-body CT rebuilt as about 150 structures, organ uptake from the measured PET, 11 synthetic lesions, six Scanner 1 beds, OSEM and BSREM.",
+            "results": "Organ recovery against the input 0.97-1.04 (bias −2.6 % to +3.9 %). Simulated organ SUVs within about 6 % of the measured clinical scan; tissue texture is smoother."
           },
           "fig": {
             "src": "/media/veritomix/case-wholebody-pet.webp",
-            "caption": "Measured Siemens PET, activity input, OSEM-style and BSREM simulations at four body levels."
+            "caption": "Measured clinical PET, activity input, OSEM-style and BSREM simulations at four body levels."
           },
           "more": [
             "Source: sub-000, DEPICT-RH / Multimodal-HC dataset, CC BY 4.0 (Hinge et al.).",
@@ -245,21 +245,21 @@
           ]
         },
         {
-          "kicker": "NEMA IEC body phantom · Discovery MI",
+          "kicker": "NEMA IEC body phantom · Scanner 1",
           "name": "Small-sphere recovery and background noise",
           "chips": [
             "4 contrasts × 3 frames",
             "12 simulated frames",
-            "vs experimental DMI"
+            "vs experimental Scanner 1"
           ],
-          "lede": "The NEMA IEC body phantom with micro-spheres was simulated frame by frame, following the physical timing and F-18 decay, and compared with experimental Discovery MI scans in the same planes and on the same display scale.",
+          "lede": "The NEMA IEC body phantom with micro-spheres was simulated frame by frame, following the physical timing and F-18 decay, and compared with experimental Scanner 1 scans in the same planes and on the same display scale.",
           "fig": {
             "src": "/media/veritomix/ev-nema-spheres.webp",
-            "caption": "Rows: contrasts 8:1 to 2:1. Columns: activity truth, experimental DMI image, CASSOULET simulation."
+            "caption": "Rows: contrasts 8:1 to 2:1. Columns: activity truth, experimental Scanner 1 image, CASSOULET simulation."
           },
           "more": [
             "Recovery follows the experimental trend with sphere size; background noise is in the same range and slightly higher in simulation.",
-            "Reconstruction settings are on CASSOULET's internal β scale, not GE Q.Clear; several results are single noise realisations."
+            "Reconstruction settings are on CASSOULET's internal β scale, not a vendor's; several results are single noise realisations."
           ],
           "figs": [
             {
@@ -279,7 +279,7 @@
       "lede": "Studies that use the known truth directly: lesions in the abdominal phantom, reconstruction settings and the scanner models themselves.",
       "items": [
         {
-          "kicker": "Abdominal phantom · Discovery MI",
+          "kicker": "Abdominal phantom · Scanner 1",
           "name": "Eleven synthetic lesions, OSEM vs BSREM",
           "chips": [
             "11 lesions",
@@ -333,8 +333,8 @@
           "figs": []
         },
         {
-          "kicker": "Reconstruction · Omni Legend",
-          "name": "Choosing the Omni reconstruction strength",
+          "kicker": "Reconstruction · Scanner 2",
+          "name": "Choosing the reconstruction strength for Scanner 2",
           "chips": [
             "β 15 · 17.5 · 20 · 25",
             "identical noisy data",
@@ -342,9 +342,9 @@
           ],
           "lede": "",
           "gsr": {
-            "goal": "Pick an internal β for the Omni model that behaves like the clinical Q.Clear setting.",
-            "simulated": "The 36-insert cube on the Omni model, reconstructed at four β values from the same noisy data.",
-            "results": "β 17.5 gave recovery 0.85 / 0.78 / 0.64 for 20 / 15 / 10 mm inserts and 3.7 % background noise; adopted as the Q.Clear 350 operating point for this protocol."
+            "goal": "Pick an internal β for Scanner 2 that behaves like the clinical setting.",
+            "simulated": "The 36-insert cube on Scanner 2, reconstructed at four β values from the same noisy data.",
+            "results": "β 17.5 gave recovery 0.85 / 0.78 / 0.64 for 20 / 15 / 10 mm inserts and 3.7 % background noise; adopted as the clinical operating point for this protocol."
           },
           "fig": null,
           "more": [
@@ -395,21 +395,21 @@
         },
         {
           "kicker": "Reconstruction",
-          "name": "OSEM, BSREM and Q.Clear-style settings",
+          "name": "OSEM, BSREM and clinical-style settings",
           "chips": [
             "β on an internal scale",
             "artefact fixed and documented"
           ],
           "lede": "Reconstruction choices change what a tool sees. CASSOULET reconstructs the same simulated data with different strategies and compares them with the ground truth and the physical console image.",
           "more": [
-            "β values are on CASSOULET's internal scale, not GE Q.Clear: an equivalent value has to be found by a sweep for each scanner and count level.",
+            "β values are on CASSOULET's internal scale, not a vendor's: an equivalent value has to be found by a sweep for each scanner and count level.",
             "A ring/edge artefact in early runs was removed with a Tukey taper and a safe preconditioner."
           ],
           "figs": []
         },
         {
           "kicker": "Scanner models",
-          "name": "Audits of the Discovery MI and Omni models",
+          "name": "Audits of the models of Scanner 1 and Scanner 2",
           "chips": [
             "NEMA count curves",
             "Monte Carlo transport",
@@ -418,9 +418,9 @@
           "lede": "The scanner models are audited like any other result: geometry against publications, count rates against published NEMA curves, and scatter against an independent Monte Carlo code.",
           "fig": null,
           "more": [
-            "Count calibration to published NEMA curves (DMI 20.84 cps/kBq, Omni 47.30 cps/kBq): withheld points reproduced within 1.1 / 1.0 / 3.9 % (DMI trues / scatter / randoms) and 0.7 / 1.0 / 0.5 % (Omni).",
+            "Count calibration to published NEMA curves (Scanner 1 20.84 cps/kBq, Scanner 2 47.30 cps/kBq): withheld points reproduced within 1.1 / 1.0 / 3.9 % (Scanner 1 trues / scatter / randoms) and 0.7 / 1.0 / 0.5 % (Scanner 2).",
             "Scatter fraction in a 20 cm water cylinder: 27.1 % vs 28.0 % from SimSET, an independent code, with no tuning to that target.",
-            "Omni gap audit: no public block-gap dimensions were found, so the model states its packing assumptions instead of copying Discovery MI values.",
+            "Scanner 2 gap audit: no public block-gap dimensions were found, so the model states its packing assumptions instead of copying Scanner 1 values.",
             "These are research checks against published data, not vendor validation."
           ],
           "figs": []
@@ -509,10 +509,10 @@
         "date": "Oct 2026",
         "tool": "gpu",
         "name": "3D physics on GPU and scanner models",
-        "text": "CASSOULET physics v2: Discovery MI 5-ring polygon model with depth of interaction, TOF single scatter and BSREM on A100 GPUs; an Omni Legend 32 cm model; the abdominal phantom; a multicentre virtual testbench. More than 150 dated studies by the end of October 2026.",
+        "text": "CASSOULET physics v2: a polygon model of Scanner 1 with depth of interaction, TOF single scatter and BSREM on A100 GPUs; a model of Scanner 2; the abdominal phantom; a multicentre virtual testbench. More than 150 dated studies by the end of October 2026.",
         "img": {
-          "src": "/media/veritomix/ev-dmi-twin-render.webp",
-          "caption": "Discovery MI 5-ring research model."
+          "src": "/media/veritomix/ev-scanner-render.webp",
+          "caption": "Research model of Scanner 1."
         }
       },
       {
@@ -848,7 +848,7 @@
     {
       "name": "Printed phantom, two hospitals",
       "value": "−2.2 to −2.9 %",
-      "text": "Bias over 36 inserts and 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend."
+      "text": "Bias over 36 inserts and 20 measured volumes, Toulouse and Haifa, Scanner 1 and Scanner 2."
     },
     {
       "name": "Statistical equivalence",
@@ -1063,19 +1063,19 @@
         "text": "Four scanner models scan the same patient. Your AI can hand steps to helper agents and check what comes back.",
         "log": [
           [
-            "DMI-like 5-ring",
+            "Scanner 1",
             "37.7 s"
           ],
           [
-            "OMNI-like 32",
+            "Scanner 2",
             "36.1 s"
           ],
           [
-            "Vision 600-like",
+            "Scanner 3",
             "32.7 s"
           ],
           [
-            "Quadra-like",
+            "Scanner 4",
             "34.4 s"
           ]
         ]

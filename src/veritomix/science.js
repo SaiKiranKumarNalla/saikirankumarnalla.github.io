@@ -17,7 +17,7 @@ const WAIT = [['Scatter fraction, NEMA line source', 'Monte Carlo runs'], ['The 
 export const scienceTop = () => `
   <section class="sci-hero wrap"><div><h1>Real scans next to simulated ones</h1>
       <p class="lede">We printed a phantom, scanned it in two hospitals and simulated the same scans. Drag the line and compare.</p>
-      <div class="sci-pick"><div class="ph-f" role="group" aria-label="Scanner" data-k="row"><button type="button" aria-pressed="true">Discovery MI</button><button type="button" aria-pressed="false">Omni Legend</button></div>
+      <div class="sci-pick"><div class="ph-f" role="group" aria-label="Scanner" data-k="row"><button type="button" aria-pressed="true">Scanner 1</button><button type="button" aria-pressed="false">Scanner 2</button></div>
         <div class="ph-f" role="group" aria-label="Hospital" data-k="col"><button type="button" aria-pressed="true">Hospital 1</button><button type="button" aria-pressed="false">Hospital 2</button></div></div>
       <p>Over all 36 cubes and 20 measured volumes, the simulation read 2.2 to 2.9 % low. Of 576 comparisons, 377 were equivalent within ±10 %. The other 199 were not, and the study reports them too.</p></div>
     <div><div class="cmp" id="cmp"><div class="cmp-r"></div><div class="cmp-s"></div><i aria-hidden="true"></i><b class="l">Simulated</b><b class="r">Real scan</b>
@@ -33,7 +33,7 @@ export const scienceTop = () => `
   <section class="sec" id="detect"><div class="wrap"><div class="sh"><h2>One body, four scanners</h2><p>How much brighter than its surroundings must a lesion be before a model reader finds it? Shorter bars are better.</p></div>
       <div class="ph-f" role="group" aria-label="Lesion size" id="det-size">${agent.c85.sizes.map((s) => `<button type="button" aria-pressed="${s === 10}" data-s="${s}">${s} mm</button>`).join('')}</div>
       <div class="det" id="det"></div>
-      <p class="small">Contrast at which the reader is right 85 times in 100, from 200 scans with and 200 without the lesion. Simulated without time of flight, which would help the DMI-like and Vision-like models. Uptake is assigned per organ. These are research models, not the vendors' systems.</p></div></section>`;
+      <p class="small">Contrast at which the reader is right 85 times in 100, from 200 scans with and 200 without the lesion. Simulated without time of flight, which would help Scanners 1 and 3. Uptake is assigned per organ. These are research models, not the vendors' systems.</p></div></section>`;
 
 export function mountScience() {
   const cmp = document.getElementById('cmp'), at = { row: 0, col: 0 };

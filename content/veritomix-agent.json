@@ -1,10 +1,18 @@
 {
- "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Step kinds: say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link, example.",
- "start": "detect",
+ "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Clinical locations and their numbers are in veritomix-sites.json (one run of 25 December 2026). Scanners are Scanner 1 to 8 on the site, never product names. Step kinds: place, sino, measured, sites, say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link, example.",
+ "start": "insert:duo",
  "chips": [
   [
+   "where",
+   "Insert a synthetic lesion at a clinical location"
+  ],
+  [
+   "dose",
+   "How low can the CT dose go before a liver lesion is lost?"
+  ],
+  [
    "detect",
-   "Place small lesions in the abdomen and test four PET scanners"
+   "How small a lesion can each scanner find?"
   ],
   [
    "phantom",
@@ -17,18 +25,15 @@
   [
    "pipe",
    "Build a pipe for a blood flow study"
-  ],
-  [
-   "lesion",
-   "Insert a 10 mm lesion in the liver"
   ]
  ],
  "by": {
   "detect": "Claude Code",
-  "lesion": "Claude Code",
   "phantom": "Claude Code",
   "cubes": "Claude Code",
-  "pipe": "Antigravity"
+  "pipe": "Antigravity",
+  "insert": "Claude Code",
+  "dose": "Claude Code"
  },
  "flows": {
   "detect": [
@@ -37,145 +42,12 @@
     "spin",
     {
      "id": "abdominal-ct",
-     "step": 0,
-     "cap": "The abdomen phantom, built from a real CT. Drag to turn it."
+     "cap": "The abdomen, built from a real CT. Drag to turn it."
     }
    ],
    [
     "say",
-    "I will take the abdomen phantom from the library, hide small lesions in it, and scan the same body on four PET scanners."
-   ],
-   [
-    "tool",
-    "Phantom library",
-    "Pulled the abdomen, built from a real CT"
-   ],
-   [
-    "design",
-    "Study design",
-    [
-     [
-      "Lesions",
-      "8, 10 and 12 mm in the liver, a lung and a lymph node"
-     ],
-     [
-      "Scanners",
-      "DMI-like, OMNI-like, Vision 600-like, Quadra-like"
-     ],
-     [
-      "Scan",
-      "F-18, 2 minutes per position, the same for all"
-     ],
-     [
-      "Reconstruction",
-      "OSEM, 3 iterations, 12 subsets"
-     ],
-     [
-      "Question",
-      "How bright must a lesion be to be found?"
-     ]
-    ]
-   ],
-   [
-    "tool",
-    "You",
-    "Approved the design"
-   ],
-   [
-    "view",
-    "shot",
-    {
-     "src": "abd-designer",
-     "at": "Patients & Phantoms / Designer",
-     "step": 1,
-     "cap": "The Designer: CT and activity of the same body in three planes and 3D.",
-     "alt": "Designer window: the abdomen in three planes and 3D, activity in red over the CT"
-    }
-   ],
-   [
-    "tool",
-    "Designer",
-    "Placed the lesions and saved their true uptake"
-   ],
-   [
-    "tool",
-    "Studies",
-    "Created the study with four scanners"
-   ],
-   [
-    "scan",
-    "dmi",
-    "DMI-like 5-ring",
-    "37.7 s",
-    2
-   ],
-   [
-    "scan",
-    "omni",
-    "OMNI-like 32",
-    "36.1 s",
-    2
-   ],
-   [
-    "scan",
-    "vision600",
-    "Vision 600-like",
-    "32.7 s",
-    2
-   ],
-   [
-    "scan",
-    "quadra",
-    "Quadra-like",
-    "34.4 s",
-    2
-   ],
-   [
-    "view",
-    "shot",
-    {
-     "src": "abd-analyser",
-     "at": "Reading / Analyser",
-     "step": 3,
-     "cap": "The Analyser with the Quadra-like image of this run.",
-     "alt": "Analyser window: the simulated PET in three planes and as a projection"
-    }
-   ],
-   [
-    "tool",
-    "Analyser",
-    "Opened each image beside its truth"
-   ],
-   [
-    "view",
-    "images",
-    {
-     "at": "Reading / Analyser",
-     "step": 4,
-     "cap": "The four images of this run, same grey scale. The circles mark the liver and lymph node lesions, 10 mm each.",
-     "pics": [
-      [
-       "abd-dmi",
-       "DMI-like 5-ring"
-      ],
-      [
-       "abd-omni",
-       "OMNI-like 32"
-      ],
-      [
-       "abd-v600",
-       "Vision 600-like"
-      ],
-      [
-       "abd-quadra",
-       "Quadra-like"
-      ]
-     ]
-    }
-   ],
-   [
-    "say",
-    "Same body, same scan time. Both lesions stand out on the Quadra-like scanner. On the others they are hard to tell from the noise. To be sure, I let a model reader look at 400 scans per lesion."
+    "I put lesions of 8, 10 and 12 mm in the liver, a lung and a lymph node. A model reader then looked at 400 simulated scans of each."
    ],
    [
     "bars",
@@ -183,7 +55,7 @@
    ],
    [
     "say",
-    "The Quadra-like model needs the least contrast in all nine tests. A 10 mm liver lesion shows at 1.3 to 1 there, and needs 2.2 to 1 on the DMI-like model."
+    "Scanner 4 needs the least contrast in all nine tests. A 10 mm liver lesion shows at 1.3 to 1 there, and needs 2.2 to 1 on Scanner 1."
    ],
    [
     "tool",
@@ -192,108 +64,14 @@
    ],
    [
     "note",
-    "This run has no time of flight, which would help the DMI-like and Vision-like models. Uptake is assigned per organ, not measured."
-   ],
-   [
-    "view",
-    "shot",
-    {
-     "src": "abd-study",
-     "at": "Studies / Lesion detectability, four scanners",
-     "step": 5,
-     "cap": "The finished study: object, scanner, raw data, image and result.",
-     "alt": "Study window: one abdomen, four scanners, their raw data, images and the result curve"
-    }
-   ],
-   [
-    "gui",
-    "The abdomen, the four scans and the result are open as one study.",
-    "study"
+    "This run used 2 minute scans without time of flight, which would help Scanners 1 and 3. Uptake is assigned per organ, not measured."
    ],
    [
     "ask",
     [
-     "lesion",
+     "insert:liver",
      "cubes",
-     "gpu",
-     "pipe"
-    ]
-   ]
-  ],
-  "lesion": [
-   [
-    "view",
-    "body",
-    {
-     "split": 1,
-     "show": [
-      "{organ}"
-     ],
-     "focus": "{focus}"
-    }
-   ],
-   [
-    "say",
-    "Opening the abdomen from CT and shaping a 10 mm lesion for the {place}."
-   ],
-   [
-    "tool",
-    "Modeller",
-    "Opened the abdomen from CT"
-   ],
-   [
-    "tool",
-    "Designer",
-    "Shaped the lesion: {shape}, 10.0 mm"
-   ],
-   [
-    "tool",
-    "Designer",
-    "Placed it in the {place} and saved its mask"
-   ],
-   [
-    "facts",
-    [
-     [
-      "Volume",
-      "{ml} mL"
-     ],
-     [
-      "True uptake",
-      "{hot} kBq/mL"
-     ],
-     [
-      "Around it",
-      "{bg} kBq/mL"
-     ]
-    ]
-   ],
-   [
-    "view",
-    "body",
-    {
-     "split": 0.32,
-     "show": [
-      "{organ}"
-     ],
-     "scanner": "quadra"
-    }
-   ],
-   [
-    "say",
-    "The answer is fixed before any scan. On the right is the same body on the Quadra-like scanner, with the lesion where I put it. Drag the line to compare."
-   ],
-   [
-    "gui",
-    "The lesion is open in the Designer, with its mask and its true uptake.",
-    "designer"
-   ],
-   [
-    "ask",
-    [
-     "detect",
-     "pipe",
-     "allowed"
+     "gpu"
     ]
    ]
   ],
@@ -383,7 +161,7 @@
      ],
      [
       "Scan",
-      "2D, 300 s, DMI-like model"
+      "2D, 300 s, Scanner 1"
      ],
      [
       "Reconstruction",
@@ -456,7 +234,7 @@
    [
     "tool",
     "Simulator",
-    "Scanned one slice for 300 s on the DMI-like model"
+    "Scanned one slice for 300 s on the Scanner 1"
    ],
    [
     "view",
@@ -545,7 +323,7 @@
      ],
      [
       "Scanners",
-      "DMI-like 5-ring and OMNI-like 32"
+      "Scanner 1 and Scanner 2"
      ],
      [
       "Scan",
@@ -574,12 +352,12 @@
    [
     "tool",
     "Simulator",
-    "DMI-like 5-ring, 857 million counts"
+    "Scanner 1, 857 million counts"
    ],
    [
     "tool",
     "Simulator",
-    "OMNI-like 32, 1.62 billion counts"
+    "Scanner 2, 1.62 billion counts"
    ],
    [
     "tool",
@@ -597,12 +375,12 @@
        "The truth"
       ],
       [
-       "cubes-dmi",
-       "DMI-like 5-ring"
+       "cubes-1",
+       "Scanner 1"
       ],
       [
-       "cubes-omni",
-       "OMNI-like 32"
+       "cubes-2",
+       "Scanner 2"
       ]
      ]
     }
@@ -616,8 +394,8 @@
     "table",
     [
      "",
-     "DMI-like",
-     "OMNI-like"
+     "Scanner 1",
+     "Scanner 2"
     ],
     [
      [
@@ -788,7 +566,7 @@
      "detect",
      "pipe",
      "phantom",
-     "lesion",
+     "insert:pancreas",
      "cubes"
     ]
    ]
@@ -873,38 +651,374 @@
      "allowed"
     ]
    ]
+  ],
+  "insert": [
+   [
+    "view",
+    "spin",
+    {
+     "id": "abdominal-ct",
+     "step": 0,
+     "cap": "The abdomen, built from a real CT. Drag to turn it."
+    }
+   ],
+   [
+    "say",
+    "I will put a synthetic lesion there, add it to the raw data, and scan the body on four PET scanners."
+   ],
+   [
+    "tool",
+    "Phantom library",
+    "Opened the abdomen from CT"
+   ],
+   [
+    "tool",
+    "Designer",
+    "Found the location: {name}"
+   ],
+   [
+    "place",
+    {
+     "step": 0,
+     "cap": "The Designer. The cursor carries the lesion to its location in all three planes. The orange line is the organ from the CT."
+    }
+   ],
+   [
+    "tool",
+    "Designer",
+    "Placed a {size} mm lesion and saved its true uptake"
+   ],
+   [
+    "sino",
+    {
+     "step": 1,
+     "cap": "Raw data of one slice. The lesion is projected alone, then added to the background scan. It is {share} % of the counts."
+    }
+   ],
+   [
+    "tool",
+    "Raw data",
+    "Added the lesion to the background sinogram, with its own noise"
+   ],
+   [
+    "scan",
+    1,
+    2
+   ],
+   [
+    "scan",
+    2,
+    2
+   ],
+   [
+    "scan",
+    3,
+    2
+   ],
+   [
+    "scan",
+    4,
+    2
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 3,
+     "cap": "Scanner 4: the same scan without and with the lesion, beside the truth.",
+     "pics": [
+      [
+       "site/{site}-before",
+       "Before"
+      ],
+      [
+       "site/{site}-i4",
+       "With the lesion"
+      ],
+      [
+       "site/{site}-truth",
+       "The truth"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Measured the lesion against its truth"
+   ],
+   [
+    "say",
+    "The lesion shows up where I placed it. It reads lower than its true {hot} kBq/mL on every scanner, because blur spreads a {size} mm lesion over its surroundings."
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 4,
+     "cap": "The same lesion on four scanners, same grey scale, 10 minutes per position.",
+     "pics": [
+      [
+       "site/{site}-i1",
+       "Scanner 1"
+      ],
+      [
+       "site/{site}-i2",
+       "Scanner 2"
+      ],
+      [
+       "site/{site}-i3",
+       "Scanner 3"
+      ],
+      [
+       "site/{site}-i4",
+       "Scanner 4"
+      ]
+     ]
+    }
+   ],
+   [
+    "measured",
+    "Lesion uptake in kBq/mL. The truth is 18."
+   ],
+   [
+    "view",
+    "map",
+    {
+     "step": 5,
+     "cap": "The study map of this run: object, scanner, raw data, image and result."
+    }
+   ],
+   [
+    "note",
+    "One simulated scan per scanner, without time of flight. Uptake is assigned per organ, not measured."
+   ],
+   [
+    "gui",
+    "The body, the raw data, the scans and the results stay open as one study."
+   ],
+   [
+    "sites",
+    "Where should the next lesion go?"
+   ]
+  ],
+  "where": [
+   [
+    "say",
+    "Tell me the clinical location. These have a saved run on this page. In the software you can choose any point in the body."
+   ],
+   [
+    "sites",
+    ""
+   ]
+  ],
+  "dose": [
+   [
+    "say",
+    "I will put a faint 15 mm lesion in the liver, scan the same slice at four dose levels and see when it is lost."
+   ],
+   [
+    "tool",
+    "Phantom library",
+    "Opened the abdomen from CT"
+   ],
+   [
+    "place",
+    {
+     "step": 0,
+     "cap": "The Designer. The lesion is only 30 HU darker than the liver, so noise can hide it."
+    }
+   ],
+   [
+    "tool",
+    "Designer",
+    "Placed a 15 mm lesion, 30 HU in liver of 60 HU"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Simulator / CT",
+     "step": 1,
+     "cap": "The same slice at 120 kVp, with the highest and the lowest dose.",
+     "pics": [
+      [
+       "dose-full",
+       "200 mAs, 14 mGy"
+      ],
+      [
+       "dose-low",
+       "25 mAs, 1.8 mGy"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "CT",
+    "Scanned at 200 mAs, about 14 mGy"
+   ],
+   [
+    "tool",
+    "CT",
+    "Scanned at 100 mAs, about 7 mGy"
+   ],
+   [
+    "tool",
+    "CT",
+    "Scanned at 50 mAs, about 3.5 mGy"
+   ],
+   [
+    "tool",
+    "CT",
+    "Scanned at 25 mAs, about 1.8 mGy"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 2,
+     "cap": "The liver at four dose levels, same window. The ring marks the lesion.",
+     "pics": [
+      [
+       "dose-200",
+       "200 mAs, 14 mGy"
+      ],
+      [
+       "dose-100",
+       "100 mAs, 7 mGy"
+      ],
+      [
+       "dose-50",
+       "50 mAs, 3.5 mGy"
+      ],
+      [
+       "dose-25",
+       "25 mAs, 1.8 mGy"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Analyser",
+    "Measured noise and contrast in the liver"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 3,
+     "cap": "Less dose means more noise. The lesion itself does not change.",
+     "pics": [
+      [
+       "dose-200",
+       "Noise 14 HU"
+      ],
+      [
+       "dose-100",
+       "Noise 20 HU"
+      ],
+      [
+       "dose-50",
+       "Noise 30 HU"
+      ],
+      [
+       "dose-25",
+       "Noise 46 HU"
+      ]
+     ]
+    }
+   ],
+   [
+    "table",
+    [
+     "Dose",
+     "Noise",
+     "Contrast to noise"
+    ],
+    [
+     [
+      "200 mAs, 14 mGy",
+      "14 HU",
+      "2.0"
+     ],
+     [
+      "100 mAs, 7 mGy",
+      "20 HU",
+      "1.4"
+     ],
+     [
+      "50 mAs, 3.5 mGy",
+      "30 HU",
+      "0.9"
+     ],
+     [
+      "25 mAs, 1.8 mGy",
+      "46 HU",
+      "0.6"
+     ]
+    ]
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Reading / Analyser",
+     "step": 4,
+     "cap": "Half the dose with iterative reconstruction, beside the full dose.",
+     "pics": [
+      [
+       "dose-200",
+       "200 mAs, filtered"
+      ],
+      [
+       "dose-100",
+       "100 mAs, filtered"
+      ],
+      [
+       "dose-100i",
+       "100 mAs, iterative"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Reconstruction",
+    "Reconstructed the same raw data again, iteratively"
+   ],
+   [
+    "say",
+    "The lesion is clear at 200 mAs and nearly lost at 25 mAs: contrast to noise falls from 2.0 to 0.6. With iterative reconstruction, 100 mAs reaches 1.8, close to the full dose. At 25 mAs it does not help."
+   ],
+   [
+    "note",
+    "One simulated scan per dose, without scatter. Dose is a generic scanner estimate, not the dose to a patient. Lower noise alone does not prove that a reader finds the lesion."
+   ],
+   [
+    "gui",
+    "The slice, the four scans and both reconstructions stay open as one study."
+   ],
+   [
+    "ask",
+    [
+     "insert:liver",
+     "detect",
+     "cubes"
+    ]
+   ]
   ]
  },
- "organs": {
-  "liver": {
-   "organ": "liver",
-   "place": "liver",
-   "focus": "liver",
-   "shape": "lobed",
-   "ml": "0.52",
-   "hot": "23.6",
-   "bg": "6.0"
-  },
-  "lung": {
-   "organ": "lung",
-   "place": "lung",
-   "focus": "lung",
-   "shape": "spiky",
-   "ml": "0.52",
-   "hot": "9.0",
-   "bg": "1.0"
-  },
-  "node": {
-   "organ": "node",
-   "place": "lymph node",
-   "focus": "artery",
-   "shape": "oval",
-   "ml": "0.52",
-   "hot": "14.7",
-   "bg": "0.8"
-  }
- },
  "match": [
+  [
+   "dose",
+   "\\bdose|\\bmas\\b|\\bct scan|low.?dose|tube current|radiation"
+  ],
   [
    "gpu",
    "colab|modal|\\bgcp\\b|google cloud|kaggle|cloud|\\bgpu|sandbox|heavy|nvidia"
@@ -930,12 +1044,12 @@
    "carotid|artery|arteries|vessel"
   ],
   [
-   "lesion",
+   "insert",
    "(insert|place|add|put|create|draw|make).*(lesion|tumou?r|nodule|metasta|node)|^(lesion|tumou?r)"
   ],
   [
    "cubes",
-   "cube|lattice|gyroid|porous|two scanners|omni.*dmi|dmi.*omni"
+   "cube|lattice|gyroid|porous|two scanners"
   ],
   [
    "pipe",
@@ -947,15 +1061,15 @@
   ],
   [
    "detect",
-   "detect|find|smallest|scanner|see|visible|four"
+   "detect|smallest|how small|four scanners|which scanner"
   ]
  ],
  "c85": {
   "scanners": [
-   "DMI-like",
-   "OMNI-like",
-   "Vision 600-like",
-   "Quadra-like"
+   "Scanner 1",
+   "Scanner 2",
+   "Scanner 3",
+   "Scanner 4"
   ],
   "sizes": [
    8,
@@ -1060,13 +1174,47 @@
   ]
  ],
  "track": {
-  "detect": [
-   "Phantom",
-   "Lesions",
+  "insert": [
+   "Place",
+   "Raw data",
    "Scan",
-   "Image",
+   "Analyse",
    "Compare",
-   "Check"
+   "Study map"
+  ],
+  "dose": [
+   "Place",
+   "Scan",
+   "Compare",
+   "Analyse",
+   "Improve"
   ]
- }
+ },
+ "examples": [
+  [
+   "insert:duo",
+   "Lesion insertion",
+   "Below is an example of lesion insertion: your AI places a lesion, adds it to the raw data, scans it on four PET scanners and compares."
+  ],
+  [
+   "dose",
+   "CT dose",
+   "Below is an example of a CT dose simulation: the same slice is scanned at four dose levels, to see when a faint liver lesion is lost."
+  ],
+  [
+   "detect",
+   "Lesion detection",
+   "Below is an example of a detection study: how bright a small lesion must be before a model reader finds it."
+  ],
+  [
+   "cubes",
+   "Printed phantom",
+   "Below is an example with a printed phantom: 36 porous cubes, scanned on two scanners and compared with the truth."
+  ],
+  [
+   "pipe",
+   "Blood flow",
+   "Below is an example of a blood flow study: your AI draws a pipe, meshes it and solves the flow."
+  ]
+ ]
 }

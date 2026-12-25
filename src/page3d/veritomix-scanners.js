@@ -6,13 +6,13 @@
 
 export const SCANNERS = {
   dmi: {
-    id: 'dmi', name: 'GE Discovery MI 5-ring', short: 'Discovery MI 5R',
+    id: 'dmi', name: 'Scanner 1', short: 'Scanner 1',
     boreR: 350, detR: 372, outerR: 980, depth: 1050, ctDepth: 640,
     modules: 34, rings: 5, blockLen: 47.84, blockGap: 2.8, blockW: 64.5, blockDepth: 25,
     facts: ['34 modules × 4 blocks × 4 crystals', '45 crystal rows × 544 crystals', '25 mm LBS crystals', 'TOF, 385 ps in 29 bins'],
   },
   omni: {
-    id: 'omni', name: 'GE Omni Legend 32 cm', short: 'Omni Legend 32',
+    id: 'omni', name: 'Scanner 2', short: 'Scanner 2',
     boreR: 350, detR: 362.7, outerR: 980, depth: 1050, ctDepth: 640,
     modules: 22, rings: 6, blockLen: 320 / 6, blockGap: 0, blockW: 98.4, blockDepth: 30,
     facts: ['22 modules × 24 blocks', '72 crystal rows × 528 crystals', '4.1 × 4.1 × 30 mm BGO', 'Non-TOF, 320 mm axial FOV'],

@@ -102,3 +102,37 @@
   .cn-gui{grid-template-columns:minmax(0,1fr)}.cn-card{padding:15px 16px}.cn-bars td{font-size:.84rem}.cn-card th,.cn-card td{padding-right:6px}
 }
 @media (prefers-reduced-motion:reduce){.cn *{animation:none !important}}
+/* Placing a lesion: three planes, the lesion panel and the cursor that carries it. */
+.cn-place{display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1.32fr) minmax(0,1fr);gap:2px;background:#22324b}
+.cn-place figure{position:relative;margin:0;min-width:0;min-height:0;overflow:hidden;background:#000}.cn-place svg{display:block;width:100%;height:100%}
+.cn-place figcaption{position:absolute;left:12px;top:9px;color:#c3d2e8;font-size:.86rem;font-weight:600;text-shadow:0 1px 4px #000}
+.cn-place line{stroke:#4ba6ff;stroke-width:1.6;stroke-dasharray:9 6;opacity:.85}
+.pl-les{opacity:0}.pl-les .hot{fill:#ff5a1f;stroke:#ffe2b8;stroke-width:2.5}.pl-les .rip{fill:none;stroke:#ffb35c;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.set .pl-les{opacity:1}.set .pl-les .hot{transform-box:fill-box;transform-origin:center;animation:pl-pop .5s var(--ease)}.set .rip{animation:pl-rip 1.6s ease-out infinite}
+@keyframes pl-pop{from{transform:scale(3.4)}}@keyframes pl-rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}
+.pl-box{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:18px 22px;background:#101c2f;min-width:0;overflow:hidden}.pl-box>b{font-weight:600}
+.pl-chip{display:flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 14px 8px 10px;border-radius:10px;background:#1a2a44;box-shadow:inset 0 0 0 1px #3b5681;font-size:.94rem}.pl-chip i,.pl-cur i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0a0,#ff5a1f 62%)}
+.hold .pl-chip{box-shadow:inset 0 0 0 2px #4ba6ff}
+.pl-box dl{margin:0;font-size:.94rem}.pl-box dl div{padding:6px 0;border-top:1px solid var(--c-line)}.pl-box dt{color:var(--c-mut);font-size:.86rem}.pl-box dd{margin:0;font-weight:500}
+.pl-cur{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .3s;will-change:transform}.pl-cur.on{opacity:1}.pl-cur svg{position:absolute;left:-6px;top:-3px;width:30px;height:30px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.pl-cur i{position:absolute;left:-9px;top:-9px;opacity:0}.hold .pl-cur i{opacity:.92}.set .pl-cur i{opacity:0}
+/* Raw data: background + lesion = together. */
+.cn-sino{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-content:center;align-items:center;padding:20px;background:#000}
+.cn-sino figure{margin:0;min-width:0}.cn-sino figure div{position:relative;aspect-ratio:.78;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 0 0 1px #2a3d5b}.cn-sino img,.cn-sino figure svg{position:absolute;inset:0;width:100%;height:100%}
+.cn-sino figcaption{display:grid;gap:2px;margin-top:10px;color:#eaf1fa;font-size:.96rem;line-height:1.3}.cn-sino figcaption b{font-weight:600}.cn-sino figcaption span{color:var(--c-mut);font-size:.88rem}
+.cn-sino em{margin-bottom:46px;color:#fff;font:500 1.7rem/1 var(--font)}.cn-sino path{fill:none;stroke:#fff;stroke-width:1.4;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .8s 1s}
+.si-bg svg,.si-bg .si-sum{display:none}.si-les img{clip-path:inset(0 0 100% 0);transition:clip-path 1.7s linear}.on2 .si-les img,.on3 .si-les img{clip-path:inset(0)}
+.si-all{opacity:.25;transition:opacity .6s}.on3 .si-all{opacity:1}.si-all .si-sum{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s linear}.on3 .si-all .si-sum{clip-path:inset(0)}.on3 .si-all path{opacity:.9}
+/* The study map. */
+.cn-map{display:grid;grid-template:auto repeat(4,minmax(0,1fr))/minmax(0,1.25fr) repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:10px 26px;padding:16px 22px;background:#0e192a}
+.mp-h,.mp-r{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:0}.mp-r{grid-column:2/-1;animation:cn-in .5s calc(.15s + var(--i)*.16s) var(--ease) both}
+.mp-h{color:var(--c-mut);font-size:.9rem}.mp-o{grid-column:1;grid-row:2/6;align-self:center;margin:0}.mp-o figcaption{display:grid;margin-top:9px;font-size:.92rem;line-height:1.35}.mp-o figcaption span{color:var(--c-mut)}.mp-o b{font-weight:600}
+.cn-map img{display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:cover;border-radius:9px;box-shadow:0 0 0 1px #2f4567}.mp-o img{height:auto;aspect-ratio:4/3}
+.mp-r img{position:relative}.mp-r{position:relative}.mp-r::before{content:"";position:absolute;left:-20px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #4ba6ff;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.cn .mp-r p{display:grid;gap:2px;font-size:.95rem;line-height:1.3}.mp-r b{font-weight:600}.mp-r p span{color:var(--c-mut)}.mp-r p i{position:relative;height:7px;margin-top:4px;border-radius:4px;background:linear-gradient(90deg,#4ba6ff var(--w),#24364f 0)}.mp-r p i.top{background:linear-gradient(90deg,#2fc7b4 var(--w),#24364f 0)}
+@media(max-width:900px){.cn-place figcaption{left:7px;top:5px;font-size:.7rem}.pl-box{padding:7px 10px;gap:4px;font-size:.76rem}.pl-box>b{display:none}.pl-chip{padding:4px 9px 4px 6px;font-size:.76rem}.pl-chip i{width:12px;height:12px}.pl-box dl{font-size:.74rem;line-height:1.25}.pl-box dl div{padding:2px 0}.pl-box dt{font-size:.68rem}
+.cn-sino{gap:5px;padding:10px}.cn-sino em{font-size:1.1rem;margin-bottom:34px}.cn-sino figcaption{font-size:.78rem;margin-top:6px}.cn-sino figcaption span{font-size:.7rem}
+.cn-map{gap:5px 13px;padding:9px 11px}.mp-h{font-size:.7rem}.cn .mp-r p{font-size:.72rem;gap:0}.mp-o figcaption{font-size:.7rem;margin-top:5px}.mp-r::before{left:-10px;width:5px;height:5px;margin-top:-3px}.mp-r p i{height:4px;margin-top:2px}.cn-map img{border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.set .rip,.set .pl-les .hot,.mp-r{animation:none}}
+.cn .mp-r p b,.cn .mp-r b{color:#eaf1fa}.cn-tool b,.cn-card th[scope=row]{white-space:nowrap}
+@media(max-width:900px){.pl-box dl div:last-child{display:none}.pl-box{justify-content:flex-start;padding:9px 10px}.cn-scan span{display:none}.cn-scan em{white-space:nowrap}}
