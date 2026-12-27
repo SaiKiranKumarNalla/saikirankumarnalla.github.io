@@ -16,7 +16,7 @@ const NAV = [['/veritomix/', 'Overview'], ['/veritomix/product.html', 'Engine'],
 const here = location.pathname.replace(/index\.html$/, '');
 const logo = (w) => `<img class="only-d" src="/media/veritomix/veritomix-logo-ondark.webp" alt="VeriTomiX" width="960" height="326"><img class="only-l" src="/media/veritomix/veritomix-logo-onlight.webp" alt="VeriTomiX" width="960" height="326">`;
 const root = document.documentElement;
-// The two products each have their own emblem and colour (site.css, .pe and .pb).
+// The two projects each have their own emblem and colour (site.css, .pe and .pb).
 const EMBLEM = { Engine: 'engine', 'AI Bench': 'bench' };
 const emblem = (n) => (EMBLEM[n] ? `<i class="pd-i"><img src="/media/veritomix/app/emblem-${EMBLEM[n]}.webp" alt="" width="320" height="320"></i>` : '');
 if (here.endsWith('product.html')) root.classList.add('pe');
