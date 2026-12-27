@@ -6,7 +6,7 @@ import { SCREENS } from './liquid.js';
 import { spinner } from './spin.js';
 import { mountConsole } from './console.js';
 import nema from '../../content/veritomix-nema.json';
-import { appModules } from './modules.js';
+import { appModules, coreModules } from './modules.js';
 
 const $ = (id) => document.getElementById(id);
 const phone = matchMedia('(max-width: 900px)');
@@ -111,33 +111,9 @@ new IntersectionObserver(async (list, io) => {
   flowSec.classList.add('ready');
 }, { rootMargin: '500px' }).observe(flowSec);
 
-// ── Modules: the list on the left changes the window on the right.
-const MODS = [
-  ['modeller', 'Modeller', 'Draw a body or an object, or open one from the library', 'modeller'],
-  ['designer', 'Designer', 'Build disease with the size and uptake you choose', 'designer'],
-  ['physics', 'Physics', 'Solve blood flow, tracer transport and decay', 'physics'],
-  ['simulator', 'Simulator', 'Scan it, and keep the raw data', 'room'],
-  ['analyser', 'Analyser', 'Uptake, kinetics, radiomics and voxel maps', 'analyser'],
-  ['quality', 'Quality', 'NEMA and EARL tests, detectability, motion and metal', 'ct'],
-  ['studies', 'Studies', 'Every setting, image and result on one map', 'study'],
-];
+// ── Modules: the three scanners, and the core they share.
 appModules(document.querySelector('[data-amods]'));
-const mods = $('mods');
-mods.innerHTML = `<div class="mods-l" role="tablist" aria-label="Modules" aria-orientation="vertical">${MODS.map(([id, n, t], i) => `<button type="button" role="tab" id="m-${id}" aria-controls="m-view" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
-  <div class="mods-v" id="m-view" role="tabpanel" aria-labelledby="m-modeller"></div>`;
-const tabs = [...mods.querySelectorAll('[role="tab"]')], view = $('m-view');
-const pick = (i, focus) => {
-  const [id, name, , shot] = MODS[i], s = SCREENS.find((x) => x.id === shot);
-  tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-  if (focus) tabs[i].focus();
-  view.setAttribute('aria-labelledby', `m-${id}`);
-  view.innerHTML = `<button type="button" class="shot" data-lq="${s.id}" aria-label="Open large: ${name}"><img src="${s.src}" srcset="${s.src.replace('.webp', '-s.webp')} 800w, ${s.src} 1600w" sizes="(max-width:1000px) 92vw, 800px" alt="${s.alt}" width="1600" height="900" loading="lazy"></button><p>${s.text}</p>`;
-};
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => pick(i));
-  t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + MODS.length) % MODS.length, true); } });
-});
-pick(0);
+coreModules(document.querySelector('[data-cores]'));
 
 $('strip').append(...['abdominal-ct', 'heart-chest', 'vessel-case_w_003_right', 'nema-iec-body', 'abs36-insert-4600'].map((id) => {
   const it = vtx.library.find((x) => x.id === id), a = document.createElement('a');

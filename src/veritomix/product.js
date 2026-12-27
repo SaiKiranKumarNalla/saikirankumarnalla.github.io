@@ -4,6 +4,7 @@ import './site.js';
 import { SCREENS as ALL, liquidWindow, openLiquid } from './liquid.js';
 import { mountAgent, rails, aiList } from './agent.js';
 import { photonRing } from './draw.js';
+import { CORE } from './modules.js';
 
 const SCREENS = ALL.filter((s) => !['bench', 'evals', 'theratrace'].includes(s.id));
 
@@ -55,3 +56,8 @@ document.querySelectorAll('.dims [role="tab"]').forEach((t, i) => new MutationOb
 mountAgent(document.getElementById('agentflow'));
 document.getElementById('rails').innerHTML = rails();
 document.getElementById('ailist').innerHTML = aiList();
+
+// Core modules: a line icon for each, and a link such as #physics opens its row.
+CORE.forEach(([id, , , icon]) => { document.querySelector(`[data-ci="${id}"]`).innerHTML = icon; });
+const openRow = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+addEventListener('hashchange', openRow); openRow();
