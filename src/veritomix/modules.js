@@ -17,6 +17,12 @@ export function appModules(host) {
   }).join('');
 }
 
+// The small map at the top of the Engine page: the three applications, joined to the core.
+export function moduleMap(apps, core) {
+  apps.innerHTML = APPS.map(([id, name, full]) => `<a class="amod a-${id}" href="#${id}"><h3><img src="/media/veritomix/app/module-${id}.svg" alt="" width="64" height="64"><span><small>Cassoulet</small><b>${name}</b></span></h3><p>${full}</p></a>`).join('');
+  coreModules(core);
+}
+
 const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const CORE = [
   ['modeller', 'Modeller', 'Draw the body or object', I('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>')],

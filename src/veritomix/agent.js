@@ -14,11 +14,13 @@ export function mountAgent(host) {
       <svg class="ag-wires" aria-hidden="true"></svg>
       <div class="ag-ask"><small>The question</small><b>${A.question}</b></div>
       <div class="ag-lead" data-n="lead"><b>Your AI agent</b><small>Claude Code in this run</small></div>
-      <ul class="ag-mods">${A.modules.map(([id, n, t]) => `<li data-n="${id}"><b>${n}</b><small>${t}</small></li>`).join('')}</ul>
+      <ul class="ag-mods">${A.modules.map(([id, n, t]) => `<li data-n="${id}"><b>${n}</b><small>${t}</small></li>`).join('')}
+        <li data-n="mi" class="ag-app a-mi"><img src="/media/veritomix/app/module-mi.svg" alt="" width="40" height="40"><b><small>Cassoulet</small>MI</b></li>
+        <li class="ag-k">Core modules</li><li class="ag-k ag-ka">Application module</li></ul>
       <div class="ag-say"><p aria-live="polite"></p><ul class="ag-log"></ul></div>
     </div>`;
   const tabs = [...host.querySelectorAll('.ag-steps button')], body = host.querySelector('.ag-body'), svg = host.querySelector('.ag-wires');
-  const lead = host.querySelector('.ag-lead'), mods = [...host.querySelectorAll('.ag-mods li')];
+  const lead = host.querySelector('.ag-lead'), mods = [...host.querySelectorAll('.ag-mods [data-n]')];
   let cur = 0, timer = 0, auto = !reduce;
 
   const wires = () => {
@@ -33,7 +35,7 @@ export function mountAgent(host) {
     light();
   };
   const light = () => {
-    const on = A.steps[cur].on;
+    const on = A.steps[cur].on.flatMap((id) => (id === 'simulator' ? [id, 'mi'] : id)); // the simulator runs Cassoulet MI here
     mods.forEach((m, i) => {
       m.classList.toggle('on', on.includes(m.dataset.n));
       svg.querySelectorAll('.run')[i]?.classList.toggle('on', on.includes(m.dataset.n));

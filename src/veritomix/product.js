@@ -4,7 +4,7 @@ import './site.js';
 import { SCREENS as ALL, liquidWindow, openLiquid } from './liquid.js';
 import { mountAgent, rails, aiList } from './agent.js';
 import { photonRing } from './draw.js';
-import { CORE } from './modules.js';
+import { CORE, moduleMap } from './modules.js';
 
 const SCREENS = ALL.filter((s) => !['bench', 'evals', 'theratrace'].includes(s.id));
 
@@ -13,7 +13,12 @@ const small = matchMedia('(max-width: 1060px)'), reduce = matchMedia('(prefers-r
 const wins = new Map();
 let top = 10;
 
-dock.innerHTML = SCREENS.map((s) => `<button type="button" data-id="${s.id}" aria-label="${s.name}"><img src="${s.src.replace('.webp', '-s.webp')}" alt="" width="58" height="58"><span>${s.name}</span></button>`).join('');
+// The dock keeps the two kinds of modules apart: line icons for the core, pictures with a logo and a coloured edge for the applications.
+const PLAIN = { home: '<path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/>', agent: '<path d="M4 5h16v11H10l-4 4v-4H4zM8 9.500h8M8 12.500h5"/>', map: '<path d="M4 6h4v4H4zM16 4h4v4h-4zM16 15h4v4h-4zM8 8h4v9h4M12 8V6h4"/>' };
+const icon = (id) => (PLAIN[id] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAIN[id]}</svg>` : CORE.find(([c]) => c === (id === 'study' ? 'studies' : id))?.[3]);
+const DOCK = [['Core modules', 'core', ['modeller', 'designer', 'physics', 'analyser', 'study']], ['Application modules', 'app', ['room', 'petmr', 'xray', 'hotlab', 'ct', 'flow']], ['Home and your AI', 'core', ['home', 'agent', 'map']]];
+dock.innerHTML = DOCK.map(([label, kind, ids]) => `<div class="dk dk-${kind}" role="group" aria-label="${label}"><div>${ids.map((id) => { const s = ALL.find((x) => x.id === id);
+  return `<button type="button" data-id="${id}" aria-label="${s.name}"${kind === 'app' ? ` class="a-${s.app}"` : ''}><i>${kind === 'app' ? `<img src="${s.src.replace('.webp', '-s.webp')}" alt="" width="58" height="58"><img class="ml" src="/media/veritomix/app/module-${s.app}.svg" alt="" width="24" height="24">` : icon(id)}</i><span>${s.name}</span></button>`; }).join('')}</div><small>${label}</small></div>`).join('');
 const raise = (w) => { w.style.zIndex = ++top; wins.forEach((x) => x.classList.toggle('front', x === w)); };
 
 function put(id, x, y, width) {
@@ -47,8 +52,8 @@ dock.addEventListener('click', (e) => {
   else if (wins.has(id)) raise(wins.get(id));
   else { const n = wins.size; put(id, 14 + ((n * 9) % 38), 4 + ((n * 5) % 22), 46); }
 });
-if (small.matches) desk.insertBefore(liquidWindow(SCREENS.map((s) => s.id)), dock);
-else { put('modeller', 2, 5, 42); put('analyser', 56, 4, 42); put('map', 22, 14, 54); }
+if (small.matches) desk.insertBefore(liquidWindow(DOCK.flatMap(([, , ids]) => ids)), dock);
+else { put('modeller', 2, 5, 42); put('room', 56, 4, 42); put('map', 22, 14, 54); }
 
 // Live drawings, the agent run and the AI list.
 const setMode = photonRing(document.getElementById('dim'));
@@ -57,6 +62,7 @@ mountAgent(document.getElementById('agentflow'));
 document.getElementById('rails').innerHTML = rails();
 document.getElementById('ailist').innerHTML = aiList();
 
+moduleMap(document.querySelector('[data-amap]'), document.querySelector('[data-cores]'));
 // Core modules: a line icon for each, and a link such as #physics opens its row.
 CORE.forEach(([id, , , icon]) => { document.querySelector(`[data-ci="${id}"]`).innerHTML = icon; });
 const openRow = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };

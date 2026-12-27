@@ -18,11 +18,11 @@ export function liquidWindow(ids, { big = false, start = 0, label = 'Software sc
   const el = document.createElement('div');
   el.className = `lq${big ? ' lq-big' : ''}`;
   el.innerHTML = `<div class="lq-bar"><span class="lq-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="lq-tabs" role="tablist" aria-label="${esc(label)}">${list.map((s, i) => `<button type="button" role="tab" id="lq${n}t${i}" aria-controls="lq${n}p">${esc(s.name)}</button>`).join('')}</div>
+      <div class="lq-tabs" role="tablist" aria-label="${esc(label)}">${list.map((s, i) => `<button type="button" role="tab" id="lq${n}t${i}" aria-controls="lq${n}p">${s.app ? `<img class="ml" src="/media/veritomix/app/module-${s.app}.svg" alt="" width="20" height="20">` : ''}${esc(s.name)}</button>`).join('')}</div>
       ${big ? '<button type="button" class="lq-x" aria-label="Close">×</button>' : ''}</div>
     <div class="lq-view" role="tabpanel" id="lq${n}p">${big ? '<img alt="" width="1600" height="900" decoding="async">' : '<button type="button" class="lq-zoom"><img alt="" width="1600" height="900" decoding="async" loading="lazy"><span aria-hidden="true">Open</span></button>'}</div>
     <div class="lq-foot"><b></b><p></p></div>`;
-  const tabs = [...el.querySelectorAll('[role="tab"]')], img = el.querySelector('img');
+  const tabs = [...el.querySelectorAll('[role="tab"]')], img = el.querySelector('.lq-view img');
   let cur = -1;
   const show = (i, focus) => {
     const back = i < cur;

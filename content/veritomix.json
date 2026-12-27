@@ -223,6 +223,7 @@
     },
     {
       "id": "room",
+      "app": "mi",
       "name": "Scan room",
       "title": "Walk around the scanner",
       "text": "Eight research scanner models stand in a 3D room. Change a crystal, the ring or the timing, and keep your own copy.",
@@ -231,6 +232,7 @@
     },
     {
       "id": "xray",
+      "app": "mi",
       "name": "X-ray view",
       "title": "Look through the covers",
       "text": "The detector ring, the bore and the couch, drawn to the dimensions of the model you are editing.",
@@ -239,6 +241,7 @@
     },
     {
       "id": "flow",
+      "app": "mri",
       "name": "4D flow",
       "title": "4D flow MRI, next to the flow that was set",
       "text": "Set the heart rate, the flow and the scan. The measured flow at three places appears beside the flow that was put in.",
@@ -249,6 +252,7 @@
     },
     {
       "id": "petmr",
+      "app": "mi",
       "name": "PET/MR",
       "title": "PET/CT and PET/MR",
       "text": "Two of the eight models are PET/MR systems, with their smaller ring and their own timing.",
@@ -257,6 +261,7 @@
     },
     {
       "id": "ct",
+      "app": "ct",
       "name": "CT bench",
       "title": "Scan real anatomy with your own settings",
       "text": "Move the tube voltage and current, then compare each organ with the CT number of its material.",
@@ -267,6 +272,7 @@
     },
     {
       "id": "hotlab",
+      "app": "mi",
       "name": "Hot lab",
       "title": "Measure and draw the dose",
       "text": "Twelve radionuclides, a dose calibrator and a log book. The dose decays until the scan starts.",
