@@ -15,8 +15,8 @@ export function mountAgent(host) {
       <div class="ag-ask"><small>The question</small><b>${A.question}</b></div>
       <div class="ag-lead" data-n="lead"><b>Your AI agent</b><small>Claude Code in this run</small></div>
       <ul class="ag-mods">${A.modules.map(([id, n, t]) => `<li data-n="${id}"><b>${n}</b><small>${t}</small></li>`).join('')}
-        <li data-n="mi" class="ag-app a-mi"><img src="/media/veritomix/app/module-mi.svg" alt="" width="40" height="40"><b><small>Cassoulet</small>MI</b></li>
-        <li class="ag-k">Core modules</li><li class="ag-k ag-ka">Application module</li></ul>
+        <li class="ag-k">Core modules</li>
+        <li data-n="mi" class="ag-app a-mi"><img src="/media/veritomix/app/module-mi.svg" alt="" width="40" height="40"><span><b>Cassoulet MI</b><small>Application module, called by the Simulator</small></span></li></ul>
       <div class="ag-say"><p aria-live="polite"></p><ul class="ag-log"></ul></div>
     </div>`;
   const tabs = [...host.querySelectorAll('.ag-steps button')], body = host.querySelector('.ag-body'), svg = host.querySelector('.ag-wires');
@@ -27,8 +27,11 @@ export function mountAgent(host) {
     const r = body.getBoundingClientRect(), a = lead.getBoundingClientRect();
     svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
     const x1 = a.left - r.left + a.width / 2, y1 = a.bottom - r.top;
+    const sim = mods.find((m) => m.dataset.n === 'simulator').getBoundingClientRect(), sx = sim.left - r.left + sim.width / 2;
     svg.innerHTML = mods.map((m) => {
-      const b = m.getBoundingClientRect(), x2 = b.left - r.left + b.width / 2, y2 = b.top - r.top, k = (y2 - y1) * 0.6;
+      const b = m.getBoundingClientRect();
+      if (m.dataset.n === 'mi') { const d = `M${sx} ${b.top - r.top}V${sim.bottom - r.top}`; return `<path d="${d}"/><path class="run" pathLength="100" d="${d}"/>`; }
+      const x2 = b.left - r.left + b.width / 2, y2 = b.top - r.top, k = (y2 - y1) * 0.6;
       const d = `M${x1} ${y1}C${x1} ${y1 + k} ${x2} ${y2 - k} ${x2} ${y2}`;
       return `<path d="${d}"/><path class="run" pathLength="100" d="${d}"/>`;
     }).join('');

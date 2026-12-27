@@ -223,17 +223,16 @@
     },
     {
       "id": "room",
-      "app": "mi",
-      "name": "Scan room",
-      "title": "Walk around the scanner",
-      "text": "Eight research scanner models stand in a 3D room. Change a crystal, the ring or the timing, and keep your own copy.",
+      "name": "Simulator",
+      "title": "The scan room",
+      "text": "The Simulator calls the right scanner from Cassoulet MI, CT or MRI and places it in the room. Change a crystal, the ring or the timing, and keep your own copy.",
       "alt": "Scanner window: a two-metre-long PET/CT research model in a 3D room, with its detector settings",
       "src": "/media/veritomix/app/room.webp"
     },
     {
       "id": "xray",
       "app": "mi",
-      "name": "X-ray view",
+      "name": "PET/CT",
       "title": "Look through the covers",
       "text": "The detector ring, the bore and the couch, drawn to the dimensions of the model you are editing.",
       "alt": "X-ray view of a long PET/CT model: detector cylinder and rings inside transparent covers",
@@ -630,7 +629,7 @@
         "on": [
           "simulator"
         ],
-        "text": "Four scanner models scan the same patient. Your AI can hand steps to helper agents and check what comes back.",
+        "text": "The Simulator calls four PET scanners from Cassoulet MI, and each one scans the same patient. Your AI can hand steps to helper agents and check what comes back.",
         "log": [
           [
             "Scanner 1",
@@ -721,7 +720,7 @@
       [
         "simulator",
         "Simulator",
-        "PET, CT, MRI"
+        "The scan room"
       ],
       [
         "analyser",
