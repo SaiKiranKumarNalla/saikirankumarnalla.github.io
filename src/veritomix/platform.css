@@ -47,9 +47,6 @@
 .ai-n{margin-top:28px}
 .ai h3{font-size:1.3rem}.ai p{margin-top:8px}
 .ai ul{margin:18px 0 0;padding:0;list-style:none}.ai li{display:flex;align-items:center;gap:13px;padding:11px 0;border-top:1px solid var(--line);font-weight:600}
-.ex-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,60px);margin:0;padding:0;list-style:none}
-.ex-l li{padding:18px 0 20px;border-top:1px solid var(--line)}.ex-l li[hidden]{display:none}
-.ex-l b{font-weight:600;font-size:1.08rem;line-height:1.35}.ex-l p{margin-top:5px;font-size:.97rem;line-height:1.5}.ex-l span{display:block;margin-top:8px;color:var(--faint);font-size:.88rem}
 .ph-f small{margin-left:4px;font-size:.84em;opacity:.75}
 
 /* Modules: what is inside each one */
@@ -98,6 +95,7 @@
 .ph-g button{display:flex;flex-direction:column;padding:14px 18px 20px;border:0;border-radius:26px;background:radial-gradient(70% 60% at 50% 36%,#13315f,#081226 80%);color:#eef4fb;font:400 .93rem/1.4 var(--font);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .5s var(--ease)}
 .ph-g button:hover{transform:translateY(-5px)}
 .ph-g button.big{grid-column:span 2;grid-row:span 2}
+.ph-g button.wide{grid-column:span 2}.ph-g .wide canvas{aspect-ratio:2.1;object-fit:cover;object-position:50% 58%}
 .ph-g button[hidden]{display:none}
 .ph-g canvas{pointer-events:none;margin:auto 0}
 .ph-g b{display:block;margin-top:8px;font-size:1.12rem;font-weight:600;line-height:1.25}.ph-g .big b{font-size:1.7rem}
@@ -134,7 +132,7 @@
 
 @media (max-width:1060px){
   .mod,.dims,.ph-hero,.bk .phead-in,.tt-d{grid-template-columns:minmax(0,1fr)}
-  .check{grid-template-columns:minmax(0,1fr)}.ai,.gets,.ex-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{grid-template-columns:minmax(0,1fr)}.ai,.gets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ag{grid-template-columns:minmax(0,1fr)}.ag-steps{flex-direction:row;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.ag-steps button{flex:none;padding:12px 16px;font-size:1rem}
   .ag-rails{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.ag-rails li,.ag-rails li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
   .ways{grid-template-columns:minmax(0,1fr)}.ph-g{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -143,7 +141,7 @@
 @media (max-width:640px){
   .ag-mods{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ag-mods li{padding:12px 6px}.ag-mods b{font-size:.92rem}.ag-mods small{font-size:.76rem}
   .mod-w dl div:nth-child(3){border-top:1px solid var(--line);padding-top:15px}
-  .ag-say,.mod dl,.sheet-in,.gives,.ai,.gets,.ex-l{grid-template-columns:minmax(0,1fr)}
+  .ag-say,.mod dl,.sheet-in,.gives,.ai,.gets{grid-template-columns:minmax(0,1fr)}
   .mod dl div:nth-child(2){border-top:1px solid var(--line);padding-top:15px}
   .ph-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ph-g button{padding:10px 12px 14px;border-radius:20px}.ph-g .big b{font-size:1.3rem}
   .ves-r{display:flex;align-items:flex-start;overflow-x:auto}.ves-r .spin{flex:none;width:52%}
@@ -154,11 +152,4 @@
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:0 0 34px}.kinds dt{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;letter-spacing:-.035em}.kinds dd{margin:6px 0 0;color:var(--muted)}
 @media (max-width:700px){.kinds{grid-template-columns:minmax(0,1fr)}}
 /* Before and after, on the engine page */
-.ba-g{display:grid;grid-template-columns:minmax(0,1.49fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-bottom:26px}.ba-g figure{margin:0}.ba-g figcaption h3{margin:20px 0 8px}
-.ba{position:relative;aspect-ratio:var(--r);border-radius:24px;overflow:hidden;background:#000;touch-action:pan-y}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba img+img{background:#000;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
-.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#57a5ff;pointer-events:none}
-.ba input{position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.ba:focus-within{outline:3px solid #57a5ff;outline-offset:3px}
-.ba b{position:absolute;bottom:14px;left:14px;padding:7px 14px;border-radius:999px;background:rgba(7,16,33,.78);color:#fff;font-size:.95rem;font-weight:600;pointer-events:none}.ba b+b{left:auto;right:14px}
-@media (max-width:760px){.ba-g{grid-template-columns:minmax(0,1fr)}}
 #simulator .shots{grid-template-columns:repeat(3,minmax(0,1fr))}

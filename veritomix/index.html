@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VeriTomiX | A virtual imaging department for research</title>
-<meta name="description" content="A virtual imaging department for research. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against a known answer.">
+<title>VeriTomiX | Physics-driven simulation of PET, CT and MRI</title>
+<meta name="description" content="VeriTomiX makes analytical, physics-driven simulations of PET, CT and MRI scans, built to scale. Like a crash simulator for AI in medical imaging.">
 <meta property="og:site_name" content="VeriTomiX">
-<meta property="og:title" content="VeriTomiX | A virtual imaging department for research">
-<meta property="og:description" content="A virtual imaging department for research. Design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against a known answer.">
+<meta property="og:title" content="VeriTomiX | Physics-driven simulation of PET, CT and MRI">
+<meta property="og:description" content="VeriTomiX makes analytical, physics-driven simulations of PET, CT and MRI scans, built to scale. Like a crash simulator for AI in medical imaging.">
 <meta property="og:image" content="https://saikirankumarnalla.github.io/media/veritomix/app/og.jpg">
 <link rel="icon" href="/media/veritomix/app/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,23 +30,32 @@
     <section class="hero" id="mission">
       <div class="hero-b bd" id="body"></div>
       <h1><span>From anatomy</span> <span>to image.</span></h1>
-      <div class="hero-l"><p>With CASSOULET Engine from VeriTomiX you design a phantom, move blood through it, scan it with PET, CT or MRI, and check every image against the truth.</p>
+      <div class="hero-l"><p>VeriTomiX simulates PET, CT and MRI scans. The simulations are analytical and physics-driven, and the goal is scale: thousands of scans, made from the anatomy, lesions and settings you choose.</p>
         <div class="btns"><a class="btn" data-beta href="#">Ask for early access</a><a class="btn ghost" href="#agent">See an AI run a study</a></div></div>
       <div class="hero-r"><p id="view-text">The same body as a simulated PET. The slice moves from back to front.</p>
         <div class="views" id="views" role="group" aria-label="Simulated image"><button type="button" data-v="pet" aria-pressed="true">PET</button><button type="button" data-v="ct" aria-pressed="false">CT</button><button type="button" data-v="mri" aria-pressed="false">MRI</button></div><p class="hero-src">Abdomen: segmentation by <a href="https://github.com/wasserth/TotalSegmentator" target="_blank" rel="noopener">TotalSegmentator</a>, CT from <a href="https://doi.org/10.5281/zenodo.17407158" target="_blank" rel="noopener">ColonVessels 2026</a> (CC BY 4.0).</p></div>
     </section>
     <p class="now"><b>We are currently validating the toolkit.</b> Beta testing of CASSOULET Engine will be released soon.</p>
 
+    <section class="sec what" id="what"><div class="wrap">
+      <h2>Like a crash simulator, for AI in PET, CT and MRI</h2>
+      <p class="lede">Nobody trusts a car that was never crash-tested. An AI that reads scans needs the same test. In a simulation we choose the lesion, its size and its uptake, so we can compare what a tool reports with what we put in. A simulation is a model, not a patient: it is a first test, before patient data.</p>
+      <div class="three"><div><h3>Analytical</h3><p>The scan is calculated line by line. A Monte Carlo program follows photons one by one, which takes much longer.</p></div>
+        <div><h3>Physics-driven</h3><p>Attenuation, scatter, random events, detector blur, time of flight and counting noise go into the raw data. The image is then reconstructed, as on a scanner.</p></div>
+        <div><h3>Built to scale</h3><p>A full 3D PET scan takes about a minute to simulate on one graphics card. That makes large sets of scans possible.</p></div></div>
+      <a class="more" href="/veritomix/science.html#applications">See what it is used for</a>
+    </div></section>
+
     <section class="sec" id="products"><div class="wrap">
-      <div class="sh"><h2>VeriTomiX makes two products</h2><p>One makes scans with a known answer. The other tests AI where the answer is known.</p></div>
+      <div class="sh"><h2>VeriTomiX makes two products</h2><p>One simulates the scans. The other tests AI on them.</p></div>
       <div class="pds">
         <article class="pd pd-e"><h3 class="pd-l"><i class="pd-i"><img src="/media/veritomix/app/emblem-engine.webp" alt="" width="320" height="320"></i><span class="pd-n"><img class="pd-w" src="/media/veritomix/app/cassoulet-word-ondark.webp" alt="CASSOULET" width="440" height="62"><span>Engine</span></span></h3><p class="pd-s">In validation, beta testing soon</p>
-          <p class="pd-j">Make the scan</p><p>Design a phantom, let blood and tracer move through it, scan it with PET, CT or MRI, and compare the image with the truth.</p>
-          <dl><div><dt>For</dt><dd>Imaging physicists and researchers</dd></div><div><dt>You bring</dt><dd>A question, or a phantom</dd></div><div><dt>You get</dt><dd>Images, raw data and the true values</dd></div></dl>
+          <p class="pd-j">Make the scan</p><p>Start from real anatomy or a test object, let blood and tracer move through it, scan it with PET, CT or MRI, and compare the image with what went in.</p>
+          <dl><div><dt>For</dt><dd>Imaging physicists and researchers</dd></div><div><dt>You bring</dt><dd>A question, or your own model</dd></div><div><dt>You get</dt><dd>Images, raw data and the values that went in</dd></div></dl>
           <a class="btn" href="/veritomix/product.html">Open CASSOULET Engine</a></article>
         <article class="pd pd-b"><h3 class="pd-l"><i class="pd-i"><img src="/media/veritomix/app/emblem-bench.webp" alt="" width="320" height="320"></i><span class="pd-n"><b>AI Bench</b></span></h3><p class="pd-s">In development</p>
-          <p class="pd-j">Test the AI</p><p>Connect an imaging AI, test it where the answer is known, and see where it stops being reliable. Its first study, TheraTrace, is already a preprint.</p>
-          <dl><div><dt>For</dt><dd>People who build or choose imaging AI</dd></div><div><dt>You bring</dt><dd>An AI model</dd></div><div><dt>You get</dt><dd>Where it can be trusted, and where not</dd></div></dl>
+          <p class="pd-j">Test the AI</p><p>Connect an imaging AI, change one condition at a time, and see where it stops being reliable. Its first study, TheraTrace, is already a preprint.</p>
+          <dl><div><dt>For</dt><dd>People who build or choose imaging AI</dd></div><div><dt>You bring</dt><dd>An AI model</dd></div><div><dt>You get</dt><dd>Where it held up in the tests, and where it failed</dd></div></dl>
           <a class="btn" href="/veritomix/ai-bench.html">Open AI Bench</a></article>
       </div></div></section>
 
@@ -55,14 +64,14 @@
       <div class="exs"><b id="exs-h">Examples</b><div class="ph-f" id="exs" role="group" aria-labelledby="exs-h"></div><p id="exs-say" aria-live="polite">Below is an example of lesion insertion.</p></div>
       <div id="console"></div>
       <div class="three"><div><h3>You approve first</h3><p>Your AI writes the study design first. Nothing starts until you say yes.</p></div>
-        <div><h3>You check it with your own eyes</h3><p>The finished study stays open in the software: the phantom, the scans, the truth and the results.</p></div>
+        <div><h3>You check it with your own eyes</h3><p>The finished study stays open in the software: the anatomy, the scans, the input and the results.</p></div>
         <div><h3>Heavy runs go to a GPU</h3><p>Connect Google Colab, Google Cloud, Modal or your own graphics card for big scans. <a href="/veritomix/product.html#ai">See how it connects</a></p></div></div>
-      <p class="small">Real runs from December 2026, by Claude Code and Antigravity. Product names belong to their owners. VeriTomiX is not linked to these companies.</p>
+      <p class="small">Real runs from December 2026, by Claude Code. Product names belong to their owners. VeriTomiX is not linked to these companies.</p>
     </div></section>
 
     <section class="cuts" id="slices"><div class="wrap">
-      <div class="sh"><h2>One slice, three scans</h2><p>Move through the phantom from back to front. CT, PET and MRI follow at the same place.</p></div>
-      <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Phantom</b></figcaption></figure>
+      <div class="sh"><h2>One slice, three scans</h2><p>Move through the body from back to front. CT, PET and MRI follow at the same place.</p></div>
+      <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Anatomy</b></figcaption></figure>
         <figure><canvas data-k="ct" width="384" height="464" role="img" aria-label="Simulated CT, coronal slice"></canvas><figcaption><b>CT</b> 120 kVp</figcaption></figure>
         <figure><canvas data-k="pet" width="384" height="464" role="img" aria-label="Simulated PET, coronal slice"></canvas><figcaption><b>PET</b> F-18</figcaption></figure>
         <figure><canvas data-k="mri" width="384" height="464" role="img" aria-label="Simulated MRI, coronal slice"></canvas><figcaption><b>MRI</b> T2, 1.5 tesla</figcaption></figure></div>
@@ -82,16 +91,16 @@
     </div></section>
 
     <section class="cuts" id="flow"><div class="wrap">
-      <div class="sh"><h2>4D flow MRI: blood on the move</h2><p>The scan measures how fast blood moves, in three directions, over the whole heartbeat. We know the true flow, so you can see when the scan is right and when it is not.</p></div>
+      <div class="sh"><h2>4D flow MRI: blood on the move</h2><p>The scan measures how fast blood moves, in three directions, over the whole heartbeat. We set the flow in the simulation, so you can compare it with what the scan measured.</p></div>
       <div class="fl"><figure class="fl-3"><div id="fl-3" role="img" aria-label="Heart and aorta in 3D. Streaks of blood follow the velocities that the simulated scan measured."></div>
           <figcaption><b>Measured velocity</b> <span class="fl-bar"><span>0</span><i></i><span>90 cm/s</span></span></figcaption></figure>
         <div class="fl-r"><div class="ph-f" role="group" aria-label="Highest velocity the scan can measure" id="fl-v"><button type="button" aria-pressed="true">VENC 150 cm/s</button><button type="button" aria-pressed="false">VENC 60 cm/s, too low</button></div>
           <p id="fl-say" aria-live="polite"></p>
           <div class="fl-2"><figure><canvas id="fl-p" width="620" height="440" role="img" aria-label="Phase image of the aorta: white is blood going up, black is blood going down"></canvas><figcaption><b>Phase image</b> white is up, black is down</figcaption></figure>
             <figure><div id="fl-c"></div><figcaption><b>Flow over one heartbeat</b> mL/s</figcaption></figure></div>
-          <table id="fl-t"><thead><tr><th scope="col">Where</th><th scope="col">Measured</th><th scope="col">True</th></tr></thead><tbody></tbody></table></div></div>
+          <table id="fl-t"><thead><tr><th scope="col">Where</th><th scope="col">Measured</th><th scope="col">Set</th></tr></thead><tbody></tbody></table></div></div>
       <div class="cuts-c"><button type="button" id="fl-b" aria-label="Pause">Pause</button><label><span>Beat</span><input type="range" id="fl-i" min="0" max="1000" value="200" aria-label="Time in the heartbeat"><span>Next beat</span></label></div>
-      <p class="small cr">Blood runs along the aorta of the heart phantom above, with its own bends and width. The scan covers the arch and both sides of it. Voxels of 3 mm, 25 frames, 7 minutes, 3 tesla, contrast agent. The flow has no turbulence, no branches and no swirl behind the valve. Heart: Rodero et al., CC BY 4.0. Aorta: segmentation performed with TotalSegmentator, CT from ColonVessels 2026, CC BY 4.0. The scan is simulated.</p>
+      <p class="small cr">Blood runs along the aorta of the heart above, with its own bends and width. The scan covers the arch and both sides of it. Voxels of 3 mm, 25 frames, 7 minutes, 3 tesla, contrast agent. The flow has no turbulence, no branches and no swirl behind the valve. Heart: Rodero et al., CC BY 4.0. Aorta: segmentation performed with TotalSegmentator, CT from ColonVessels 2026, CC BY 4.0. The scan is simulated.</p>
     </div></section>
 
     <section class="cuts" id="brain"><div class="wrap">
@@ -102,27 +111,25 @@
         <figure><canvas data-k="t2" width="352" height="432" role="img" aria-label="Simulated T2 brain MRI, axial slice"></canvas><figcaption><b>Simulated T2</b> fluid is bright</figcaption></figure>
         <figure><canvas data-k="flair" width="352" height="432" role="img" aria-label="Simulated FLAIR brain MRI, axial slice"></canvas><figcaption><b>Simulated FLAIR</b> fluid is dark</figcaption></figure></div>
       <div class="cuts-c"><button type="button" aria-label="Pause">Pause</button><label><span>Low</span><input type="range" min="0" max="1000" value="500" aria-label="Height of the slice, from low to the top of the head"><span>Top</span></label></div>
-      <p class="small cr">Brain: Lüsebrink et al., 7 tesla human phantom, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. Our MRI room made the three simulated scans. It takes the tissue borders, the fine detail and the blood vessels from the real T1 with its noise removed, so these match by design. The T1, T2 and FLAIR contrast is calculated, and the noise and a small movement of the head go into the raw data. Grey matter is 54 % as bright as white matter in the real T1 and 56 % in the simulated one. Scalp and skull are the volunteer's own too. T1 cannot show where the skull ends and the fluid under it begins, so that border is assumed. FLAIR has fat saturation, as many hospital scans do, so the scalp is dim. The face is not shown.</p>
+      <p class="small cr">Brain: Lüsebrink et al., 7 tesla, <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1" target="_blank" rel="noopener">OpenNeuro ds003563</a>, CC0, shared with the volunteer's consent. Surfaces made with FreeSurfer. Our MRI room made the three simulated scans. It takes the tissue borders, the fine detail and the blood vessels from the real T1 with its noise removed, so these match by design. The T1, T2 and FLAIR contrast is calculated, and the noise and a small movement of the head go into the raw data. Grey matter is 54 % as bright as white matter in the real T1 and 56 % in the simulated one. Scalp and skull are the volunteer's own too. T1 cannot show where the skull ends and the fluid under it begins, so that border is assumed. FLAIR has fat saturation, as many hospital scans do, so the scalp is dim. The face is not shown.</p>
     </div></section>
 
     <section class="sec alt" id="software"><div class="wrap">
-      <div class="sh"><h2>Seven modules, one study</h2><p>CASSOULET Engine goes from an empty drawing to a finished report. Finding small lesions is one use of it.</p></div>
+      <div class="sh"><h2>One engine, two kinds of modules</h2><p>Core modules carry a study from the first drawing to the report. Application modules are the scanners.</p></div>
+      <h3 class="mod-k">Application modules</h3>
+      <div class="amods" data-amods></div>
+      <h3 class="mod-k">Core modules</h3>
       <div class="mods" id="mods"></div>
-      <a class="more" href="/veritomix/product.html">See everything inside CASSOULET Engine</a>
+      <a class="more" href="/veritomix/product.html#modules">See everything inside CASSOULET Engine</a>
     </div></section>
 
-    <section class="sec" id="questions"><div class="wrap qs">
-      <div class="sh"><h2>29 questions, already worked out</h2><p>Every example comes with its images, the known answer and the code. They run on digital patients and phantoms.</p><a class="more" href="/veritomix/product.html#examples">Browse all 29</a></div>
-      <ul id="qs"></ul>
-    </div></section>
-
-    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from a phantom you know</h2><p>Thirteen phantoms and 143 real carotid arteries, ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
+    <section class="strip" id="phantoms"><div class="wrap strip-h"><h2>Start from real anatomy</h2><p>An abdomen, a heart, a brain and 143 carotid arteries from real scans, and 15 test objects, from the scanner standards to our own 3D prints. All ready to scan. <a href="/veritomix/phantoms.html">Open the library</a></p></div>
       <div class="strip-r" id="strip"></div></section>
 
     <section class="sec" id="evidence"><div class="wrap">
-      <div class="sh"><h2>Compared with real scanners</h2><p>A simulator is only useful if you know where it is right, and where it is not.</p></div>
-      <dl class="nums" id="nums"></dl>
-      <a class="more" href="/veritomix/science.html">Read the studies</a>
+      <div class="sh"><h2>Compared with published NEMA measurements</h2><p>We simulate scans that other teams have measured and published, then put them side by side. So far this is PET on Scanners 1 and 2. All other scanners, CT and MRI are under validation.</p></div>
+      <div class="pairs" id="pairs"></div>
+      <a class="more" href="/veritomix/science.html">See the images and the curves</a>
     </div></section>
 
     <section class="close" id="team"><div class="wrap split top">

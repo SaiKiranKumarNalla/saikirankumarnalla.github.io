@@ -1,7 +1,7 @@
 {
   "name": "VeriTomiX",
   "tagline": "Defining the limits of confidence",
-  "mission": "A physics-based test bench for medical imaging: simulated patients and phantoms with known truth, used to show where imaging software and AI can be trusted, and where they cannot.",
+  "mission": "A physics-based test bench for medical imaging: analytical, physics-driven simulations of PET, CT and MRI, used to find where imaging tools and AI fail before they are tested on patient scans.",
   "status": "Independent research entity",
   "team": [
     {
@@ -13,562 +13,24 @@
       "role": "PhD"
     }
   ],
-  "why": {
-    "title": "Imaging AI needs an answer key",
-    "lede": "A patient scan is realistic, but nobody knows the true size or uptake of every lesion in it. Without that ground truth, an average score on a dataset cannot say when a tool stops being reliable.",
-    "compare": [
-      {
-        "name": "Patient scans",
-        "good": "Realistic",
-        "gap": "Truth unknown"
-      },
-      {
-        "name": "Standard phantoms",
-        "good": "Truth known",
-        "gap": "Often too simple"
-      },
-      {
-        "name": "Pure simulation",
-        "good": "Flexible",
-        "gap": "Needs grounding"
-      }
-    ],
-    "answer": "VeriTomiX designs the truth first: the lesion, the activity and the scanner are all known, so every output can be scored against the right answer. 3D-printed phantoms scanned on real scanners keep the simulation honest."
-  },
-  "cassoulet": {
-    "name": "Named after the cassoulet of Toulouse, where it was built: many ingredients (masks, STL, TACs, sinograms, reconstructions) slow-cooked in one pot, a single linked session.",
-    "expansion": "Compositional Anthropomorphic Spatial Synthesizer for ground-truth Lesion Export and Tomography",
-    "motto": "Design known PET lesion truth. Simulate digitally. Validate physically.",
-    "lede": "CASSOULET is the simulation engine inside VeriTomiX. It creates lesions with known geometry, activity, heterogeneity and time behaviour, and the same truth object can be tested digitally in simulated PET or physically as a 3D-printed phantom insert.",
-    "physics": [
-      "DICOM in: a CT gives the anatomy and the 511 keV attenuation map; PET headers give dose, timing, prompts and delays",
-      "Depth of interaction (3 × 3 sub-LORs), F-18 positron range, 0.5° photon non-collinearity and residual detector blur",
-      "Time of flight (385 ps, 29 bins on Scanner 1), TOF single-scatter simulation and singles-product randoms",
-      "Poisson counting noise, then GPU reconstruction (OSEM, or BSREM with an edge-preserving prior) and DICOM export",
-      "Reconstruction never sees the model that made the data: it assumes simpler endpoints and a Gaussian PSF",
-      "Numerical checks: gradient and projector adjoint tests agree to about 10⁻⁹"
-    ],
-    "twoTests": [
-      {
-        "name": "Digital PET test",
-        "steps": "Insert → project → reconstruct → quantify"
-      },
-      {
-        "name": "Physical phantom test",
-        "steps": "Export STL → print insert → scan phantom"
-      }
-    ],
-    "compare": "Both measured outputs are compared with the original truth: detectability, SUV recovery, segmentation, heterogeneity and radiomics.",
-    "library": [
-      "Uniform",
-      "Malignant",
-      "Necrotic",
-      "Multifocal",
-      "Infiltrative",
-      "Inflammatory",
-      "Mixed response",
-      "Printable"
-    ],
-    "mupet": {
-      "text": "MuPET (Multiphysics PET) combines computational mass-transport physics with image-domain PET noise modelling. It gives CASSOULET a fast image-level route for phantom and lesion studies, next to the projection-domain simulator.",
-      "figs": [
-        {
-          "src": "/media/veritomix/mupet-noise.webp",
-          "caption": "MuPET workflow: multiphysics activity maps combined with scanner-derived noise statistics."
-        },
-        {
-          "src": "/media/veritomix/mupet-dynamic.webp",
-          "caption": "MuPET dynamic images of a phantom after noise addition."
-        }
-      ]
-    },
-    "ai": "Built with AI-assisted coding for interface work and migration, with core algorithms, scientific assumptions and data handling checked by hand and through tests. The original MATLAB version was written manually."
-  },
-  "pipeline": {
-    "title": "From phantom to evaluation dataset",
-    "lede": "Every case follows the same chain, and every setting is logged, so a result can always be traced back to its cause.",
-    "steps": [
-      {
-        "name": "Phantom or patient model",
-        "text": "An anthropomorphic phantom or a virtual patient: anatomy, attenuation and background activity."
-      },
-      {
-        "name": "Lesion insertion",
-        "text": "Lesions of known size, shape, contrast and texture are placed where they are needed."
-      },
-      {
-        "name": "Scanner simulation",
-        "text": "A scanner model turns activity into measured data: attenuation, resolution, scatter, randoms and noise."
-      },
-      {
-        "name": "Reconstruction",
-        "text": "The data are reconstructed with clinical-style algorithms and settings."
-      },
-      {
-        "name": "Evaluation dataset",
-        "text": "Images, truth masks and settings are exported together, ready to score any tool."
-      }
-    ]
-  },
   "goals": [
     {
       "kicker": "Goal 1",
       "name": "Evaluate AI and imaging software",
-      "text": "Test segmentation, detection, quantification and reconstruction tools against cases where the right answer is known, and map the conditions where they fail rather than reporting one average score."
+      "text": "Test segmentation, detection, quantification and reconstruction tools on simulated cases with lesions we placed ourselves, and map the conditions where they fail rather than reporting one average score."
     },
     {
       "kicker": "Goal 2",
       "name": "Create new datasets",
-      "text": "Build controlled, privacy-free imaging datasets with exact truth and full provenance: sizes, contrasts, count levels, scanners and reconstructions that real cohorts rarely cover."
+      "text": "Build controlled, privacy-free imaging datasets with the input of every scan and full provenance: sizes, contrasts, count levels, scanners and reconstructions that real cohorts rarely cover."
     },
     {
       "kicker": "Goal 3 · future",
       "name": "Physics-informed AI digital twins",
-      "text": "Combine the physics of the scanner and the tracer with learned models, so a digital twin of a patient or a phantom can be simulated quickly and still respect the physics."
+      "text": "Combine the physics of the scanner and the tracer with learned models, so a digital twin of a patient can be simulated quickly and still respect the physics."
     }
   ],
   "closing": "VeriTomiX is an independent research effort. It adds a controlled technical-evidence layer; it does not replace clinical validation.",
-  "scanners": {
-    "title": "Scanner models",
-    "badge": "Emulated, research-based",
-    "lede": "CASSOULET carries research models of two clinical PET/CT scanners. They are built from published specifications and NEMA data, and every assumption is written down. They are not vendor system models.",
-    "models": [
-      {
-        "id": "dmi",
-        "name": "Scanner 1"
-      },
-      {
-        "id": "omni",
-        "name": "Scanner 2"
-      }
-    ],
-    "notes": [
-      "Published: module and block counts, crystal sizes, ring diameter, axial field of view, energy window, timing.",
-      "Derived: crystal rows and crystals per ring from the published hierarchy.",
-      "Assumed and labelled: polygon packing, some block gaps (no public gap dimensions for Scanner 2), detector efficiency profile.",
-      "The CT section is drawn for context only; attenuation comes from the μ-map."
-    ],
-    "figures": [
-      {
-        "src": "/media/veritomix/ev-scanner-render.webp",
-        "caption": "Rendered research model of Scanner 1."
-      },
-      {
-        "src": "/media/veritomix/abd-on-scanner.webp",
-        "caption": "The abdominal phantom positioned on the model of Scanner 1."
-      }
-    ]
-  },
-  "cases": {
-    "validation": {
-      "title": "Case studies: physical validation",
-      "lede": "A simulator is only useful if it is trusted. These studies put CASSOULET next to real scans of physical phantoms on both scanner models.",
-      "items": [
-        {
-          "kicker": "Multicentre · Scanner 1 and Scanner 2",
-          "name": "Digital twins against a printed phantom at two centres",
-          "chips": [
-            "2 centres × 2 scanners",
-            "720 / 864 within ±10 %",
-            "recovery error 4-5 %"
-          ],
-          "lede": "The same 36-insert gyroid phantom was 3D-printed and scanned at two facilities, and simulated on both scanner models. Overall recovery agreed within the ±10 % equivalence margin (TOST, α = 0.05) for both scanners.",
-          "fig": {
-            "src": "/media/veritomix/case-36insert-two-centres.webp",
-            "caption": "Theoretical design, CASSOULET simulation, Toulouse and Rambam, on both scanner models."
-          },
-          "more": [
-            "Physical scans: IUCT Oncopole (Toulouse) and Rambam Health Care Campus (Haifa), from shared print files.",
-            "Only 14 of 27 designs stay within ±10 % for TOF TBRmax in every session; one design has a 22 % median error.",
-            "An earlier pooled analysis gave Scanner 1 ρc 0.905 (bias +1.8 %) and Scanner 2 ρc 0.925 (bias +1.3 %).",
-            "Status: manuscript in revision (31 Oct 2026)."
-          ],
-          "figs": [
-            {
-              "src": "/media/fig-27config-tost.webp",
-              "caption": "Earlier pooled 27-configuration analysis: recovery, Bland-Altman agreement and TOST equivalence."
-            },
-            {
-              "src": "/media/fig-multicentre-validation.webp",
-              "caption": "Exact configuration matching across the 27 printed geometries, per facility."
-            }
-          ],
-          "gsr": {
-            "goal": "Check whether one simulation per scanner reproduces a 3D-printed porous phantom scanned at two hospitals.",
-            "simulated": "36 gyroid insert designs (27 with 10-20 mm targets) on 25 cm TOF and 32 cm non-TOF models, five frames each, against four measured sessions per scanner.",
-            "results": "720 of 864 endpoint comparisons within ±10 %. Mean recovery error 4.4-5.0 %, local-contrast error 6.2-7.9 %. Background texture and some local contrasts are not yet matched."
-          }
-        },
-        {
-          "kicker": "Whole body · public volunteer data",
-          "name": "A real patient scanned again on a virtual Scanner 1",
-          "chips": [
-            "6 bed positions",
-            "organ recovery 0.97-1.04",
-            "vs measured clinical PET"
-          ],
-          "lede": "",
-          "gsr": {
-            "goal": "Test whether a real body's anatomy and uptake survive a different, virtual scanner.",
-            "simulated": "A healthy volunteer's total-body CT rebuilt as about 150 structures, organ uptake from the measured PET, 11 synthetic lesions, six Scanner 1 beds, OSEM and BSREM.",
-            "results": "Organ recovery against the input 0.97-1.04 (bias −2.6 % to +3.9 %). Simulated organ SUVs within about 6 % of the measured clinical scan; tissue texture is smoother."
-          },
-          "fig": {
-            "src": "/media/veritomix/case-wholebody-pet.webp",
-            "caption": "Measured clinical PET, activity input, OSEM-style and BSREM simulations at four body levels."
-          },
-          "more": [
-            "Source: sub-000, DEPICT-RH / Multimodal-HC dataset, CC BY 4.0 (Hinge et al.).",
-            "Uniform uptake per organ, so measured tissue texture is absent by design."
-          ],
-          "figs": []
-        },
-        {
-          "kicker": "Image and voxel level",
-          "name": "Physical vs simulated images, voxel by voxel",
-          "chips": [
-            "36 cubes",
-            "> 87,000 voxels",
-            "peak voxel ρc 0.52"
-          ],
-          "lede": "Side-by-side images and line profiles of physical and simulated scans, then a direct voxel-level comparison inside matched 3D Slicer volumes of interest.",
-          "more": [
-            "Mean recovery agrees well; voxel-level agreement is moderate (peak-voxel Lin's ρc 0.523, R² 0.689), as expected from different noise textures.",
-            "Intra-VOI heterogeneity and noise follow the physical trend; Bland-Altman bias on peak voxels is small.",
-            "Status: research result; part of the multicentre analysis."
-          ],
-          "figs": [
-            {
-              "src": "/media/fig-voxel-voi.webp",
-              "caption": "Voxel-level VOI validation: Slicer VOIs, peak-voxel correlation, voxel distributions and Bland-Altman agreement."
-            }
-          ]
-        },
-        {
-          "kicker": "NEMA IEC body phantom · Scanner 1",
-          "name": "Small-sphere recovery and background noise",
-          "chips": [
-            "4 contrasts × 3 frames",
-            "12 simulated frames",
-            "vs experimental Scanner 1"
-          ],
-          "lede": "The NEMA IEC body phantom with micro-spheres was simulated frame by frame, following the physical timing and F-18 decay, and compared with experimental Scanner 1 scans in the same planes and on the same display scale.",
-          "fig": {
-            "src": "/media/veritomix/ev-nema-spheres.webp",
-            "caption": "Rows: contrasts 8:1 to 2:1. Columns: activity truth, experimental Scanner 1 image, CASSOULET simulation."
-          },
-          "more": [
-            "Recovery follows the experimental trend with sphere size; background noise is in the same range and slightly higher in simulation.",
-            "Reconstruction settings are on CASSOULET's internal β scale, not a vendor's; several results are single noise realisations."
-          ],
-          "figs": [
-            {
-              "src": "/media/veritomix/ev-nema-recovery.webp",
-              "caption": "Recovery against sphere diameter, simulation vs experiment, per contrast."
-            },
-            {
-              "src": "/media/veritomix/ev-nema-cov.webp",
-              "caption": "Background coefficient of variation per contrast, experiment vs CASSOULET."
-            }
-          ]
-        }
-      ]
-    },
-    "simulation": {
-      "title": "Case studies: simulation and models",
-      "lede": "Studies that use the known truth directly: lesions in the abdominal phantom, reconstruction settings and the scanner models themselves.",
-      "items": [
-        {
-          "kicker": "Abdominal phantom · Scanner 1",
-          "name": "Eleven synthetic lesions, OSEM vs BSREM",
-          "chips": [
-            "11 lesions",
-            "6-21 mm",
-            "truth known per voxel"
-          ],
-          "lede": "Liver, lung and retroperitoneal lesions were inserted into the abdominal phantom: spheres from 6 to 20 mm plus a necrotic ring, a spiculated nodule, matted nodes and a satellite cluster. Each was reconstructed with OSEM and BSREM and scored against its truth.",
-          "fig": {
-            "src": "/media/veritomix/ev-abd-mip.webp",
-            "caption": "Coronal MIP of the simulated abdominal phantom: activity truth, OSEM and BSREM."
-          },
-          "more": [
-            "Organ metrics (recovery, variability, NRMSE, bias) are reported per organ for both reconstructions.",
-            "Lesion cards show truth, OSEM and BSREM side by side with profiles and contrast recovery.",
-            "Dynamic FDG frames and a vessel-transit surrogate were also simulated; these are exploratory, not validated circulation."
-          ],
-          "figs": [
-            {
-              "src": "/media/veritomix/ev-abd-lesion-necrotic.webp",
-              "caption": "Lesion L8: a 21 mm necrotic-ring liver lesion, truth vs reconstructions with a central profile."
-            },
-            {
-              "src": "/media/veritomix/ev-abd-organ-metrics.webp",
-              "caption": "Whole-VOI metrics by organ: OSEM vs BSREM."
-            },
-            {
-              "src": "/media/veritomix/abd-dynamic-pet.webp",
-              "caption": "Synthetic dynamic FDG PET of the phantom across the examination."
-            }
-          ]
-        },
-        {
-          "kicker": "Dynamic PET · public volunteer data",
-          "name": "FDG from first pass to one hour",
-          "chips": [
-            "3 frames",
-            "26 s to 65 min",
-            "recovery 93-103 %"
-          ],
-          "lede": "",
-          "gsr": {
-            "goal": "See whether time-varying uptake survives simulation and reconstruction.",
-            "simulated": "Organ uptake matched to a measured dynamic scan at 26-28 s, 5-6 min and 60-65 min, on an extended-length research scanner model.",
-            "results": "Heart and kidney recovery 93-103 % across frames (median 101 %). Research geometry, not a commercial scanner."
-          },
-          "fig": {
-            "src": "/media/veritomix/case-dynamic-frames.webp",
-            "caption": "Measured PET, matched input and simulation at three time points."
-          },
-          "more": [],
-          "figs": []
-        },
-        {
-          "kicker": "Reconstruction · Scanner 2",
-          "name": "Choosing the reconstruction strength for Scanner 2",
-          "chips": [
-            "β 15 · 17.5 · 20 · 25",
-            "identical noisy data",
-            "β 17.5 adopted"
-          ],
-          "lede": "",
-          "gsr": {
-            "goal": "Pick an internal β for Scanner 2 that behaves like the clinical setting.",
-            "simulated": "The 36-insert cube on Scanner 2, reconstructed at four β values from the same noisy data.",
-            "results": "β 17.5 gave recovery 0.85 / 0.78 / 0.64 for 20 / 15 / 10 mm inserts and 3.7 % background noise; adopted as the clinical operating point for this protocol."
-          },
-          "fig": null,
-          "more": [
-            "A protocol-specific choice, not a general vendor β conversion."
-          ],
-          "figs": []
-        },
-        {
-          "kicker": "CT simulator",
-          "name": "Simulated CT for attenuation and display",
-          "chips": [
-            "120 kVp fan beam",
-            "median 0.6 HU off",
-            "16 organ regions"
-          ],
-          "lede": "",
-          "gsr": {
-            "goal": "Make a CT that both looks clinical and gives the right attenuation for PET.",
-            "simulated": "A polychromatic 120 kVp fan-beam CT of the abdominal phantom with bowtie, quantum and electronic noise, FBP plus iterative refinement.",
-            "results": "Organ CT numbers within 2.3 HU of the assigned reference (median 0.6 HU) across 16 regions on three slices. Some streaks remain."
-          },
-          "fig": {
-            "src": "/media/veritomix/case-ct-comparison.webp",
-            "caption": "Reference, clinical patient CT and simulated CT on matched slices."
-          },
-          "more": [],
-          "figs": []
-        },
-        {
-          "kicker": "Patient models · in progress",
-          "name": "Simulation-ready patients, built with outside AI tools and human review",
-          "chips": [
-            "10 patient models",
-            "7 accepted",
-            "human in the loop"
-          ],
-          "lede": "",
-          "gsr": {
-            "goal": "Turn routine PET/CT into simulation-ready patient models without losing control of quality.",
-            "simulated": "AI segmentation (TotalSegmentator, MONAI, MOOSE), human correction queries, PET hot-spot extraction and organ uptake, applied by outside AI agents and reviewed by a human.",
-            "results": "10 patient models built: 7 accepted, 3 awaiting review, one case set aside. Simulations on both scanner models are next."
-          },
-          "fig": null,
-          "more": [
-            "Patient images are not shown here."
-          ],
-          "figs": []
-        },
-        {
-          "kicker": "Reconstruction",
-          "name": "OSEM, BSREM and clinical-style settings",
-          "chips": [
-            "β on an internal scale",
-            "artefact fixed and documented"
-          ],
-          "lede": "Reconstruction choices change what a tool sees. CASSOULET reconstructs the same simulated data with different strategies and compares them with the ground truth and the physical console image.",
-          "more": [
-            "β values are on CASSOULET's internal scale, not a vendor's: an equivalent value has to be found by a sweep for each scanner and count level.",
-            "A ring/edge artefact in early runs was removed with a Tukey taper and a safe preconditioner."
-          ],
-          "figs": []
-        },
-        {
-          "kicker": "Scanner models",
-          "name": "Audits of the models of Scanner 1 and Scanner 2",
-          "chips": [
-            "NEMA count curves",
-            "Monte Carlo transport",
-            "gap audit"
-          ],
-          "lede": "The scanner models are audited like any other result: geometry against publications, count rates against published NEMA curves, and scatter against an independent Monte Carlo code.",
-          "fig": null,
-          "more": [
-            "Count calibration to published NEMA curves (Scanner 1 20.84 cps/kBq, Scanner 2 47.30 cps/kBq): withheld points reproduced within 1.1 / 1.0 / 3.9 % (Scanner 1 trues / scatter / randoms) and 0.7 / 1.0 / 0.5 % (Scanner 2).",
-            "Scatter fraction in a 20 cm water cylinder: 27.1 % vs 28.0 % from SimSET, an independent code, with no tuning to that target.",
-            "Scanner 2 gap audit: no public block-gap dimensions were found, so the model states its packing assumptions instead of copying Scanner 1 values.",
-            "These are research checks against published data, not vendor validation."
-          ],
-          "figs": []
-        }
-      ]
-    }
-  },
-  "timeline": {
-    "title": "How CASSOULET grew",
-    "lede": "From a MATLAB proof of concept to a 3D, GPU-based Python platform. Dates come from the project files; approximate ones are marked.",
-    "items": [
-      {
-        "date": "2024-2025",
-        "approx": true,
-        "tool": "matlab",
-        "name": "2D analytical simulator in MATLAB",
-        "text": "Command-line simulator on a PETSTEP-style architecture: 2D Radon projection, approximate corrections, 2.5D OSEM and a generic scanner, about 2-3 minutes per benchmark. Used for the PhD lesion-insertion and printed-phantom studies.",
-        "img": {
-          "src": "/media/veritomix/matlab-case-study.webp",
-          "caption": "MATLAB case study: lesion models to STL and masks, synthetic insertion in sinograms, and matching 3D-printed inserts."
-        }
-      },
-      {
-        "date": "Nov 2025",
-        "tool": "matlab",
-        "name": "CASSOULET V1 desktop GUI (MATLAB)",
-        "text": "A launcher with shared lesion and STL workspaces: lesion editor, image-domain insertion, STL browser, printable insert modeller with gyroid lattices and an STL-to-mask voxelizer.",
-        "img": {
-          "src": "/media/veritomix/matlab-launcher.webp",
-          "caption": "The MATLAB launcher, Version 1, 1 November 2025."
-        },
-        "more": [
-          {
-            "src": "/media/veritomix/matlab-stl-modeller.webp",
-            "caption": "STL modeller: primitives, boolean operations and gyroid meshing for printable inserts."
-          },
-          {
-            "src": "/media/veritomix/matlab-lesion-editor.webp",
-            "caption": "Lesion editor: modifier and designer tools with orthogonal and 3D views."
-          },
-          {
-            "src": "/media/veritomix/matlab-insertion.webp",
-            "caption": "Lesion insertion workbench on a phantom image."
-          },
-          {
-            "src": "/media/veritomix/matlab-voxelizer.webp",
-            "caption": "STL-to-mask voxelizer: masks generated from an STL surface."
-          },
-          {
-            "src": "/media/veritomix/matlab-stl-browser.webp",
-            "caption": "STL browser with mesh measurements."
-          }
-        ]
-      },
-      {
-        "date": "2025",
-        "tool": "paper",
-        "name": "MuPET preprint",
-        "text": "Multiphysics PET: mass-transport physics with image-domain noise modelling, a fast image-level route that later joined CASSOULET as a module.",
-        "img": {
-          "src": "/media/veritomix/mupet-noise.webp",
-          "caption": "MuPET noise calibration workflow."
-        }
-      },
-      {
-        "date": "Jun 2026",
-        "tool": "python",
-        "name": "Python rebuild begins",
-        "text": "A clean rebuild rather than a line-by-line port: a written blueprint, a PySide6 desktop shell with session folders, and a projection lab with scanner presets.",
-        "img": {
-          "src": "/media/veritomix/py-startup.webp",
-          "caption": "Python desktop app start screen."
-        }
-      },
-      {
-        "date": "Jul 2026",
-        "tool": "python",
-        "name": "Desktop app alpha: four modules, one session",
-        "text": "Designer workbench and mask editor, modeller, simulator and session map. The simulator switches between fast 2D Radon tests and 3D projection with parallelproj and PyTomography.",
-        "img": {
-          "src": "/media/veritomix/py-session-map.webp",
-          "caption": "Session map linking Design, Modeller, Simulation and Analysis."
-        }
-      },
-      {
-        "date": "Oct 2026",
-        "tool": "gpu",
-        "name": "3D physics on GPU and scanner models",
-        "text": "CASSOULET physics v2: a polygon model of Scanner 1 with depth of interaction, TOF single scatter and BSREM on A100 GPUs; a model of Scanner 2; the abdominal phantom; a multicentre virtual testbench. More than 150 dated studies by the end of October 2026.",
-        "img": {
-          "src": "/media/veritomix/ev-scanner-render.webp",
-          "caption": "Research model of Scanner 1."
-        }
-      },
-      {
-        "date": "Dec 2026",
-        "tool": "gpu",
-        "name": "The web platform",
-        "text": "CASSOULET becomes one web platform: Modeller, Designer, hot lab, scan rooms, quality control, eight research scanner models, 29 worked examples and support for your own AI agent. The PET core is open source.",
-        "img": {
-          "src": "/media/veritomix/app/room.webp",
-          "caption": "Scanners and rooms in the current build, December 2026."
-        }
-      },
-      {
-        "date": "Next",
-        "tool": "next",
-        "name": "A shared library, then digital twins",
-        "text": "One documented simulation and reconstruction library behind every study, then physics-informed AI digital twins."
-      }
-    ]
-  },
-  "phantoms": {
-    "title": "Phantoms",
-    "lede": "Every study starts from an object whose truth is known. VeriTomiX uses three kinds, from standard to anthropomorphic.",
-    "items": [
-      {
-        "name": "CASSOULET abdominal phantom",
-        "text": "Organs, vessels, bones, muscle and skin rebuilt from a public abdominal CT dataset (CC BY 4.0, Zenodo 10.5281/zenodo.17407158), then given synthetic activity. It is the phantom in the 3D view.",
-        "fig": {
-          "src": "/media/veritomix/abd-assembly.webp",
-          "caption": "Assembled anatomy, organs in position, bones and muscles."
-        },
-        "figs": [
-          {
-            "src": "/media/veritomix/abd-vessels.webp",
-            "caption": "Arteries, veins and predicted hepatic vessels."
-          }
-        ]
-      },
-      {
-        "name": "NEMA IEC body phantom",
-        "text": "The standard image-quality phantom, rebuilt as a CASSOULET template: D-shaped tank, lung insert and six micro-spheres from 4 to 12.4 mm, with PET activity, synthetic CT and a 511 keV μ-map.",
-        "fig": null,
-        "figs": []
-      },
-      {
-        "name": "36-insert printed phantom",
-        "text": "Porous 3D-printed cubes whose solidity sets the PET contrast, printed independently at two facilities from shared files and used as a common physical reference for the digital twins.",
-        "fig": {
-          "src": "/media/graphical-abstract.webp",
-          "caption": "A common reference for multicentre PET: shared phantom geometry, independent experiments, matched assessment."
-        },
-        "figs": []
-      }
-    ]
-  },
-  "footer": "VeriTomiX, independent research entity · Sai Kiran Kumar Nalla & Olivier Caselles",
   "openSource": {
     "repo": "https://github.com/SaiKiranKumarNalla/cassoulet-sim",
     "terminal": [
@@ -707,7 +169,7 @@
       "id": "map",
       "name": "Agent run",
       "title": "What the AI agent did, step by step",
-      "text": "Modeller, simulators, Physics and Analyser on one map, with the run time of each scan and its score against the truth.",
+      "text": "Modeller, simulators, Physics and Analyser on one map, with the run time of each scan and how close each image came to its input.",
       "alt": "Study window: modules joined by wires, an agent run marked done and four scored reconstructions",
       "src": "/media/veritomix/app/map.webp",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
@@ -724,16 +186,16 @@
     {
       "id": "modeller",
       "name": "Modeller",
-      "title": "Draw a phantom, body by body",
-      "text": "The NEMA body phantom as an editable model: every wall, rod and sphere has its own material and activity.",
-      "alt": "Modeller window: the NEMA IEC body phantom with its parts and build steps",
+      "title": "Draw it, body by body",
+      "text": "The NEMA body as an editable model: every wall, rod and sphere has its own material and activity.",
+      "alt": "Modeller window: the NEMA IEC body with its parts and build steps",
       "src": "/media/veritomix/app/modeller.webp"
     },
     {
       "id": "designer",
       "name": "Designer",
-      "title": "Place a lesion and keep its truth",
-      "text": "Pick a lesion, click where it belongs, and the image, the mask and the true uptake are saved together.",
+      "title": "Place a lesion and keep its values",
+      "text": "Pick a lesion, click where it belongs, and the image, the mask and the uptake you set are saved together.",
       "alt": "Designer window: an abdomen from CT in three planes with its activity in red",
       "src": "/media/veritomix/app/designer.webp",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
@@ -752,8 +214,8 @@
     {
       "id": "analyser",
       "name": "Analyser",
-      "title": "Read the image next to its truth",
-      "text": "Fused planes, lesion tools, curves, voxel maps and phantom tests, on simulated or real series.",
+      "title": "Read the image next to its input",
+      "text": "Fused planes, lesion tools, curves, voxel maps and standard tests, on simulated or real series.",
       "alt": "Analyser window: axial, coronal and sagittal PET planes with a projection view",
       "src": "/media/veritomix/app/analyser.webp",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
@@ -778,7 +240,7 @@
     {
       "id": "flow",
       "name": "4D flow",
-      "title": "4D flow MRI, next to the true flow",
+      "title": "4D flow MRI, next to the flow that was set",
       "text": "Set the heart rate, the flow and the scan. The measured flow at three places appears beside the flow that was put in.",
       "alt": "MRI room, 4D flow: measured blood velocity in the aorta with arrows, the phase image, and the flow curve over one heartbeat",
       "src": "/media/veritomix/app/flow.webp",
@@ -797,8 +259,8 @@
       "id": "ct",
       "name": "CT bench",
       "title": "Scan real anatomy with your own settings",
-      "text": "Move the tube voltage and current, then read each organ against its true CT number.",
-      "alt": "CT bench window: an abdominal CT slice with the measured and true CT number of each organ",
+      "text": "Move the tube voltage and current, then compare each organ with the CT number of its material.",
+      "alt": "CT bench window: an abdominal CT slice with the measured and expected CT number of each organ",
       "src": "/media/veritomix/app/ct.webp",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
@@ -815,7 +277,7 @@
       "id": "study",
       "name": "Study map",
       "title": "One study, one map",
-      "text": "One abdomen followed through four scanners: object, raw data, image and the measured over true activity.",
+      "text": "One abdomen followed through four scanners: object, raw data, image and the measured activity over the activity that was set.",
       "alt": "Study window: a CT-derived abdomen followed through four scanner models to a recovery curve",
       "src": "/media/veritomix/app/study.webp",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
@@ -832,8 +294,8 @@
     {
       "id": "bench",
       "name": "AI Bench",
-      "title": "Known answers. Measured confidence.",
-      "text": "Evals, design loops, benchmarks and connected models on one page.",
+      "title": "All tests on one page",
+      "text": "Evals, design loops, benchmarks and connected models.",
       "alt": "AI Bench overview window with evals, design loops, benchmarks and connections",
       "src": "/media/veritomix/app/bench.webp"
     },
@@ -854,28 +316,6 @@
       "src": "/media/veritomix/app/theratrace.webp"
     }
   ],
-  "evidence": [
-    {
-      "name": "Printed phantom, two hospitals",
-      "value": "−2.2 to −2.9 %",
-      "text": "Bias over 36 inserts and 20 measured volumes, Toulouse and Haifa, Scanner 1 and Scanner 2."
-    },
-    {
-      "name": "Statistical equivalence",
-      "value": "377 of 576",
-      "text": "Comparisons equivalent to the measurement within ±10 %. The others are reported too."
-    },
-    {
-      "name": "Organs in a CT-derived abdomen",
-      "value": "0.95 to 1.01",
-      "text": "Recovered activity against the assigned truth, with 11 lesions inserted."
-    },
-    {
-      "name": "Second reconstruction program",
-      "value": "8 scanners",
-      "text": "The same simulated data reconstructed by CASSOULET and by PyTomography, side by side."
-    }
-  ],
   "library": [
     {
       "id": "abdominal-ct",
@@ -887,7 +327,7 @@
         "15 materials on a 0.9 × 0.9 × 0.7 mm grid",
         "Relative FDG uptake for every material"
       ],
-      "use": "Lesions in realistic surroundings",
+      "use": "Lesions in real anatomy",
       "note": "The skin is an assumed 2 mm shell. It is not a validated digital twin.",
       "credit": "Segmentation performed with TotalSegmentator (Apache 2.0). CT and vessels from ColonVessels 2026, Hrubovcak et al., Zenodo,",
       "doi": "10.5281/zenodo.17407158"
@@ -919,14 +359,43 @@
       ],
       "use": "Brain MRI and FDG PET",
       "note": "Scalp and skull are the volunteer's own above the eyes and assumed shells below. The inside of the skull is assumed, and the face is not included. It is not a validated digital twin.",
-      "credit": "Brain by Lüsebrink et al., human phantom, OpenNeuro ds003563. Surfaces made with FreeSurfer.",
+      "credit": "Brain by Lüsebrink et al., OpenNeuro ds003563. Surfaces made with FreeSurfer.",
       "doi": "10.18112/openneuro.ds003563.v1.0.1",
       "licence": "CC0"
     },
     {
+      "id": "abs36-insert-4600",
+      "name": "36 printed cubes, 39 mm",
+      "group": "3D printed",
+      "standard": "Our own 3D print",
+      "facts": [
+        "36 cubes in four layers, in 4.6 L of solution",
+        "Lattice cells of 5, 7 and 10 mm, 50, 60 and 70 % solid",
+        "Targets of 10, 15 and 20 mm"
+      ],
+      "use": "Contrast set by the print itself, scanned in two hospitals",
+      "note": "Two corners of each cube are open here, to show the target inside.",
+      "paper": "10.1101/2025.04.01.25325022",
+      "owner": "Our own design."
+    },
+    {
+      "id": "abs36-insert",
+      "name": "36 printed cubes, 40 mm",
+      "group": "3D printed",
+      "standard": "Our own 3D print, earlier geometry",
+      "facts": [
+        "36 cubes at a 45 mm pitch",
+        "The same lattice, solidity and targets"
+      ],
+      "use": "Repeating earlier results",
+      "note": "Two corners of each cube are open here, to show the target inside.",
+      "paper": "10.1101/2025.04.01.25325022",
+      "owner": "Our own design."
+    },
+    {
       "id": "nema-iec-body",
       "name": "NEMA IEC body",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "NEMA NU 2-2018, IEC 61675-1",
       "facts": [
         "Body 290 × 221 × 193 mm inside, with a lung insert",
@@ -939,7 +408,7 @@
     {
       "id": "nema-iec-body-cold",
       "name": "NEMA IEC body, two cold spheres",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "NEMA NU 2-2007 and 2012",
       "facts": [
         "Body 290 × 221 × 193 mm inside, with a lung insert",
@@ -952,7 +421,7 @@
     {
       "id": "nema-iec-micro-spheres",
       "name": "NEMA body, micro spheres",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "IEC 61675-1 body, small-sphere insert",
       "facts": [
         "Body 290 × 221 × 193 mm inside, with a lung insert",
@@ -965,7 +434,7 @@
     {
       "id": "nema-nu2-scatter",
       "name": "NEMA scatter",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "NEMA NU 2-2018",
       "facts": [
         "Polyethylene cylinder, 203 mm wide and 700 mm long",
@@ -978,7 +447,7 @@
     {
       "id": "nema-nu2-sensitivity",
       "name": "NEMA sensitivity",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "NEMA NU 2-2018",
       "facts": [
         "Five aluminium sleeves, 700 mm long",
@@ -991,7 +460,7 @@
     {
       "id": "nema-nu4-iq",
       "name": "NEMA small animal",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "NEMA NU 4-2008",
       "facts": [
         "Body 33.5 × 50 mm",
@@ -1004,7 +473,7 @@
     {
       "id": "jaszczak-deluxe",
       "name": "Jaszczak Deluxe",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "Data Spectrum dimensions",
       "facts": [
         "Cold rods from 4.8 to 12.7 mm in six sectors",
@@ -1017,7 +486,7 @@
     {
       "id": "uniform-cylinder",
       "name": "Uniform cylinder",
-      "group": "Standard tests",
+      "group": "PET tests",
       "standard": "Calibration",
       "facts": [
         "200 × 200 mm inside, 3 mm wall",
@@ -1028,33 +497,77 @@
       "owner": "A plain cylinder, drawn by us."
     },
     {
-      "id": "abs36-insert-4600",
-      "name": "36 porous cubes, 39 mm",
-      "group": "Porous",
-      "standard": "Our printed phantom",
+      "id": "acr-pet",
+      "name": "ACR PET",
+      "group": "PET tests",
+      "standard": "ACR PET accreditation",
       "facts": [
-        "36 cubes in four layers, in 4.6 L of solution",
-        "Gyroid pores of 5, 7 and 10 mm at 50, 60 and 70 % solid",
-        "Targets of 10, 15 and 20 mm"
+        "Cylinder, 209 mm wide and 186 mm high inside",
+        "Four hot cylinders: 8, 12, 16 and 25 mm, and three cold ones",
+        "Cold rods from 4.8 to 12.7 mm in six sectors"
       ],
-      "use": "The simulations compared with real scans in Toulouse and Haifa",
-      "note": "Two corners of each cube are open here, to show the target inside.",
-      "paper": "10.1101/2025.04.01.25325022",
-      "owner": "Our own design."
+      "use": "Contrast, uptake values and resolution in one scan",
+      "note": "Angles of the cylinders read from a published PET image.",
+      "owner": "Drawn by us from the published dimensions. The test belongs to the American College of Radiology (ACR). The object is a product of Data Spectrum Corporation. We are not connected to them."
     },
     {
-      "id": "abs36-insert",
-      "name": "36 porous cubes, 40 mm",
-      "group": "Porous",
-      "standard": "Our printed phantom, earlier geometry",
+      "id": "acr-ct",
+      "name": "ACR CT",
+      "group": "CT tests",
+      "standard": "ACR CT accreditation",
       "facts": [
-        "36 cubes at a 45 mm pitch",
-        "The same pores, solidity and targets"
+        "Four modules, 200 mm wide and 40 mm long each",
+        "Air, polyethylene, acrylic, bone and water",
+        "Rods of 2 to 25 mm, 6 HU above the background",
+        "Bars from 4 to 12 line pairs per cm"
       ],
-      "use": "Repeating earlier results",
-      "note": "Two corners of each cube are open here, to show the target inside.",
-      "paper": "10.1101/2025.04.01.25325022",
-      "owner": "Our own design."
+      "use": "CT numbers, low contrast, uniformity and resolution",
+      "note": "Places of the small rods are assumed. The bone rod is set to 910 HU.",
+      "owner": "Drawn by us from the published dimensions. The test belongs to the American College of Radiology (ACR). The object is made by Gammex. We are not connected to them. Positions of the inserts from pylinac."
+    },
+    {
+      "id": "catphan-600",
+      "name": "Catphan 600",
+      "group": "CT tests",
+      "standard": "The Phantom Laboratory, manual of 2021",
+      "facts": [
+        "Five modules inside a 200 mm housing",
+        "Seven materials and a water vial",
+        "Bars from 1 to 12 line pairs per cm",
+        "Targets of 2 to 15 mm at 0.3, 0.5 and 1.0 %"
+      ],
+      "use": "Daily CT quality checks",
+      "note": "The wire ramps and the finest bars are left out.",
+      "owner": "Drawn by us from the published dimensions. Catphan is a product and trademark of The Phantom Laboratory. We are not connected to them. Positions of the inserts from pylinac."
+    },
+    {
+      "id": "acr-mri",
+      "name": "ACR MRI, large",
+      "group": "MRI tests",
+      "standard": "ACR MRI accreditation",
+      "facts": [
+        "Cylinder, 190 mm wide and 148 mm long inside",
+        "Hole arrays of 1.1, 1.0 and 0.9 mm",
+        "Spokes of disks, 7.0 to 1.5 mm, contrast 1.4 to 5.1 %"
+      ],
+      "use": "Resolution, slice thickness and low contrast",
+      "note": "The wedges for slice position and the grid are left out.",
+      "owner": "Drawn by us from the published dimensions. The test belongs to the American College of Radiology (ACR). We are not connected to them. Positions in the first slice from pylinac."
+    },
+    {
+      "id": "nist-mri",
+      "name": "ISMRM/NIST MRI system",
+      "group": "MRI tests",
+      "standard": "Stupic et al., Magnetic Resonance in Medicine 2021",
+      "facts": [
+        "Water sphere, 200 mm wide, with five plates",
+        "14 T1 spheres, from 1884 to 21 ms",
+        "14 T2 spheres, from 380 to 5 ms",
+        "57 small spheres, 40 mm apart, to measure distortion"
+      ],
+      "use": "T1, T2 and geometry",
+      "note": "The proton density array and the resolution inserts are left out.",
+      "owner": "Drawn by us from the published dimensions. The design belongs to ISMRM and NIST. We are not connected to them. Values from Carr et al. 2021, doi 10.1002/acm2.13432."
     }
   ],
   "agentRun": {
@@ -1063,7 +576,7 @@
       {
         "name": "You ask",
         "on": [],
-        "text": "Write the question in plain words, or start from a worked example.",
+        "text": "Write the question in plain words.",
         "log": [
           [
             "Question received",
@@ -1072,11 +585,11 @@
         ]
       },
       {
-        "name": "Pulls a phantom",
+        "name": "Pulls the anatomy",
         "on": [
           "modeller"
         ],
-        "text": "Your AI takes a phantom from the library. Here it is an abdomen built from a real CT.",
+        "text": "Your AI opens an abdomen from the library, built from a real CT.",
         "log": [
           [
             "Abdomen from CT opened",
@@ -1150,10 +663,10 @@
           "analyser",
           "quality"
         ],
-        "text": "Each image opens beside its truth. Every lesion is read against the size and uptake it really has.",
+        "text": "Each image opens beside its input. Every lesion is compared with the size and uptake it was given.",
         "log": [
           [
-            "Image opened with its truth",
+            "Image opened with its input",
             "ok"
           ],
           [
@@ -1170,7 +683,7 @@
           "simulator",
           "analyser"
         ],
-        "text": "Your AI leaves the finished study open in the software. Look through the phantom, the scans, the truth and the results with your own eyes, change a setting and run it again.",
+        "text": "Your AI leaves the finished study open in the software. Look through the anatomy, the scans, the input and the results with your own eyes, change a setting and run it again.",
         "log": [
           [
             "24 log entries kept",

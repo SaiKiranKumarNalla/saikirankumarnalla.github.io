@@ -4,7 +4,6 @@ import './site.js';
 import { SCREENS as ALL, liquidWindow, openLiquid } from './liquid.js';
 import { mountAgent, rails, aiList } from './agent.js';
 import { photonRing } from './draw.js';
-import examples from '../../content/veritomix-examples.json';
 
 const SCREENS = ALL.filter((s) => !['bench', 'evals', 'theratrace'].includes(s.id));
 
@@ -50,23 +49,9 @@ dock.addEventListener('click', (e) => {
 if (small.matches) desk.insertBefore(liquidWindow(SCREENS.map((s) => s.id)), dock);
 else { put('modeller', 2, 5, 42); put('analyser', 56, 4, 42); put('map', 22, 14, 54); }
 
-// Live drawings, the agent run, the AI list and the worked examples.
+// Live drawings, the agent run and the AI list.
 const setMode = photonRing(document.getElementById('dim'));
 document.querySelectorAll('.dims [role="tab"]').forEach((t, i) => new MutationObserver(() => { if (t.getAttribute('aria-selected') === 'true') setMode(i); }).observe(t, { attributes: true, attributeFilter: ['aria-selected'] }));
 mountAgent(document.getElementById('agentflow'));
 document.getElementById('rails').innerHTML = rails();
 document.getElementById('ailist').innerHTML = aiList();
-
-const exs = document.getElementById('ex-list'), kinds = ['All', ...new Set(examples.map((e) => e.kind))], NAME = { MR: 'MRI' };
-const filter = document.getElementById('ex-filter');
-filter.innerHTML = kinds.map((k, i) => `<button type="button" aria-pressed="${!i}" data-k="${k}">${NAME[k] || k} <small>${i ? examples.filter((e) => e.kind === k).length : examples.length}</small></button>`).join('');
-exs.innerHTML = examples.map((e) => `<li data-k="${e.kind}"><b>${e.title}</b><p>${e.text}</p><span>${NAME[e.kind] || e.kind}, ${e.topic.toLowerCase()}</span></li>`).join('');
-filter.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  filter.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  exs.querySelectorAll('li').forEach((li) => { li.hidden = b.dataset.k !== 'All' && li.dataset.k !== b.dataset.k; });
-});
-
-// Before and after: the line follows the slider that lies on the picture.
-document.querySelectorAll('.ba input').forEach((i) => { const set = () => i.parentElement.style.setProperty('--x', `${i.value}%`); i.addEventListener('input', set); set(); });

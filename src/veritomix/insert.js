@@ -22,7 +22,7 @@ export function insertViews({ wait, vars, live, isFast }) {
         return `<figure class="pl-${k}"><svg data-p="${k}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} plane through the ${s.organ}"><image href="${SRC}${s.site}-${k}.webp" width="${w}" height="${h}"/>
           <line class="h" x2="${w}"/><line class="v" y2="${h}"/><g class="pl-les"><circle class="rip" cx="${cx}" cy="${cy}" r="${r * 2.6}"/><circle class="hot" cx="${cx}" cy="${cy}" r="${r}"/></g></svg><figcaption>${name}</figcaption></figure>`;
       }).join('')}
-        <div class="pl-box"><b>Lesion</b><span class="pl-chip"><i></i>${s.size} mm ${s.shape || 'sphere'}</span><dl>${(s.rows || [['Location', s.name], ['True uptake', `${s.hot} kBq/mL`], ['Around it', `${s.bg.toFixed(1)} kBq/mL`]]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+        <div class="pl-box"><b>Lesion</b><span class="pl-chip"><i></i>${s.size} mm ${s.shape || 'sphere'}</span><dl>${(s.rows || [['Location', s.name], ['Set uptake', `${s.hot} kBq/mL`], ['Around it', `${s.bg.toFixed(1)} kBq/mL`]]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
         <span class="pl-cur">${CURSOR}<i></i></span>`;
       cross(el, { ax: [50, 50], co: [50, 50], sa: [50, 50] });
       // the pictures of the next step and of the map, fetched while the cursor moves
@@ -35,7 +35,7 @@ export function insertViews({ wait, vars, live, isFast }) {
     map(el) {
       const s = vars(), top = Math.max(...s.scans.map((q) => q.mean));
       el.innerHTML = `<div class="mp-h"><span>Object</span><span>Scanner</span><span>Raw data</span><span>Image</span><span>Result</span></div>
-        <figure class="mp-o"><img src="${SRC}${s.site}-truth.webp" alt="The true activity with the lesion"><figcaption><b>${s.name}</b><span>${s.size} mm, ${s.hot} kBq/mL</span></figcaption></figure>
+        <figure class="mp-o"><img src="${SRC}${s.site}-truth.webp" alt="The activity that was put in, with the lesion"><figcaption><b>${s.name}</b><span>${s.size} mm, ${s.hot} kBq/mL</span></figcaption></figure>
         ${s.scans.map((q, i) => `<div class="mp-r" style="--i:${i}"><img class="mp-s" src="/media/veritomix/run/room-${i + 1}.webp" alt="Scanner ${i + 1}"><img src="${SRC}${s.site}-m${i + 1}.webp" alt="Its sinogram"><img src="${SRC}${s.site}-i${i + 1}.webp" alt="Its image"><p><b>Scanner ${i + 1}</b><span>${q.mean.toFixed(1)} of ${s.hot}</span><i style="--w:${(q.mean / s.hot) * 100}%"${q.mean === top ? ' class="top"' : ''}></i></p></div>`).join('')}`;
     },
   };

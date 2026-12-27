@@ -1,11 +1,12 @@
-// The front page: one body with two views, the live agent screen, the modules, the examples and the phantoms.
+// The front page: one body with two views, the live agent screen, the modules and the phantoms.
 import './site.js';
 import vtx from '../../content/veritomix.json';
-import examples from '../../content/veritomix-examples.json';
 import agent from '../../content/veritomix-agent.json';
 import { SCREENS } from './liquid.js';
 import { spinner } from './spin.js';
 import { mountConsole } from './console.js';
+import nema from '../../content/veritomix-nema.json';
+import { appModules } from './modules.js';
 
 const $ = (id) => document.getElementById(id);
 const phone = matchMedia('(max-width: 900px)');
@@ -55,7 +56,7 @@ exs.innerHTML = agent.examples.map(([id, name]) => `<button type="button" data-x
 const play = mountConsole($('console'), (flow) => {
   const x = agent.examples.find(([id]) => id.split(':')[0] === flow);
   [...exs.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.x === x?.[0])));
-  say.textContent = x ? x[2] : 'Below is a saved answer from Positron.';
+  say.textContent = x ? x[2] : flow ? 'Below is a saved answer from Positron.' : 'Pick an example, or type your own question.';
 });
 exs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) play(b.dataset.x); });
 
@@ -89,17 +90,17 @@ new IntersectionObserver(async (list, io) => {
   if (!list.at(-1).isIntersecting) return;
   io.disconnect();
   const f = await (await import('./heart.js')).createFlow($('fl-3')), W = 620, H = 440, L = 60, B = 42, T = 14, TOP = 450, COL = ['#3987e5', '#d95926', '#199e70'];
-  const SAY = ['Fast enough for this blood. The flow comes out right everywhere.', 'Blood faster than 60 cm/s wraps around: white turns black. The flow in the arch and below it comes out far too low.'];
+  const SAY = ['Fast enough for this blood. The measured flow is close to the flow that was set, at all three places.', 'Blood faster than 60 cm/s wraps around: white turns black. The measured flow in the arch and below it is far too low.'];
   const x = (i, n) => L + ((i + 0.5) / n) * (W - L - 12), y = (q) => H - B - ((q + 150) / (TOP + 150)) * (H - B - T);
   let which = 0, drag = false;
   const table = () => {
     const s = f.scans[which], n = s.frames, line = (v) => v.map((q, i) => `${i ? 'L' : 'M'}${x(i, n).toFixed(1)} ${y(Math.max(-150, q)).toFixed(1)}`).join('');
     $('fl-say').textContent = SAY[which];
     $('fl-t').tBodies[0].innerHTML = s.planes.map((p, i) => `<tr><th scope="row"><i style="--c:${COL[i]}"></i>${p.name}</th><td class="${Math.abs(p.net - 5) > 0.5 ? 'bad' : ''}">${p.net.toFixed(2)} L/min</td><td>5.00 L/min</td></tr>`).join('');
-    $('fl-c').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Measured flow at three places and the true flow over one heartbeat">${[0, 200, 400].map((q) => `<path class="g" d="M${L} ${y(q)}H${W - 12}"/><text x="${L - 9}" y="${y(q) + 8}" text-anchor="end">${q}</text>`).join('')}
+    $('fl-c').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Measured flow at three places and the flow that was set, over one heartbeat">${[0, 200, 400].map((q) => `<path class="g" d="M${L} ${y(q)}H${W - 12}"/><text x="${L - 9}" y="${y(q) + 8}" text-anchor="end">${q}</text>`).join('')}
       ${[0, 500, 1000].map((m) => `<text x="${L + (m / 1000) * (W - L - 12)}" y="${H - 8}" text-anchor="${m ? (m > 500 ? 'end' : 'middle') : 'start'}">${m}${m > 500 ? ' ms' : ''}</text>`).join('')}
       <line class="now" y1="${T}" y2="${H - B}"/>${s.planes.map((p, i) => `<path d="${line(p.flow)}" stroke="${COL[i]}"/>`).join('')}${s.true.map((q, i) => `<circle cx="${x(i, n)}" cy="${y(q)}" r="4"/>`).join('')}
-      <g class="key"><circle cx="${W - 164}" cy="${T + 14}" r="5"/><text x="${W - 146}" y="${T + 22}">True flow</text><path d="M${W - 174} ${T + 46}h20" stroke="#cfe3ff"/><text x="${W - 146}" y="${T + 54}">Measured</text></g></svg>`;
+      <g class="key"><circle cx="${W - 164}" cy="${T + 14}" r="5"/><text x="${W - 146}" y="${T + 22}">Set flow</text><path d="M${W - 174} ${T + 46}h20" stroke="#cfe3ff"/><text x="${W - 146}" y="${T + 54}">Measured</text></g></svg>`;
   };
   const tick = (t) => { f.paintPhase($('fl-p'), which); const at = L + t * (W - L - 12), n = $('fl-c').querySelector('.now'); n.setAttribute('x1', at); n.setAttribute('x2', at); if (!drag) $('fl-i').value = Math.round(t * 1000); };
   const label = () => { $('fl-b').textContent = f.on ? 'Pause' : 'Play'; $('fl-b').setAttribute('aria-label', f.on ? 'Pause' : 'Play'); };
@@ -112,14 +113,15 @@ new IntersectionObserver(async (list, io) => {
 
 // ── Modules: the list on the left changes the window on the right.
 const MODS = [
-  ['modeller', 'Modeller', 'Draw a phantom, print it, or open a standard one', 'modeller'],
-  ['designer', 'Designer', 'Build disease with a known size and uptake', 'designer'],
+  ['modeller', 'Modeller', 'Draw a body or an object, or open one from the library', 'modeller'],
+  ['designer', 'Designer', 'Build disease with the size and uptake you choose', 'designer'],
   ['physics', 'Physics', 'Solve blood flow, tracer transport and decay', 'physics'],
-  ['simulator', 'Simulator', 'Hot lab, PET, CT and MRI rooms', 'room'],
+  ['simulator', 'Simulator', 'Scan it, and keep the raw data', 'room'],
   ['analyser', 'Analyser', 'Uptake, kinetics, radiomics and voxel maps', 'analyser'],
   ['quality', 'Quality', 'NEMA and EARL tests, detectability, motion and metal', 'ct'],
   ['studies', 'Studies', 'Every setting, image and result on one map', 'study'],
 ];
+appModules(document.querySelector('[data-amods]'));
 const mods = $('mods');
 mods.innerHTML = `<div class="mods-l" role="tablist" aria-label="Modules" aria-orientation="vertical">${MODS.map(([id, n, t], i) => `<button type="button" role="tab" id="m-${id}" aria-controls="m-view" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
   <div class="mods-v" id="m-view" role="tabpanel" aria-labelledby="m-modeller"></div>`;
@@ -137,16 +139,13 @@ tabs.forEach((t, i) => {
 });
 pick(0);
 
-// ── Examples: a mix from every room.
-const KIND = { MR: 'MRI' };
-$('qs').innerHTML = ['Watch the heart fill', 'How much calcium is in the coronaries?', 'Is dopamine missing on one side?', 'MR contrasts of one slice', 'Why rubidium looks blurred', 'Stand behind the shield']
-  .map((t) => examples.find((e) => e.title === t)).filter(Boolean).map((e) => `<li><b>${e.title}</b><span>${KIND[e.kind] || e.kind}</span></li>`).join('');
-
-$('strip').append(...['nema-iec-body', 'abs36-insert-4600', 'heart-chest', 'abdominal-ct', 'vessel-case_w_003_right'].map((id) => {
+$('strip').append(...['abdominal-ct', 'heart-chest', 'vessel-case_w_003_right', 'nema-iec-body', 'abs36-insert-4600'].map((id) => {
   const it = vtx.library.find((x) => x.id === id), a = document.createElement('a');
   a.href = '/veritomix/phantoms.html';
   a.append(spinner(id, { auto: true, drag: false }), Object.assign(document.createElement('b'), { textContent: it?.name || 'Carotid artery' }));
   return a;
 }));
-$('nums').innerHTML = vtx.evidence.map((e) => `<div><dd>${e.value}</dd><dt>${e.name}</dt><dd class="t">${e.text}</dd></div>`).join('');
+// Two published scans next to ours. Only the pictures that are free to use.
+$('pairs').innerHTML = nema.nema.filter((s) => s.fig).map((s) => `<figure><div>${[['', 'Simulated'], ['-ref', 'Published']].map(([x, n]) => `<span><img src="/media/veritomix/nema/${s.pic}${x}.webp" alt="${n} PET scan of the NEMA body phantom, ${s.name}" width="1000" height="800" loading="lazy" decoding="async"><b>${n}</b></span>`).join('')}</div>
+  <figcaption><h3>${s.name}</h3><p class="small">Published scan: ${s.paper}, ${s.fig}, <a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">doi ${s.doi}</a>, cropped, greys matched, CC BY 4.0.</p></figcaption></figure>`).join('');
 $('people').innerHTML = `${vtx.team.map((t) => `<li><b>${t.name}</b>${t.role}</li>`).join('')}<li>${vtx.closing}</li>`;

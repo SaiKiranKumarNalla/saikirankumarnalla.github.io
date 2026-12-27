@@ -1,4 +1,4 @@
-// The printed phantom with 36 porous cubes, drawn from its real design: a sheet gyroid in every cube (pore size and solidity),
+// The 36 printed cubes, drawn from its real design: a sheet gyroid in every cube (pore size and solidity),
 // a round target in the middle of 27 of them, four support plates and the round vessel. Two upper corners of each cube are open to show the target.
 import * as THREE from 'three';
 

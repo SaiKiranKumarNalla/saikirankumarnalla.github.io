@@ -78,7 +78,7 @@
         "caption": "Gini index of heterogeneity: theory, FDG and Ga-68 follow the same trend."
       }
     ],
-    "headline": "A web platform where you design the body and the disease, run the scan, and check the image against a known truth.",
+    "headline": "A web platform where you design the body and the disease, run the scan, and compare the image with what went in.",
     "brief": {
       "problem": "Vendor simulators are closed and could not insert heterogeneous or necrotic lesions, or patient-derived shapes, on the scanners in use.",
       "built": "A browser platform with a phantom modeller, a lesion designer, scan rooms, analysis and quality control, all sharing one study map. Behind it, a GPU engine models attenuation, scatter, randoms, positron range, depth of interaction and time of flight, then reconstructs with OSEM or BSREM. Studies can be clicked, scripted in Python or asked for in plain words.",

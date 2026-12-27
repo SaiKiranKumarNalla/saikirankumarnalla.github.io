@@ -89,10 +89,10 @@
     "status": "active",
     "year": 2026,
     "eli5": "A driving test for medical-imaging AI before it meets real patients.",
-    "summary": "A research simulator for medical imaging, built on CASSOULET and 3D-printed phantom evidence. It tests imaging software and AI where the right answer is known.",
+    "summary": "A research simulator for medical imaging, built on CASSOULET and 3D-printed phantom evidence. It simulates PET, CT and MRI scans to find where imaging tools and AI fail.",
     "public": false,
     "more": {
-      "problem": "Imaging AI and scanners are rarely tested against a ground truth before they reach patients.",
+      "problem": "Imaging AI and scanners are rarely tested under controlled conditions before they reach patients.",
       "approach": [
         "Benchmarking as a service built on CASSOULET simulation and 3D-printed phantom evidence",
         "Shared phantom designs and virtual testbenches give every site and vendor the same reference"

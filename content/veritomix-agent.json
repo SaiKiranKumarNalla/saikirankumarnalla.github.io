@@ -1,5 +1,5 @@
 {
- "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Clinical locations and their numbers are in veritomix-sites.json (one run of 25 December 2026). Scanners are Scanner 1 to 8 on the site, never product names. Step kinds: place, sino, measured, sites, say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link, example.",
+ "about": "Replies of the live screen, which is Positron, the chat of CASSOULET Engine. The agent is the user's own AI, never ours: `by` names the AI that did each saved run, and replies without a run are plain facts about CASSOULET. Every number comes from a saved run of the platform (December 2026) or its benchmark list. Clinical locations and their numbers are in veritomix-sites.json (one run of 25 December 2026). Scanners are Scanner 1 to 8 on the site, never product names. Step kinds: place, sino, measured, sites, say, tool, facts, design, approve, scan, table, bars, contrast, view, ask, note, logos, gui (what the agent leaves open in the software, with an optional screen), link. Every example starts with a view step that shows its own anatomy or object.",
  "start": "insert:duo",
  "chips": [
   [
@@ -20,22 +20,17 @@
   ],
   [
    "phantom",
-   "Design a multi-contrast PET phantom"
+   "Design a PET test object with eight contrasts"
   ],
   [
    "cubes",
-   "Scan the printed cubes on two scanners and compare"
-  ],
-  [
-   "pipe",
-   "Build a pipe for a blood flow study"
+   "Scan the 3D printed cubes on two scanners and compare"
   ]
  ],
  "by": {
   "detect": "Claude Code",
   "phantom": "Claude Code",
   "cubes": "Claude Code",
-  "pipe": "Antigravity",
   "insert": "Claude Code",
   "dose": "Claude Code",
   "brain": "Claude Code"
@@ -80,80 +75,24 @@
     ]
    ]
   ],
-  "pipe": [
-   [
-    "view",
-    "flow",
-    {}
-   ],
-   [
-    "say",
-    "I will draw the inside of a pipe, 2 cm wide and 20 cm long, and prepare it for the flow solver."
-   ],
-   [
-    "tool",
-    "Modeller",
-    "Drew one closed fluid body, 62.8 mL"
-   ],
-   [
-    "tool",
-    "Physics",
-    "Built a 3D mesh of 12,410 tetrahedra"
-   ],
-   [
-    "tool",
-    "Physics",
-    "Named the inlet, the outlet and the wall"
-   ],
-   [
-    "facts",
-    [
-     [
-      "Wall area",
-      "0.17 % below exact"
-     ],
-     [
-      "Pipe ends",
-      "1.5 % below exact"
-     ],
-     [
-      "Time taken",
-      "4 minutes"
-     ]
-    ]
-   ],
-   [
-    "say",
-    "The ends are slightly small because the round edge is made of straight pieces, so I would refine the mesh there. The solver itself is checked against the exact pipe formula: the flow profile is off by 0.5 %."
-   ],
-   [
-    "note",
-    "The drawing shows the exact solution for a pipe. The saved run stops here and asks for the fluid and the flow rate."
-   ],
-   [
-    "gui",
-    "The pipe is open in the Modeller, and its mesh in Physics."
-   ],
-   [
-    "ask",
-    [
-     "phantom",
-     "vessels",
-     "detect"
-    ]
-   ]
-  ],
   "phantom": [
    [
+    "view",
+    "rods",
+    {
+     "step": 0
+    }
+   ],
+   [
     "say",
-    "I will design a phantom with hot and cold rods, give each rod its activity, scan it, and check the image against the design."
+    "I will design a test object with hot and cold rods, give each rod its activity, scan it, and check the image against the design."
    ],
    [
     "design",
     "Study design",
     [
      [
-      "Phantom",
+      "Object",
       "Water cylinder, 200 mm wide and 50 mm long"
      ],
      [
@@ -187,7 +126,8 @@
     "view",
     "rods",
     {
-     "build": true
+     "build": true,
+     "step": 0
     }
    ],
    [
@@ -219,7 +159,8 @@
        "rods-attenuation",
        "Attenuation map"
       ]
-     ]
+     ],
+     "step": 1
     }
    ],
    [
@@ -229,12 +170,14 @@
    ],
    [
     "say",
-    "This is the truth. The scanner does not know it, but we do."
+    "These maps are what goes into the scan. The image is compared with them later."
    ],
    [
     "view",
     "ring",
-    {}
+    {
+     "step": 2
+    }
    ],
    [
     "tool",
@@ -251,7 +194,8 @@
        "rods-image",
        "PET image"
       ]
-     ]
+     ],
+     "step": 3
     }
    ],
    [
@@ -266,18 +210,19 @@
    [
     "tool",
     "Analyser",
-    "Measured every rod against its true value"
+    "Measured every rod against the value that was set"
    ],
    [
     "view",
     "rods",
     {
-     "measured": true
+     "measured": true,
+     "step": 4
     }
    ],
    [
     "contrast",
-    "Measured contrast against the true one"
+    "Measured contrast against the contrast that was set"
    ],
    [
     "say",
@@ -289,14 +234,14 @@
    ],
    [
     "gui",
-    "The phantom, the scan and the Analyser are open as one study."
+    "The object, the scan and the Analyser are open as one study."
    ],
    [
     "ask",
     [
      "cubes",
      "gpu",
-     "pipe",
+     "dose",
      "allowed"
     ]
    ]
@@ -306,17 +251,43 @@
     "view",
     "spin",
     {
-     "id": "abs36-insert"
+     "id": "abs36-insert",
+     "step": 0,
+     "cap": "36 printed cubes, some with a round target inside. Drag to turn them."
     }
    ],
    [
     "say",
-    "I will take the printed phantom from the library, scan it on two scanner models and compare the images with the truth."
+    "I will take the 3D printed cubes from the library, scan them on two scanner models and compare the images with what went in."
    ],
    [
     "tool",
-    "Phantom library",
-    "Pulled the printed phantom: 36 cubes, 27 round targets"
+    "Library",
+    "Opened the printed cubes: 36 cubes, 27 round targets"
+   ],
+   [
+    "view",
+    "images",
+    {
+     "at": "Library / Voxel maps",
+     "step": 1,
+     "cap": "The maps that the software scans. Brighter means more activity.",
+     "pics": [
+      [
+       "cubes-map-top",
+       "Activity, from above"
+      ],
+      [
+       "cubes-map-side",
+       "Activity, from the side"
+      ]
+     ]
+    }
+   ],
+   [
+    "tool",
+    "Modeller",
+    "Made the activity map and the attenuation map"
    ],
    [
     "design",
@@ -340,7 +311,7 @@
      ],
      [
       "Pass mark",
-      "Background within 10 % of the truth"
+      "Background within 10 % of what was set"
      ]
     ]
    ],
@@ -352,17 +323,19 @@
    [
     "tool",
     "Studies",
-    "Created the study: one phantom, two scanners"
+    "Created the study: one object, two scanners"
    ],
    [
-    "tool",
-    "Simulator",
-    "Scanner 1, 857 million counts"
+    "scan",
+    1,
+    2,
+    857
    ],
    [
-    "tool",
-    "Simulator",
-    "Scanner 2, 1.62 billion counts"
+    "scan",
+    2,
+    2,
+    1620
    ],
    [
     "tool",
@@ -373,11 +346,13 @@
     "view",
     "images",
     {
+     "at": "Reading / Analyser",
+     "step": 3,
      "cap": "One slice through nine cubes, from this run. Brighter means more activity.",
      "pics": [
       [
        "cubes-truth",
-       "The truth"
+       "What went in"
       ],
       [
        "cubes-1",
@@ -404,7 +379,7 @@
     ],
     [
      [
-      "Background, true 10",
+      "Background, set to 10",
       "9.82",
       "9.80"
      ],
@@ -431,18 +406,18 @@
    ],
    [
     "note",
-    "This quick run treats the plastic as solid and has no time of flight. The full 3D studies keep every pore."
+    "This quick run treats the plastic as solid and has no time of flight. The full 3D studies keep the whole lattice."
    ],
    [
     "gui",
-    "The phantom, both scans, both images and the comparison are open as one study."
+    "The cubes, both scans, both images and the comparison are open as one study."
    ],
    [
     "ask",
     [
      "gpu",
      "phantom",
-     "pipe",
+     "dose",
      "detect"
     ]
    ]
@@ -457,7 +432,7 @@
    ],
    [
     "say",
-    "The library holds 143 carotid arteries from patients, published as open data. Any of them can be opened in Physics for a blood flow study."
+    "The library holds 143 carotid arteries from real patients, published as open data. Open any of them, turn it, change it or scan it."
    ],
    [
     "note",
@@ -466,7 +441,7 @@
    [
     "ask",
     [
-     "pipe",
+     "dose",
      "detect"
     ]
    ]
@@ -497,7 +472,7 @@
     "ask",
     [
      "detect",
-     "pipe",
+     "dose",
      "phantom"
     ]
    ]
@@ -538,28 +513,6 @@
     ]
    ]
   ],
-  "example": [
-   [
-    "say",
-    "There is a worked example for that in the library:"
-   ],
-   [
-    "example"
-   ],
-   [
-    "link",
-    "/veritomix/product.html#examples",
-    "See all 29 examples"
-   ],
-   [
-    "ask",
-    [
-     "detect",
-     "pipe",
-     "phantom"
-    ]
-   ]
-  ],
   "unknown": [
    [
     "say",
@@ -569,7 +522,7 @@
     "ask",
     [
      "detect",
-     "pipe",
+     "dose",
      "phantom",
      "insert:pancreas",
      "cubes"
@@ -673,7 +626,7 @@
    ],
    [
     "tool",
-    "Phantom library",
+    "Library",
     "Opened the abdomen from CT"
    ],
    [
@@ -691,7 +644,7 @@
    [
     "tool",
     "Designer",
-    "Placed a {size} mm lesion and saved its true uptake"
+    "Placed a {size} mm lesion and saved the uptake it was given"
    ],
    [
     "sino",
@@ -731,7 +684,7 @@
     {
      "at": "Reading / Analyser",
      "step": 3,
-     "cap": "Scanner 4: the same scan without and with the lesion, beside the truth.",
+     "cap": "Scanner 4: the same scan without and with the lesion, beside the activity that went in.",
      "pics": [
       [
        "site/{site}-before",
@@ -743,7 +696,7 @@
       ],
       [
        "site/{site}-truth",
-       "The truth"
+       "What went in"
       ]
      ]
     }
@@ -751,11 +704,11 @@
    [
     "tool",
     "Analyser",
-    "Measured the lesion against its truth"
+    "Measured the lesion against its set uptake"
    ],
    [
     "say",
-    "The lesion shows up where I placed it. It reads lower than its true {hot} kBq/mL on every scanner, because blur spreads a {size} mm lesion over its surroundings."
+    "The lesion shows up where I placed it. It reads lower than the {hot} kBq/mL it was given on every scanner, because blur spreads a {size} mm lesion over its surroundings."
    ],
    [
     "view",
@@ -786,7 +739,7 @@
    ],
    [
     "measured",
-    "Lesion uptake in kBq/mL. The truth is 18."
+    "Lesion uptake in kBq/mL. It was set to 18."
    ],
    [
     "view",
@@ -821,12 +774,21 @@
   ],
   "dose": [
    [
+    "view",
+    "spin",
+    {
+     "id": "abdominal-ct",
+     "step": 0,
+     "cap": "The abdomen, built from a real CT. Drag to turn it."
+    }
+   ],
+   [
     "say",
     "I will put a faint 15 mm lesion in the liver, scan the same slice at four dose levels and see when it is lost."
    ],
    [
     "tool",
-    "Phantom library",
+    "Library",
     "Opened the abdomen from CT"
    ],
    [
@@ -1020,12 +982,21 @@
   ],
   "brain": [
    [
+    "view",
+    "spin",
+    {
+     "id": "human-brain",
+     "step": 0,
+     "cap": "The brain, from a real 7 tesla MRI. Drag to turn it."
+    }
+   ],
+   [
     "say",
     "I will open the real brain, place a small lesion in the white matter and scan it three ways."
    ],
    [
     "tool",
-    "Phantom library",
+    "Library",
     "Opened the human brain, from a 7 tesla scan"
    ],
    [
@@ -1215,15 +1186,11 @@
   ],
   [
    "cubes",
-   "cube|lattice|gyroid|porous|two scanners"
-  ],
-  [
-   "pipe",
-   "pipe|flow|fluid|cfd|blood|physics|mesh"
+   "cube|print|lattice|gyroid|porous|two scanners"
   ],
   [
    "phantom",
-   "phantom|contrast|rod|calibrat|linear"
+   "phantom|test object|contrast|rod|calibrat|linear"
   ],
   [
    "detect",
@@ -1360,6 +1327,19 @@
    "Scan",
    "Look closer",
    "Analyse"
+  ],
+  "cubes": [
+   "Object",
+   "Maps",
+   "Scan",
+   "Images"
+  ],
+  "phantom": [
+   "Design",
+   "Maps",
+   "Scan",
+   "Image",
+   "Measure"
   ]
  },
  "examples": [
@@ -1385,13 +1365,13 @@
   ],
   [
    "cubes",
-   "Printed phantom",
-   "Below is an example with a printed phantom: 36 porous cubes, scanned on two scanners and compared with the truth."
+   "3D printed cubes",
+   "Below is an example with a 3D printed object: 36 cubes, scanned on two scanners and compared with what went in."
   ],
   [
-   "pipe",
-   "Blood flow",
-   "Below is an example of a blood flow study: your AI draws a pipe, meshes it and solves the flow."
+   "phantom",
+   "PET contrast",
+   "Below is an example of a design: your AI builds an object with eight different contrasts, scans it and measures each one."
   ]
  ]
 }

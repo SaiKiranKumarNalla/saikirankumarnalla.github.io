@@ -15,13 +15,14 @@ const open = (p, from) => {
   popup(w, p.name, from);
   w.querySelector('.lq-x').focus({ preventScroll: true });
 };
-$('#hero-spin').append(spinner('abdominal-ct', { auto: true, label: 'Abdominal phantom built from CT, turning. Drag to rotate.' }));
+$('#hero-spin').append(spinner('abdominal-ct', { auto: true, label: 'Abdomen built from CT, turning. Drag to rotate.' }));
 
 const grid = $('#grid');
 L.forEach((p) => {
   const b = document.createElement('button');
   b.type = 'button'; b.dataset.group = p.group;
-  if (p.group !== 'Standard tests') b.className = 'big'; // four large and eight small ones fill the rows
+  // Real anatomy and the newest print are large, the two long tubes are wide: 32 cells, so the rows of four are full.
+  b.className = p.group === 'Real anatomy' || p.id === 'abs36-insert-4600' ? 'big' : /scatter|sensitivity/.test(p.id) ? 'wide' : '';
   const s = spinner(p.id, { drag: false });
   b.append(s);
   b.insertAdjacentHTML('beforeend', `<b>${p.name}</b><span>${p.standard}</span>`);

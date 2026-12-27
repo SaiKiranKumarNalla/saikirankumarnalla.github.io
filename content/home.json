@@ -18,7 +18,7 @@
   ],
   "veritomix": {
     "title": "VeriTomiX has its own home now",
-    "lede": "A virtual imaging department in the browser: build the patient, run one of eight scanner models, and check the image against the known truth.",
+    "lede": "Physics-driven PET, CT and MRI simulation: build the patient, run one of eight scanner models, and compare the image with what went in.",
     "screens": ["room", "ct", "study"],
     "cta": "Visit VeriTomiX"
   },
