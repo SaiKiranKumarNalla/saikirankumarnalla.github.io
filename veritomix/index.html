@@ -79,6 +79,24 @@
       <p class="small cr" data-src="abdomen"></p>
     </div></section>
 
+    <section class="cuts" id="lesions" aria-labelledby="lesion-title"><div class="wrap">
+      <div class="sh"><h2 id="lesion-title">A synthetic lesion in a real scan</h2><p>Follow a lesion from a donor scan into a volunteer’s PET/CT. CASSOULET Engine uses the donor lesion’s shape and uptake contrast to simulate how it would appear in the recipient.</p></div>
+      <div class="lesion-tools">
+        <div role="group" aria-label="Lesion location"><button type="button" data-site="chest" aria-pressed="true">Chest wall</button><button type="button" data-site="pelvis" aria-pressed="false">Pelvis</button></div>
+        <div role="group" aria-label="Scan display"><button type="button" data-mode="fusion" aria-pressed="true">PET/CT</button><button type="button" data-mode="pet" aria-pressed="false">PET</button><button type="button" data-mode="ct" aria-pressed="false">CT</button></div>
+        <label><input type="checkbox" checked> Show insertion outline</label>
+      </div>
+      <div class="cuts-g">
+        <figure><canvas width="360" height="300" role="img" aria-label="Donor scan with the original lesion"></canvas><figcaption><b>Donor</b> Original lesion<small class="suv-window"></small></figcaption></figure>
+        <figure><canvas width="360" height="300" role="img" aria-label="Recipient scan before insertion"></canvas><figcaption><b>Recipient</b> Before insertion<small class="suv-window"></small></figcaption></figure>
+        <figure><canvas width="360" height="300" role="img" aria-label="Recipient scan after simulated insertion"></canvas><figcaption><b>Recipient</b> After synthetic insertion<small class="suv-window"></small></figcaption></figure>
+      </div>
+      <p class="lesion-status" role="status"></p>
+      <div class="cuts-c"><button type="button">Play</button><label><input type="range" min="1" max="20" value="11" aria-label="Axial slice through the lesion"><span>11 / 20</span></label></div>
+      <p class="small cr"><span class="window-note">Donor and recipient PET colours use different SUV ranges to compare shape. Equal brightness can represent different uptake. </span>The two recipient views show the same slice before and after insertion. The donor is a different person. The crops move together by distance from each lesion’s centre. The turquoise outline shows where the synthetic lesion was placed.</p>
+      <p class="small cr">Cropped views from the CASSOULET Engine research cohort, adapted from <a href="https://doi.org/10.5281/zenodo.16686025">Gutschmayer et al.</a> and <a href="https://doi.org/10.7937/gkr0-xv29">Gatidis et al.</a>, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div></section>
+
     <section class="cuts" id="heart"><div class="wrap">
       <div class="sh"><h2>A heart you can scan</h2><p>Four chambers, valves and the whole aorta inside a real chest. Without contrast agent, CT cannot tell blood from muscle. Add iodine and the chambers appear. MRI shows them without any, with the blood bright or dark.</p></div>
       <div class="cuts-g"><figure class="cuts-b"><div class="cuts-3"></div><figcaption><b>Heart and aorta</b> drag to turn</figcaption></figure>

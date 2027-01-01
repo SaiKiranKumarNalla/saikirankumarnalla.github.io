@@ -1,4 +1,5 @@
 // The front page: one body with two views, the live agent screen, the modules and the phantoms.
+import './lesions.js';
 import './site.js';
 import vtx from '../../content/veritomix.json';
 import agent from '../../content/veritomix-agent.json';

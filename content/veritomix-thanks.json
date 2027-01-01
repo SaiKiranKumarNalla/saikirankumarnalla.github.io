@@ -5,6 +5,8 @@
    ["Four-chamber heart models", "The healthy heart in our heart and aorta model. Rodero, Strocchi, Marciniak, Longobardi, Whitaker, O'Neill, Gillette, Augustin, Plank, Vigmond, Lamata and Niederer. We scaled it and joined it to another chest.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.4590294"],
    ["Carotid bifurcation models", "143 real carotid arteries. Eulzer, Richter, Probst, Hundertmark and Lawonn. We added the colours.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.23593571"],
    ["Human brain, 7 tesla", "The real brain behind our simulated brain MRI. Lüsebrink, Mattern, Yakupov, Acosta-Cabronero, Ashtarayeh, Oeltze-Jafra and Speck.", "CC0", "https://doi.org/10.18112/openneuro.ds003563.v1.0.1"],
+   ["Total-Body FDG PET/CT of Healthy Controls", "Gutschmayer and colleagues. We added synthetic lesions to a volunteer scan and cropped the resulting PET and CT slices.", "CC BY 4.0", "https://doi.org/10.5281/zenodo.16686025"],
+   ["FDG-PET-CT-Lesions", "Gatidis and colleagues, The Cancer Imaging Archive. We used lesion shapes and uptake contrast to simulate the insertions.", "CC BY 4.0", "https://doi.org/10.7937/gkr0-xv29"],
    ["DEPICT-RH, Multimodal-HC", "Whole-body dynamic FDG PET, CT and MRI used while we built the software. Hinge and colleagues.", "CC BY 4.0", ""],
    ["PET images from two papers", "The published NEMA scans beside ours. Vandendriessche et al., EJNMMI Physics 2019, Fig. 6, and Smith et al., Biomedical Physics & Engineering Express 2024, Fig. 5a (doi 10.1088/2057-1976/ad286c). Cropped, greys matched.", "CC BY 4.0", "https://doi.org/10.1186/s40658-019-0244-0"]
   ]},

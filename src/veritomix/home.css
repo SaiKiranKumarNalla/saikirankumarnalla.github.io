@@ -69,3 +69,28 @@
 #fl-t{width:100%;border-collapse:collapse;color:#dbe7f6;font-variant-numeric:tabular-nums}#fl-t th,#fl-t td{padding:10px 8px;border-bottom:1px solid #24385a;text-align:right;font-weight:500}#fl-t th:first-child{padding-left:0;text-align:left}#fl-t thead{color:#9fb2cc}
 #fl-t i{display:inline-block;width:18px;height:4px;margin:0 10px 4px 0;border-radius:4px;background:var(--c)}#fl-t .bad{color:#ffb35c;font-weight:700}
 @media (max-width:900px){.cuts-g{grid-template-columns:repeat(3,minmax(0,1fr))}#heart .cuts-g{grid-template-columns:repeat(2,minmax(0,1fr))}#brain .cuts-g{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts-b{grid-column:1/-1}.cuts-3{flex:none;height:330px}.cuts-g>figure>canvas{border-radius:10px}.cuts figcaption{margin-top:8px;font-size:.88rem}.cuts-c{gap:14px}.exs p{min-height:6.2em}.exs .ph-f button{padding:11px 15px}#heart .cuts-b{grid-row:auto}#heart .cuts-3{min-height:0}.fl{grid-template-columns:minmax(0,1fr)}#fl-3{flex:none;height:400px;min-height:0}.fl-2{grid-template-columns:minmax(0,1fr)}}
+
+/* Saved lesion insertion, synchronized CT, PET and fusion crops. */
+#lesions{padding-top:0}
+#lesions .cuts-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lesion-tools,.lesion-tools label,.lesion-tools div{display:flex;align-items:center;gap:10px}
+.lesion-tools{flex-wrap:wrap;justify-content:space-between;margin-bottom:20px;gap:16px;color:#d9e8fc}
+.lesion-tools button{border:1px solid #456080;border-radius:999px;background:transparent;color:inherit;font:600 1rem var(--font);padding:11px 20px;cursor:pointer}
+.lesion-tools button[aria-pressed=true]{background:#1463d6;border-color:#1463d6;color:white}
+.lesion-tools label,.lesion-tools input{cursor:pointer}
+.lesion-tools input{accent-color:#45ffeb;width:18px;height:18px;margin:0}
+#lesions .cuts-c span{font-variant-numeric:tabular-nums;min-width:6ch;text-align:right}
+#lesions .cr+.cr{margin-top:8px}
+.lesion-status{color:#cfe3ff}
+.lesion-status:empty{display:none}
+@media(max-width:680px){
+  .lesion-tools button{padding:11px 15px}
+  #lesions figcaption b{display:block}
+  #lesions .cuts-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lesions figure:last-child{grid-column:1/-1}
+  #lesions .cuts-c{gap:10px;margin-top:12px}
+  #lesions .cuts-c label{min-width:0;gap:8px}
+  #lesions .cuts-c input{width:100%}
+}
+.suv-window:not(:empty){display:flex;align-items:center;gap:8px;margin-top:8px;color:#cad9ef;font-size:.84rem;font-variant-numeric:tabular-nums}
+.suv-window:not(:empty)::before{content:"";width:clamp(34px,5vw,72px);height:6px;border-radius:4px;background:linear-gradient(90deg,#030109,#57106e 24%,#bc3754 46%,#ff8008 62%,#ffdf00 78%,#fff21b 90%,#fff986)}
